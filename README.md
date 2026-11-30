@@ -67,4 +67,4 @@ Do not post passwords, connection strings, or private information in this reposi
 For help accessing the materials, email
 [abarreda@citytech.cuny.edu](mailto:abarreda@citytech.cuny.edu).
 
-License and attribution information for the textbook appears in the PDF.
+Atilio Barreda dedicates the original teaching materials, code, and synthetic data in this course to the public domain under [CC0 1.0](LICENSE). You may copy, adapt, and sell them without attribution. Third-party material carries its own terms. See the [source credits](ATTRIBUTIONS.md).

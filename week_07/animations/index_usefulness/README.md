@@ -57,4 +57,4 @@ Manim writes the video below `media/videos/index_usefulness/1080p30/`, with chap
 - [PostgreSQL 15: Index-Only Scans and Covering Indexes](https://www.postgresql.org/docs/15/indexes-index-only-scans.html): index entries and table-row access.
 - [PostgreSQL 15: Indexes and ORDER BY](https://www.postgresql.org/docs/15/indexes-ordering.html): ordered access and result ordering.
 
-Original video, diagrams, captions, and prose © 2026 Atilio Barreda, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Original Python source is MIT licensed. The example people are fictional; the instructor's name is used as a classroom example. External documentation and software retain their own licenses.
+Atilio Barreda dedicates the original video, diagrams, captions, prose, and Python source to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The example people are fictional; the instructor's name is used as a classroom example. External documentation and software retain their own licenses.

@@ -14,4 +14,4 @@ Read the worked course example first, then use this case for a three-minute conn
 
 GitLab published an unusually detailed account of its January 2017 outage. Data was accidentally removed from the primary database, and several expected backup paths did not provide the recovery they needed. The company’s Git repositories and its application database were different stores. Knowing which service failed helps us identify the affected data. Our dashboard example traces how a query handles a saved ticket. The connection is the habit of checking the actual system boundary and evidence. A DBA or reliability engineer needs to explain that difference clearly.
 
-The original prose here is CC BY-NC-SA 4.0. The linked company article retains its own license.
+The original course prose is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The linked company article retains its own license.

@@ -34,10 +34,7 @@ omitted to keep the classroom fixture compact. For current vulnerability-managem
 Official feed:
 <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
 
-CISA provides the catalog as public U.S. government information. Review the
-current [KEV catalog and its license notice](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-before redistribution. Course-authored transformation code is MIT licensed; this
-README is CC BY-NC-SA 4.0. Source data retains applicable U.S. government terms.
+CISA releases the [KEV catalog under CC0 1.0](https://github.com/cisagov/kev-data/blob/develop/LICENSE). These source terms apply to the selected records. The original course transformation code and this guide are also available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Safety
 

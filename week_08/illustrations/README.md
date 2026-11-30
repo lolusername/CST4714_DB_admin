@@ -10,4 +10,4 @@ This Manim illustration shows the lesson records. Its editable [source](course_s
 manim -s -r 2240,960 --disable_caching course_stills.py RecoveryStill
 ```
 
-Original course illustration: CC BY-NC-SA 4.0. It appears in the worked-example appendix of the weekly PowerPoint and PDF.
+The original course illustration is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). It appears in the worked-example appendix of the weekly PowerPoint and PDF.
