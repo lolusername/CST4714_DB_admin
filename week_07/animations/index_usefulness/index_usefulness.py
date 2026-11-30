@@ -1,7 +1,7 @@
 """An original, captioned CST4714 animation. No database timings are simulated.
 
 Render: uv run manim -qh --fps 30 index_usefulness.py IndexUsefulness
-Prose/visuals: CC BY-NC-SA 4.0; original code: MIT. Atilio Barreda, 2026.
+Original prose, visuals, and code by Atilio Barreda (2026): CC0-1.0.
 """
 from manim import *
 

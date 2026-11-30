@@ -26,4 +26,4 @@ The source_channel rehearsal adds a column, backfills unknown, adds a CHECK, def
 
 [Watch](03_add_required_column.mp4) · [Subtitles](03_add_required_column.srt)
 
-Videos © 2026 Atilio Barreda, CC BY-NC-SA 4.0; source code MIT.
+Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

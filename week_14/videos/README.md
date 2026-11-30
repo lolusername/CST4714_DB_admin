@@ -26,4 +26,4 @@ Follow ticket 1008 from commit to event to consumer to projection, find where pr
 
 [Watch](03_incident_triage.mp4) · [Subtitles](03_incident_triage.srt)
 
-Videos © 2026 Atilio Barreda, CC BY-NC-SA 4.0; source code MIT.
+Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -26,4 +26,4 @@ A query must pass network, TLS, authentication, privilege, and row-policy gates,
 
 [Watch](03_who_is_asking.mp4) · [Subtitles](03_who_is_asking.srt)
 
-Editable source: `course/animations/week_06/` in the course authoring folder. Videos © 2026 Atilio Barreda, CC BY-NC-SA 4.0; source code MIT.
+Editable source: `course/animations/week_06/` in the course authoring folder. Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

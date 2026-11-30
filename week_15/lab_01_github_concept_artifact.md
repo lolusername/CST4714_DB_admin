@@ -44,8 +44,10 @@ and an explanation of why that result follows. State the required tool or
 environment, safe run order and cleanup, and one limit of the example. These
 can be short paragraphs, not separate files or a long report.
 
-Credit any course or external source you adapt. Keep its applicable license
-notice. Use only synthetic or appropriately licensed data.
+For this assignment, credit the course and external sources you adapt so a reader
+can trace your work. Credit is optional for general reuse of the author’s CC0
+materials. Follow third-party license notices and use synthetic or appropriately
+licensed data.
 
 Another beginner should be able to understand what one output demonstrates. Do not
 publish an answer key, a copied vendor lesson, or a full final-project repository

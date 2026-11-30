@@ -138,4 +138,4 @@ and the final project's Brightspace demonstration schedule. These adjustments
 add no separate graded reports or checkpoint submissions. For Supabase Free,
 submit reproducible final-project files; no paid Dashboard role is required.
 
-Prose: CC BY-NC-SA 4.0. Code: MIT. See the course license notices.
+Atilio Barreda dedicates the original prose and code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the [course credits](ATTRIBUTIONS.md) for third-party materials.

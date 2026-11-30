@@ -14,4 +14,4 @@ Read the worked course example first, then use this case for a three-minute conn
 
 A database in use keeps receiving writes while its structure needs to change. GitHub built gh-ost for that production problem in MySQL. Their article explains copying into a changed table, following ongoing changes, and giving operators controls over progress and cutover. GitHub used gh-ost for MySQL. Our migration uses PostgreSQL. What transfers is the engineering question: how do I know the change is safe, and where can I stop if the evidence is wrong? Our rehearsal and verification queries are a small, explicit answer to that question.
 
-The original prose here is CC BY-NC-SA 4.0. The linked company article retains its own license.
+The original course prose is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The linked company article retains its own license.

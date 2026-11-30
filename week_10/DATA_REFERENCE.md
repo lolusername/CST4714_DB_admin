@@ -375,7 +375,7 @@ database. Do not rerun it between the repeated-write steps. The final cleanup
 removes the entire practice `tickets` collection. Keep personal and project data
 out of this collection.
 
-**License:** prose CC BY-NC-SA 4.0; synthetic data CC0.
+The original prose and synthetic data are available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Day 2 insert-and-find notebook: a different small queue
 

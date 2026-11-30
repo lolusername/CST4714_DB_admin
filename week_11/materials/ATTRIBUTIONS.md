@@ -16,7 +16,7 @@ adaptation rights through an open license.
   Beginners*, CC BY-NC-SA 3.0 where indicated by the source package.
   <https://www.mongodb.com/academia/courses/mongodb-101-nonrelational-for-beginners>
 
-## External resources and their licenses
+## Free External Resources That Are Not Claimed as Course OER
 
 - PostgreSQL documentation: <https://www.postgresql.org/docs/current/>
 - Supabase documentation: <https://supabase.com/docs>
@@ -25,9 +25,12 @@ adaptation rights through an open license.
 - GitHub Skills: <https://skills.github.com/>
 - Python documentation: <https://docs.python.org/3/>
 
-Technical documentation is used as a linked reference. Product names and logos
-remain the property of their owners. This course is not endorsed by PostgreSQL,
-Supabase, MongoDB, GitHub, or Google.
+Technical documentation is linked for reference. Rights in product names, logos,
+and interface elements in dated screenshots belong to their respective owners.
+The author's original annotations and explanations are dedicated under CC0. Institutional
+policy excerpts and linked policies in the example syllabus also retain their
+source rights. This course is not endorsed by PostgreSQL, Supabase, MongoDB,
+GitHub, or Google. Vendor-owned presentations are not distributed here.
 
 Selected MongoDB University and GitHub Skills activities are also treated as
 free external practice unless a specific item displays a compatible open license.
@@ -95,13 +98,15 @@ fallback activity; it does not reproduce their protected content.
 - `datasets/cisa_kev_sample/` is a field-reduced, 75-record teaching subset of
   CISA's official [Known Exploited Vulnerabilities JSON
   feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json),
-  retrieved July 13, 2026. CISA source data retains applicable U.S. government
-  terms. The package README records fields, omissions, source metadata, and
-  transformation; course-authored transformation code is MIT licensed.
+  retrieved July 13, 2026. CISA distributes the underlying database under
+  [CC0 1.0](https://github.com/cisagov/kev-data/blob/develop/LICENSE); the subset
+  retains those terms. The package README records fields, omissions, source metadata, and
+  transformation. The course-authored transformation code is dedicated under CC0.
 - Any later snapshot of a public dataset must include its source URL, retrieval
   date, data license or terms, and transformation notes in that dataset's README.
 
 ## Attribution Practice for Adopters
 
-When adapting a module, preserve this file, add the title and URL of any new
-source, identify what changed, and retain any source-specific license notice.
+Credit is optional for Barreda’s CC0 material. When you reuse someone else’s
+work, follow its source-specific requirements for attribution, notices, and
+identifying changes. Keeping source links helps readers trace the material.

@@ -26,4 +26,4 @@ Start from staff, left join active tickets, then group. count(t.ticket_id) gives
 
 [Watch](03_zero_counts.mp4) · [Subtitles](03_zero_counts.srt)
 
-Videos © 2026 Atilio Barreda, CC BY-NC-SA 4.0; source code MIT.
+Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

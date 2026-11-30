@@ -26,4 +26,4 @@ A Python client connects with a hidden URI, TLS checks on, and timeouts, then im
 
 [Watch](03_repeatable_import.mp4) · [Subtitles](03_repeatable_import.srt)
 
-Videos © 2026 Atilio Barreda, CC BY-NC-SA 4.0; source code MIT.
+Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
