@@ -24,24 +24,39 @@ Bring one point you want clarified. Reading supports the in-class work; it does
 not add a separate reading report. Optional textbook practice
 unless the weekly lab assigns it.
 
-## Before Class: Reuse Your Atlas Free Cluster
+## Atlas Setup: Reuse Your Week 13 Free Cluster
 
-Use the Free cluster and database user from Week 13. The notebook defaults to
-`DATABASE_NAME = "cst4714_week13"`; change that value if your existing user has
-`readWrite` permission on a different practice database. Do not create a paid
-cluster or change the final-project requirements.
+Use the Free cluster and database user from Week 13. If you did not finish
+Week 13, follow the Atlas preparation in
+[Week 13](../week_13/README.md#before-the-single-class) (a Free cluster and a
+database user with `readWrite` on `cst4714_week13`) before class. The notebook
+defaults to `DATABASE_NAME = "cst4714_week13"`; change that value if your
+existing user has `readWrite` permission on a different practice database. Do
+not create a paid cluster or change the final-project requirements.
 
-1. Save your own Colab copy. Run Setup A to install PyMongo and load the supplied helpers.
+Run these four steps at the start of the Day 1 notebook block, in the same Colab
+runtime you use in class, and again at the start of Day 2.
+
+1. Save your own Colab copy, or reopen the copy you saved. Run Setup A to install PyMongo and load the supplied helpers.
 2. Run Setup B. Add its **runtime IPv4 address with `/32`** to your Atlas project's IP access list, preferably as a temporary entry. The laptop's current IP is not the Colab runtime's IP.
-3. Wait until that rule is Active. Run Setup C using your existing `MONGODB_URI` Colab secret or the hidden Drivers-URI prompt. Use the database user's login, not your Atlas website login.
+3. Wait until that rule is Active. Run Setup C using your existing `MONGODB_URI` Colab secret or the hidden Drivers-URI prompt. A new Colab copy needs **Notebook access** turned on for the `MONGODB_URI` secret (key icon → Secrets); otherwise use the hidden prompt. Use the database user's login, not your Atlas website login.
 4. Require the success message and the four practice collection names before continuing. Setup checks the connection and database access; a ping alone does not establish write permission.
 
 The notebook creates a random `w14_...` prefix and uses only its four named
-collections. Week 13 data and final-project collections are separate. Keep the
-prefix through setup retries. The core queries remain visible; helper code is
-collapsed under its heading. If setup fails, follow the notebook's safe error
-label and stop the database exercises until the connection is repaired. There
-is no automatic local substitute for the required Atlas work.
+collections. Week 13 data and final-project collections are separate. Within
+one runtime, setup retries keep the same prefix; do not rename it. The core
+queries remain visible; helper code is collapsed under its heading. If setup
+fails, follow the notebook's safe error label and stop the database exercises
+until the connection is repaired. There is no automatic local substitute for
+the required Atlas work.
+
+A new Colab runtime gets a new IP address and new collection names. At the
+start of Day 2, or after any runtime restart, run Setup A, run Setup B and add
+its new runtime IPv4 address with `/32` in Atlas, wait until the rule is Active,
+run Setup C, then rerun Cells 01–04 before Cell 05. Cells 01–04 rebuild the
+same starting documents. The earlier run's collections stay in Atlas under their
+old prefix; leave them for now (the optional cleanup only removes the current
+run's four collections).
 
 ## Class Materials
 
@@ -96,7 +111,8 @@ Local Jupyter can run the same Atlas connection.
 
 | Minutes | Work | Slides |
 |---|---|---|
-| 0–40 | Duplicate and delayed events, the version guard, incident evidence, and reconciliation; guided Cells 05–07 | 24–35 |
+| 0–10 | Reconnect in the new runtime: new runtime IP, Setup A–C, Cells 01–04 | 24 |
+| 10–40 | Duplicate and delayed events, the version guard, incident evidence, and reconciliation; guided Cells 05–07 | 24–35 |
 | 40–60 | Individual [incident lab](lab_01_polyglot_incident.md): change the delivery order, compare the broken and repaired runs, and write the response | 36–37 |
 | 60–95 | Final-project operations clinic in the existing project package | 38–44 |
 | 95–100 | One verified result, one remaining risk, and the next action | 45 |
