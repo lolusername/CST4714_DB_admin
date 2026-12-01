@@ -1,5 +1,26 @@
 # Final Cloud Database Project
 
+**[Download this page as a PDF](final_project.pdf).** The project is due
+**Tuesday, December 22, 2026**. The submission link and presentation slots are in Brightspace.
+
+## At a Glance
+
+- **What it is:** one small cloud database system that you design, build,
+  query, and explain. This is individual work.
+- **Weight:** 40% of your course grade, scored out of 100 points with the
+  [rubric](#rubric-100-points) at the end of this page.
+- **Platform:** Supabase PostgreSQL, MongoDB Atlas, or both only when each
+  platform has one clear job. Free tiers only.
+- **What you submit:** one package in Brightspace containing runnable code or a
+  notebook (the model/setup and at least four queries), a small seed dataset,
+  and one project guide of normally 400-600 words, as `README.md` or notebook
+  Markdown.
+- **What you present:** one 5-7 minute demonstration in your assigned slot
+  during the Week 15 or final-examination meetings.
+- **Due:** Tuesday, December 22, 2026, submitted in Brightspace.
+- **Not part of the project:** weekly labs, the Week 14 incident response, and
+  the checkpoints below are classwork. They add no extra project deliverables.
+
 ## Purpose
 
 Design, build, query, and document one small cloud database system. The project
@@ -154,10 +175,38 @@ by the instructor. Follow the course-specific review instructions in Brightspace
 | 12 | choose a platform and scenario; write a one-paragraph workload statement |
 | 13 | create the model, load seed data, and run the first two queries |
 | 14 | add index, access, recovery, and reliability work; review the rubric and address the highest-risk unfinished area |
-| 15 | submit the package and present the project |
+| 15 | present in your assigned slot and finish the package, due Tuesday, December 22 |
 
 Checkpoints are practice toward this assignment, not additional deliverables with
 different requirements.
+
+## Before You Submit: Checklist
+
+Every item below comes from the requirements on this page.
+
+- [ ] One platform path within the scope limits: 3-5 related tables, 2-4
+  collections, or the smallest defensible two-platform split.
+- [ ] At least 20 realistic records (at least 10 in each platform for a
+  two-platform project), labeled as synthetic sample data or with the public
+  dataset's source cited.
+- [ ] The full data model for your path, as listed under **Data Model**.
+- [ ] At least one index, justified by a real query or workload.
+- [ ] At least four meaningful queries with their results, including one that
+  summarizes or aggregates data and one that answers an operational or
+  administrative question.
+- [ ] One access-control or permission concern and your response.
+- [ ] One logical backup and restore plan that works on your free tier, with the
+  scope of that route explained.
+- [ ] One restore verification checklist.
+- [ ] One reliability limitation or tradeoff.
+- [ ] One project guide, normally 400-600 words excluding code and output, that
+  covers purpose, platform choice, model, query results, administrative
+  decisions, recovery procedure, and one tradeoff.
+- [ ] No passwords, connection strings, API keys, or service-role keys anywhere
+  in the package.
+- [ ] Files that let the instructor rebuild and inspect the work, unless
+  instructor access was specifically arranged.
+- [ ] A 5-7 minute demonstration with a saved-output fallback.
 
 ## Rubric: 100 Points
 
@@ -169,3 +218,46 @@ different requirements.
 | Seed data and reproducibility | 15 | data is realistic; files or approved access allow verification; secrets are absent |
 | Written explanation | 10 | decisions use project results and acknowledge tradeoffs |
 | Presentation | 10 | demonstration is focused, understandable, and technically accurate |
+
+### How Each Area Is Scored
+
+Each area is scored on the evidence in your package and your demonstration.
+
+**Data model (25 points).** Full credit: the structure fits your workload and
+records; every model element for your path is present; relationships or
+document boundaries make sense; integrity choices are stated; at least one
+index is justified by a real query. Points come off when a required element is
+missing, the structure does not fit the workload, or a choice is not explained.
+
+**Meaningful queries (20 points).** Full credit: at least four correct queries
+answer realistic questions and show their results, including one aggregation
+or summary and one operational or administrative question. Points come off
+when there are fewer than four queries, a query fails or returns wrong results,
+results are not shown, or the aggregation or administrative query is missing.
+
+**Operations and reliability (20 points).** Full credit: all five operational
+items (index decision, access concern and response, logical backup and restore
+plan, restore verification checklist, and reliability tradeoff) are specific to
+your project and technically plausible. Points come off when an item is
+missing, is generic enough to describe any project, depends on paid features,
+or presents a plan as tested when it was not.
+
+**Seed data and reproducibility (15 points).** Full credit: enough realistic,
+varied records; the data source is identified; the instructor can rebuild and
+inspect the work from your files or specifically arranged access; no secrets
+appear. Points come off when records are too few or unrealistic, the source is
+not identified, the work cannot be rebuilt, or the package exposes a password,
+connection string, or key.
+
+**Written explanation (10 points).** Full credit: one guide explains purpose,
+platform choice, model, query results, administrative decisions, recovery
+procedure, and one tradeoff, using your own project's results. Points come off
+when topics are missing, the guide is a generic product comparison, or the
+explanation is split across overlapping reports.
+
+**Presentation (10 points).** Full credit: a focused 5-7 minute demonstration
+of purpose, model, one query, one operational decision, and one lesson learned
+that is technically accurate, uses a saved-output fallback when needed, and
+shows no live credentials. Points come off when a required element is missing,
+the demonstration is much shorter or longer than 5-7 minutes, a statement is
+inaccurate, or a credential is shown.
