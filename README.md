@@ -11,7 +11,7 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
-- **This week — Week 13, November 24:** [Open the single Thanksgiving-week lesson](week_13/README.md). Use real Atlas to import the historical CISA dataset twice, verify it, and change the grouped question. There is one 20-minute lab after guided setup and one viewable Colab-link submission. Thursday, November 26 is closed.
+- **This week — Week 14, December 1 and 3:** [Open the project walkthrough and incident lesson](week_14/README.md). The first 50 minutes of Day 1 explain the final project. Then study transactions and event delivery, complete one incident-text response, and work on your existing final-project package.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
