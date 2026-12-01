@@ -18,7 +18,10 @@ from the [weekly page](week_14/README.md).
 The current notebook uses PyMongo for real Atlas transactions, guarded updates,
 reads, reconciliation, and a separate rebuild candidate. Reuse the Week 13 Free
 cluster and authorized database. Setup A–C explains the current runtime IP,
-hidden login, and permission check before the lab writes. If you already saved
+hidden login, and permission check before the lab writes. A new Colab runtime,
+including the one you open on Day 2, gets a new IP address and new collection
+names, so rerun Setup A–C with the new runtime IP (add its `/32` rule and wait
+until it is Active), then rerun Cells 01–04 before Cell 05. If you already saved
 an older Colab copy, reopen the current notebook and save a new working copy;
 an existing Drive copy does not update automatically when GitHub changes.
 

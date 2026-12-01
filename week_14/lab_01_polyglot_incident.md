@@ -5,11 +5,11 @@
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08_polyglot_incident.ipynb)
 
 The staff dashboard says a request is resolved. The resident's page says it is
-open. Diagnose the disagreement, then try duplicate and delayed events in a
-small executable model.
+open. Diagnose the disagreement, then try duplicate and delayed events on real
+documents in your MongoDB Atlas Free cluster.
 
-Work individually in class. No cloud account is needed. Submit one Brightspace
-text response.
+Work individually in class. Use your existing Atlas Free cluster from Week 13;
+no new account or paid cluster is needed. Submit one Brightspace text response.
 
 ## 1. Follow the Failure
 
@@ -55,7 +55,12 @@ and rebuild candidate. The supplied incident above describes a two-engine
 architecture; the runnable exercise uses one Atlas cluster to practice the
 transaction and repair mechanisms. It does not connect to PostgreSQL.
 
-In **Section 2: Duplicate and Delayed Events**, predict which deliveries apply
+A new Colab runtime gets a new IP address and new collection names. In a new
+runtime, for example on Day 2, rerun Setup A–C with the new runtime IP (add its
+`/32` rule and wait until it is Active), then rerun Cells 01–04 before Cell 05.
+Cells 01–04 rebuild the same starting documents.
+
+In **Section 2: Duplicate and delayed deliveries**, predict which deliveries apply
 before running. Move version 16 to the **end** of `deliveries` and rerun that
 cell. The final state should remain `closed`, version 18. Set
 `ENFORCE_VERSION = False`, rerun, and observe the incorrect regression. Restore

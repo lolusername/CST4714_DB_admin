@@ -222,11 +222,13 @@ Keep the two stories separate. The supplied paper incident observes version seve
 
 The source transaction records outgoing work. It does not by itself deliver that work to the resident collection. Our notebook has no background relay or message broker. In the next class, Cell zero five explicitly performs the delivery writes through PyMongo, and we will read the resident document after each attempt.
 
-Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. Keep the notebook's collection prefix so you can reconnect to the same practice data.
+Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. By then, your notebook will be in a new Colab runtime, with a new IP address and new collection names. Before those checks, you will run Setup A and Setup B, add the new address in Atlas, and wait for that rule to become Active. Then you will run Setup C and run Cells zero one through zero four again. Those cells rebuild the same starting documents.
 
 ## Slide 24
 
-Welcome back. Day two begins with forty minutes on delivery, version checks, and reconciliation. After that, you will have twenty minutes for the individual experiment and one Brightspace text response, thirty-five minutes to work on your own final project, and five minutes to wrap up.
+Welcome back. Day two begins with forty minutes of lesson time. The first ten minutes reconnect the notebook, and the next thirty cover delivery, version checks, and reconciliation. After that, you will have twenty minutes for the individual experiment and one Brightspace text response, thirty-five minutes to work on your own final project, and five minutes to wrap up.
+
+Today's Colab runtime is new, so it has a new IP address and new collection names. Open your saved notebook and run Setup A. Run Setup B, then add the runtime IP address it shows, with slash thirty-two, in Atlas Network Access, and wait until the rule shows Active. Run Setup C, and then run Cells zero one through zero four again. They rebuild the same starting documents. Your day one collections stay in Atlas under their old names, so leave them alone. The optional cleanup removes only the four collections from today's run. Cell zero five can only find events recorded in this runtime, so it needs Cells zero one through zero four first.
 
 Last class we saw that the source change and its outbox event can commit together. That does not tell us that the resident copy has applied the event. Today we examine what happens when delivery repeats or arrives out of order.
 
@@ -344,11 +346,11 @@ If you leave Cell zero five in its broken state, ticket one thousand eight adds 
 
 ## Slide 34
 
-Cell zero seven writes a separate candidate collection on Atlas. It reads the source-owned fields from tickets, clears only this notebook's candidate collection, and inserts the source documents there. It then makes new reads of the source and candidate and compares their IDs and values.
+Cell zero seven writes a separate candidate collection on Atlas. It first reads the source tickets and the current resident documents. Then it clears only this notebook's candidate collection and inserts the four source-owned fields of each ticket there. Finally, it makes new reads of the candidate and the source and compares their IDs and values.
 
-The expected comparison is true. That is evidence that this candidate matches the source-owned fields read for the exercise. It is stronger than comparing two Python variables immediately after assigning one to the other, because the cell reads the written database collection again.
+The expected output prints true for same IDs, true for same owned field values, and an empty list of remaining mismatches. That is evidence that this candidate matches the source-owned fields read for the exercise. It is stronger than comparing two Python variables immediately after assigning one to the other, because the cell reads the written database collection again.
 
-Look at the boundary: the resident collection remains unchanged. We have created and checked a candidate, not switched the resident page to it. A production cutover would also need a policy for writes arriving during the rebuild, fields owned elsewhere, and switching readers safely. The classroom exercise does not run that cutover.
+Look at the boundary: the cell also checks that the source did not change during the run and that the resident collection is unchanged. We have created and checked a candidate, not switched the resident page to it. A production cutover would also need a policy for writes arriving during the rebuild, fields owned elsewhere, and switching readers safely. The classroom exercise does not run that cutover.
 
 After you finish the database work, Cell zero eight closes the client connection. Closing a client does not delete Atlas data. The separate optional cleanup step names the practice collections and requires confirmation.
 
@@ -362,7 +364,7 @@ For this class, connect the case to the experiment already on the screen. Use th
 
 Now it is your turn. There are four steps on the slide.
 
-In the delivery cell, move the whole version 16 event to the end of the deliveries list. Keep all of its fields together. The order is now 17, 17 again, 18, and 16 last. Run it with ENFORCE_VERSION equal to True. You should end at closed, version 18.
+In Cell zero five, find the deliveries line and move event underscore sixteen to the end, so the list reads event seventeen, event seventeen, event eighteen, event sixteen. Leave the event records themselves unchanged. Run it with ENFORCE_VERSION equal to True. You should end at closed, version 18.
 
 Then change it to False and rerun. Same events, same payloads. The only thing that changed is whether the consumer refuses a stale version. Look at the final status and version. This is the broken run, and you are watching the late event win.
 
@@ -370,7 +372,7 @@ Then restore True and rerun. That is your repaired run. Because the cell resets 
 
 Now read the bottom box. Write down the final status and version from the broken run and from the repaired run. Those observed values go into your Brightspace incident update. Record what you observed.
 
-If Python gives you a syntax error after the move, it is almost always a missing comma between dictionary entries or the closing square bracket of the list. You do not need to touch the loop or write a new function. The small edit is enough to expose the ordering problem. When you are done, use the reconciliation observations to help choose your broader check, then write the one incident response described on the next slide.
+If Python gives you a syntax error after the move, check the commas between the names and the closing square bracket of the list. You do not need to touch the loop or write a new function. The small edit is enough to expose the ordering problem. When you are done, use the reconciliation observations to help choose your broader check, then write the one incident response described on the next slide.
 
 The final state must come from the resident collection's fresh read. If Atlas is disconnected, reconnect and finish the experiment before reporting an observed result. Keep credentials out of the response.
 
