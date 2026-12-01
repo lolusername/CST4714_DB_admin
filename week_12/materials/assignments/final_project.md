@@ -49,6 +49,14 @@ technology does not automatically earn more credit.
 - At least 20 realistic records total for a single-platform project, or at least
   10 records in each platform for a two-platform project.
 
+### Where Your Seed Data Can Come From
+
+You may create realistic sample records yourself or use a small public dataset.
+For a public dataset, cite its source in your project guide. For records you
+create, identify them as synthetic sample data. Choose values that let your
+queries demonstrate useful results, such as different statuses, categories,
+dates, or relationships. The record minimum above applies to either option.
+
 Do not build a full social network, e-commerce platform, learning management
 system, multi-tenant SaaS product, or anything that depends on paid cloud
 features.
@@ -80,10 +88,16 @@ Provide:
 - one restore verification checklist; and
 - one reliability limitation or tradeoff.
 
-Atlas Free does not include native backup, and Supabase Free does not include
-automatic backups. Use platform-appropriate logical tools such as
-`mongodump`/`mongorestore`, `mongoexport`/`mongoimport`, `pg_dump`, or an
+Use a logical recovery route that works without paid backup features. Use
+platform-appropriate tools such as
+[mongodump/mongorestore](https://www.mongodb.com/docs/database-tools/mongodump/),
+[mongoexport/mongoimport](https://www.mongodb.com/docs/database-tools/mongoexport/),
+[pg_dump](https://www.postgresql.org/docs/current/backup-dump.html), or an
 instructor-approved equivalent.
+
+Explain the scope of your chosen route. A JSON/CSV export preserves selected
+records; keep the model and index definitions separately so you can recreate
+them. It does not constitute a complete backup of a deployment.
 
 ### Written Explanation
 

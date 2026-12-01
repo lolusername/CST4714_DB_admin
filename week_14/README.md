@@ -17,8 +17,8 @@ trace propagation, repair safely, and verify more than one record?
 
 Use [Chapter 14: Multiple Databases Multiply Options and Obligations](../Operating_Cloud_Databases.pdf).
 
-- **Before Day 1:** read through the worked incident, including the outbox, version-guard, and reconciliation explanations. The lab uses a supplied incident and a small Python model.
-- **Before Day 2:** review **Identity and Access Cross the Boundary Too**, **Backup and Restore Need an Order**, and **A One-Database Design Is Often the Stronger Decision** for the project clinic.
+- **Before Day 1:** open the [final project](../week_12/materials/assignments/final_project.md) and its rubric. Read Chapter 14 through the outbox and transaction example.
+- **Before Day 2:** read the delivery, version-guard, and reconciliation examples. Review **Identity and Access Cross the Boundary Too**, **Backup and Restore Need an Order**, and **A One-Database Design Is Often the Stronger Decision** for the project clinic.
 
 Bring one point you want clarified. Reading supports the in-class work; it does
 not add a separate reading report. Optional textbook practice
@@ -43,28 +43,68 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 <!-- videos:end -->
 
-## Day 1: Individual Polyglot Incident Room
+## Day 1: Final Project Walkthrough, Then Transactions
 
-Use **slides 1-22** for the transaction, delivery, and reconciliation examples.
+**First 50 minutes: the [final project](../week_12/materials/assignments/final_project.md).** Follow slides **1–13**
+with the assignment open. Review the platform choices, small data model, seed
+data, four queries, operational decisions, recovery plan, package, demonstration,
+and 100-point rubric. Students may create realistic sample records or use a
+small public dataset with its source cited. One platform is a complete project
+path. Exact deadlines and presentation slots come from Brightspace.
 
-Complete [Lab: Repair a stale MongoDB projection](lab_01_polyglot_incident.md).
+| Minutes | Work | Slides |
+|---|---|---|
+| 0–5 | Purpose and what the project demonstrates | 1–2 |
+| 5–12 | Platform, workload, scope, and seed data | 3–5 |
+| 12–22 | Model and four useful queries | 6–7 |
+| 22–34 | Index, access, logical recovery, and reliability | 8–9 |
+| 34–43 | One organized package and the 5–7 minute demonstration | 10–11 |
+| 43–50 | Rubric, questions, and the next project task | 12–13 |
+| 50–65 | Authoritative status, a derived copy, and the outbox | 14–19 |
+| 65–95 | Guided notebook Cells 01–04: rollback and committed updates | 20–23 |
+| 95–100 | Explain what committed and what has not yet been delivered | 23 |
 
-Use the guided notebook for the live transaction demonstration and individual
-duplicate/delayed-event experiment. Click **Open in Colab** above, or download
-the linked notebook for local Jupyter. Colab requires a Google sign-in.
-Then submit one Brightspace text incident
-update with the broken and repaired results. No notebook attachment is required.
+Read the [complete data reference](DATA_REFERENCE.md) before running the notebook.
+The supplied incident describes PostgreSQL and MongoDB. The executable lesson
+uses a disposable SQLite database and Python dictionaries. It requires no Atlas
+or Supabase account and no package installation. Colab itself requires a Google
+sign-in; local Jupyter is also available.
 
-## Day 2: Final Project Operations Clinic
+## Day 2: Delivery, Incident Lab, and Project Clinic
 
-Use **slides 23-30** for the operations review and demonstration preparation.
+| Minutes | Work | Slides |
+|---|---|---|
+| 0–40 | Duplicate and delayed events, the version guard, incident evidence, and reconciliation; guided Cells 05–07 | 24–35 |
+| 40–60 | Individual [incident lab](lab_01_polyglot_incident.md): change the delivery order, compare the broken and repaired runs, and write the response | 36–37 |
+| 60–95 | Final-project operations clinic in the existing project package | 38–44 |
+| 95–100 | One verified result, one remaining risk, and the next action | 45 |
 
-Use the [canonical final project](../week_12/materials/assignments/final_project.md) and its rubric. Work
-individually on the highest-risk unfinished area: model, query, index, access,
-backup/restore, verification, reliability tradeoff, or reproducibility.
+For the incident lab, submit **one Brightspace text update** that includes the
+broken and repaired results. The notebook is working material; no notebook
+attachment or Colab-link submission is required for this lab. Follow the lab
+page for the response contents.
 
-Complete the checkpoint inside your existing project package. There is no separate
-Week 14 project assignment and no alternate deliverable list.
+For the clinic, use the [same final-project assignment and rubric](../week_12/materials/assignments/final_project.md).
+Work individually on the highest-risk unfinished area: model, query, index,
+access, backup/restore, verification, reliability, or reproducibility. Keep the
+checkpoint inside your existing project package. It adds no separate Week 14
+project submission.
+
+## When to Show the Videos
+
+All three videos are embedded on **slide 46**. In desktop PowerPoint, jump to
+that slide, play the relevant thumbnail, then return to the next lesson slide.
+The PDF and GitHub previews show still images. The MP4 links above also open the
+videos separately.
+
+| Lesson moment | Video | Return to |
+|---|---|---|
+| Day 1, after slide 15: who owns the status? | One owner per fact, 1:30 | Slide 16 |
+| Day 1, after slide 19: what commits together? | Outbox and version guard, 1:42; the version guard previews Day 2 | Slide 20 |
+| Day 2, after slide 31: where did progress stop? | Triage a cross-database incident, 1:24 | Slide 32 |
+
+Use these clips within the explanation blocks above. If discussion runs long,
+keep the worked example and offer the corresponding clip for review.
 
 ## Optional industry extension: Coordinating versions across writers
 
