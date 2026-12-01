@@ -84,24 +84,27 @@ Sources are separate from the spoken script. The final-project assignment contro
 - CST4714 textbook, Chapter 14.
 - https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
 
-## Slide 20: The notebook makes the commit boundary visible
+## Slide 20: Connect the notebook to your Atlas Free cluster
 
-- CST4714 Notebook 08 and Week 14 lab.
-- https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager
+- CST4714 Notebook 08, Atlas transaction exercise.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/transactions/
+- https://www.mongodb.com/docs/atlas/security/ip-access-list/
+- https://www.mongodb.com/docs/atlas/driver-connection/
 
-## Slide 21: An exception rolls back the local transaction
+## Slide 21: An exception aborts the Atlas transaction
 
-- CST4714 Notebook 08, rollback cell.
-- https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager
+- CST4714 Notebook 08, Atlas transaction exercise.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/transactions/
 
 ## Slide 22: The ticket and its event commit together
 
-- CST4714 Notebook 08, successful transaction cell and schema.
-- https://www.postgresql.org/docs/current/tutorial-transactions.html
+- CST4714 Notebook 08, Atlas transaction exercise.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/transactions/
 
 ## Slide 23: Recorded events still need delivery
 
-- CST4714 Notebook 08 and Week 14 supplied incident.
+- CST4714 Notebook 08, Atlas transaction exercise.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/transactions/
 
 ## Slide 24: Idempotency and ordering are different properties
 
@@ -109,16 +112,21 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 25: A version guard rejects stale deliveries
 
-- CST4714 Notebook 08, Section 2.
+- CST4714 Notebook 08, real Atlas resident collection.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 26: The default delivery trace
+## Slide 26: Predict the default Atlas delivery trace
 
-- CST4714 Notebook 08, default delivery list and guard behavior.
+- CST4714 Notebook 08, real Atlas resident collection.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
+- https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
 ## Slide 27: Reordered delivery exposes the stale-write bug
 
-- CST4714 supplied Week 14 notebook, lab, and course materials.
+- CST4714 Notebook 08, real Atlas resident collection.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
+- https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
 ## Slide 28: Complete state and changes require different handling
 
@@ -126,15 +134,17 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 29: MongoDB can compare and update atomically
 
-- CST4714 Notebook 08, corresponding MongoDB operation.
+- CST4714 Notebook 08, real Atlas resident collection.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
 ## Slide 30: Zero matches has several possible explanations
 
-- CST4714 Notebook 08 and Chapter 14, tested version-filtered update example.
-- https://www.mongodb.com/docs/manual/reference/method/db.collection.updateOne/
+- CST4714 Notebook 08, real Atlas resident collection.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
+- https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 31: The supplied incident follows one event
+## Slide 31: The architecture case follows one event
 
 - CST4714 Week 14 lab, supplied incident record.
 
@@ -144,11 +154,13 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 33: Equal counts can conceal three different problems
 
-- CST4714 Notebook 08, reconciliation fixture and comparison loop.
+- CST4714 Notebook 08, Atlas reconciliation and candidate collections.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find/
 
 ## Slide 34: A separate candidate preserves the repair direction
 
-- CST4714 Notebook 08, separate rebuild candidate and stated cutover limitations.
+- CST4714 Notebook 08, Atlas reconciliation and candidate collections.
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find/
 
 ## Slide 35: Industry/Career Connection — Netflix
 
@@ -156,7 +168,7 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 36: Individual experiment: a delayed old event
 
-- CST4714 Week 14 lab and Notebook 08, individual experiment.
+- CST4714 Week 14 lab and Atlas Notebook 08, Cell 05.
 
 ## Slide 37: Lab submission: one incident update
 

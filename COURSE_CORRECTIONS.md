@@ -1,11 +1,33 @@
 # Corrections to the Course Materials
 
-Updated November 24, 2026. The [textbook PDF](Operating_Cloud_Databases.pdf)
+Updated December 1, 2026. The [textbook PDF](Operating_Cloud_Databases.pdf)
 includes the earlier October corrections and the updated Chapter 12 Atlas backup
 availability explanation. The class-plan and submission changes belong here
 and in the weekly materials; the textbook remains an independent study resource.
 The current weekly lab pages give the required work; the textbook also supports
 independent study, where companion notebooks may be optional.
+
+## Week 14 runs on Atlas Free
+
+From Week 13 onward, required MongoDB exercises use a real Atlas Free connection.
+The earlier Week 14 notebook used SQLite and Python dictionaries; that version
+did not satisfy the class requirement. Open the corrected
+[Week 14 notebook](week_14/materials/notebooks/08_polyglot_incident.ipynb)
+from the [weekly page](week_14/README.md).
+
+The current notebook uses PyMongo for real Atlas transactions, guarded updates,
+reads, reconciliation, and a separate rebuild candidate. Reuse the Week 13 Free
+cluster and authorized database. Setup A–C explains the current runtime IP,
+hidden login, and permission check before the lab writes. If you already saved
+an older Colab copy, reopen the current notebook and save a new working copy;
+an existing Drive copy does not update automatically when GitHub changes.
+
+Chapter 14's standalone SQLite and dictionary examples remain explanatory
+reading. They do not replace the required Atlas exercise. The chapter's
+PostgreSQL-to-MongoDB architecture is the supplied incident case; the executable
+classroom exercise keeps its four collections in one Atlas cluster. The first
+50 minutes of Day 1 explain the final project. The incident lab still requires
+one Brightspace text response, with the actual broken and repaired results.
 
 ## Calendar correction: Thanksgiving is Week 13
 

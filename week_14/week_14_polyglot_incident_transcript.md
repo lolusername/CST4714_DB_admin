@@ -114,11 +114,11 @@ If anything about the scope, submission, or demonstration is still unclear, this
 
 ## Slide 14
 
-Now we move from the project walkthrough to the incident case. The staff dashboard says resolved. The resident page says open. Both screens respond, but they disagree.
+Now we move from the project walkthrough to a reliability incident. In the supplied case, PostgreSQL owns ticket status and MongoDB serves a resident view. The staff dashboard says resolved, while the resident page still says open. That is the architecture we will reason about.
 
-PostgreSQL owns the ticket status in this design. MongoDB contains a derived copy arranged for the resident page. Using different databases for different responsibilities is called polyglot persistence. This example helps us see partial failure; it does not mean your final project needs two databases.
+Our executable lab uses your existing Atlas Free cluster. We give separate MongoDB collections the roles of source tickets, outgoing events, resident view, and rebuild candidate. Colab sends real commands through PyMongo. We are not connecting to PostgreSQL in this lab, and we are not running two live database engines.
 
-For the rest of today, we will identify the owner of a fact and examine the transaction that records a change and its outgoing work. On day two, we will follow delivery, test a version guard, and compare source records with the resident copy. The notebook uses a real local SQLite transaction and a small Python model, so we can inspect the mechanism without a message broker or another cloud account.
+That distinction lets us test real transactions and real atomic document updates without pretending that one Atlas transaction spans the two systems in the paper case. Today we connect and record source changes with their events. Next class we deliver events to the resident collection, check the version rule, and reconcile the stored documents.
 
 ## Slide 15
 
@@ -182,65 +182,53 @@ Now read the line at the bottom, because it is the honest part. The outbox close
 
 So the outbox gives us one atomic boundary followed by retryable delivery. It does not give us exactly-once behavior anywhere downstream.
 
-The optional one-minute-forty-two-second video on slide forty-six follows the outbox and previews the version guard we will study on day two. After it, we return to slide twenty for the local transaction demonstration.
+The optional one-minute-forty-two-second video on slide forty-six follows the outbox and previews the version guard we will study on day two. After it, we return to slide twenty for the Atlas transaction demonstration.
 
 ## Slide 20
 
-Now let's make this concrete. This week's notebook is Notebook 08, Polyglot Incident, and it has three parts. Look at the table.
+Open Notebook zero eight from the weekly page. Reuse the Atlas Free cluster you used in Week thirteen. Start with Setup A, then read Setup B before connecting. The database name must be one your database user can read and write. Keep the generated lab prefix: it gives this notebook its own four practice collections.
 
-The transaction demonstration creates a small SQLite database inside Python, with three synthetic tickets and an empty outbox table. SQLite runs real SQL and real transactions, so the commits and rollbacks you see are actual commits and rollbacks. We use it because it shows the commit boundary without any new cloud connection.
+Setup B displays the current Colab runtime IP. That is the machine connecting to Atlas, which may differ from your laptop. Add the exact displayed address in Atlas Network Access and wait for the rule to become Active. A restarted runtime can have a different address. Then run Setup C and supply the driver URI through the hidden prompt or the configured Colab secret. The cell keeps TLS certificate checks enabled.
 
-The delivery experiment uses one Python dictionary as a model of the resident copy. A list of events arrives in an order we choose, and a loop decides which ones change the dictionary. It is deliberately tiny. It makes the decision rule visible. It does not simulate network timing or concurrent workers.
+Wait for the connection and permission checks to succeed before running Cell zero one. A ping alone does not establish permission to write these collections. If setup fails, use its safe diagnostic category to fix the connection. Do not paste the URI into a response or screenshot.
 
-The reconciliation part compares source IDs and field values against a slightly bigger projection. That is where we will see why matching counts can hide problems.
-
-Now read the bottom box. Choose Open in Colab on the weekly page and keep the notebook in order as we work. No package installation, no cloud database account, no database password. Colab does need a Google sign-in. I will run the first part with you as a demonstration, and the delivery experiment becomes your individual work on day two. You submit one Brightspace text incident update. Use the notebook to work through the exercise.
+Cell zero one resets only the four collections named for this notebook. The source begins with tickets one thousand eight, nine, and ten. Read the complete data reference and the documents the cell returns. The source and outbox collections are where we will test the transaction. The resident and candidate collections are also real Atlas collections, not Python substitutes.
 
 ## Slide 21
 
-This is the first demonstration, and it is about what an exception does to a transaction.
+Cell zero two starts a session and then a transaction. A session gives the driver a context for related operations. The transaction is the unit that commits or aborts together. Every operation that belongs to it must receive the same session argument.
 
-We start right after setup. Ticket 1008 is open, version 16. The line with source_db opens a transaction on this SQLite connection. Inside it, the UPDATE sets the ticket to resolved, version 17. The question marks are placeholders, and the tuple underneath supplies the values separately from the SQL. Then, on purpose, we raise a RuntimeError, before we ever insert the outbox event.
+Read the update. The filter selects ticket one thousand eight at source version sixteen. Dollar set requests resolved at version seventeen. Then the cell deliberately raises an exception before inserting an event. The exception exits the transaction block, so the transaction aborts before the lesson catches that deliberate interruption. The full notebook distinguishes that fixed lesson error from other failures.
 
-Watch where the exception goes. It leaves the with block first, and that is the moment the pending transaction rolls back. Only after that does the except block catch it and print the message.
+Now inspect the fresh reads from Atlas. After a fresh Cell zero one, we expect open at version sixteen and zero outbox documents. Those reads tell us the stored outcome. If you get a network or permission failure, stop there and diagnose it. That is not evidence of a successful rollback.
 
-Now look at the result line at the bottom. After fresh setup, ticket 1008 is open, version 16. Outbox rows: 0. The UPDATE statement ran, but it did not commit. Read back the record to learn what the database stored.
-
-The placement of the try matters. If you catch and swallow the error inside the with block, the block exits normally and commits whatever ran so far. Here the exception crosses the transaction boundary before we catch it.
-
-This notebook uses SQLite to demonstrate the transaction.
+This transaction runs on the single Atlas cluster. It demonstrates the same all-or-nothing source boundary used in an outbox design, while the paper incident uses PostgreSQL for that role.
 
 ## Slide 22
 
-Now the success path, with both writes in one transaction.
+Cell zero three performs the successful version of that operation. The filter requires ticket one thousand eight at version sixteen. The update sets resolved and version seventeen. Matched count tells us whether that expected state actually matched a document.
 
-Look at the WHERE clause. It says ticket_id equals 1008 and source_version equals 16. So the update can move the ticket from 16 to 17 only if it is still at 16. That expected-version check is what stops two writers from both claiming the same step.
+When one document matches, the callback inserts the corresponding event into the outbox using the same session. That event contains its own identity, the ticket identity, the complete status, and source version seventeen. The event and source update belong to one Atlas transaction.
 
-Next line: if changed dot rowcount equals 1. The row count tells us whether the transition actually matched a row. If it did, we insert the outbox event: evt-1008-17, ticket 1008, resolved, version 17. When the with block exits normally, the ticket change and its event commit together.
+The complete cell uses with transaction, which can retry the transaction callback after certain transient failures. Keep external effects out of that callback. Sending an email or printing a success claim inside it could happen more than once. The database operations are the work we want the transaction to retry together.
 
-Read the small print at the bottom. A failed event insert rolls back this transaction's ticket update. The outbox also has a unique ticket-and-version pair, so two different event IDs cannot claim the same version. And if the event insert fails for any reason, the ticket update rolls back with it. We never get a new status without its event. Check whether the relay published the event and the consumer applied it.
-
-What if I run this cell again? On a retry, the version check finds zero matching rows and the notebook reports the result. In a real system, find out why. The row might be missing, or another accepted update might have moved it forward.
+After the transaction returns, read the ticket and outbox from Atlas. We expect resolved at seventeen and one recorded event. Rerunning the cell after a successful commit finds no ticket at the expected older version. Read the existing state rather than forcing the version backward. An event-insert failure must not leave a committed source update on its own.
 
 ## Slide 23
 
-This table tracks ticket 1008 and the outbox through every notebook stage. Read down the rows.
+Read this table as a set of predictions to check against Atlas. After Cell zero one, ticket one thousand eight is open at sixteen and the outbox is empty. Cell zero two aborts, leaving that state unchanged. Cell zero three commits resolved at seventeen and one event. Cell zero four accepts a later close operation at eighteen and records its event, so the outbox contains two documents.
 
-Fresh setup: open, version 16, zero outbox rows. Failure and rollback: open, version 16, zero rows. That is exactly where we started, which is what a rollback should give you. Successful local commit: resolved, version 17, one row. Then a later accepted close operation: staff close the ticket, closed, version 18, and its event is recorded in the same transaction, so two rows.
+Keep the two stories separate. The supplied paper incident observes version seventeen. The Atlas exercise continues to a later accepted version eighteen. They do not conflict.
 
-Read the box at the bottom. The paper incident you will analyze observes version 17. Version 18 only happens later, in the experiment. The incident stops at 17, and the experiment continues the story. Keep those two apart when you write.
+The source transaction records outgoing work. It does not by itself deliver that work to the resident collection. Our notebook has no background relay or message broker. In the next class, Cell zero five explicitly performs the delivery writes through PyMongo, and we will read the resident document after each attempt.
 
-The second line of the box is the key point. These local cells do not run a relay or a consumer. Two outbox rows means two pieces of outgoing work exist. Verify the resident page separately.
-
-So there are three different milestones: recorded, published, and applied. Each kind of evidence supports a different one. An outbox count tells you work is waiting to leave. A consumer checkpoint tells you what was received or processed. A read of the resident document tells you what is actually being served. When something is stuck, ask which milestone your evidence actually proves.
-
-This is our stopping point for day one. Before we finish, tell me what the source transaction guarantees and what still needs to happen after commit. Tomorrow we begin with delivery and version checks, then use the notebook for the individual experiment.
+Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. Keep the notebook's collection prefix so you can reconnect to the same practice data.
 
 ## Slide 24
 
 Welcome back. Day two begins with forty minutes on delivery, version checks, and reconciliation. After that, you will have twenty minutes for the individual experiment and one Brightspace text response, thirty-five minutes to work on your own final project, and five minutes to wrap up.
 
-Yesterday we saw that the source change and its outbox event can commit together. That does not tell us that the resident copy has applied the event. Today we examine what happens when delivery repeats or arrives out of order.
+Last class we saw that the source change and its outbox event can commit together. That does not tell us that the resident copy has applied the event. Today we examine what happens when delivery repeats or arrives out of order.
 
 Two words people use as if they mean the same thing. They do not. Look at the table.
 
@@ -254,21 +242,17 @@ That rule rests on assumptions: one ticket, one authoritative version sequence, 
 
 ## Slide 25
 
-Here is the guard in code. Let's read the loop.
+This is the core of Cell zero five. The query begins with the document ID. When the guard is enabled, we add a source version condition: the stored version must be less than the incoming event's version. Then update one sends that filter and a dollar set update to Atlas.
 
-For each event in the deliveries list: if ENFORCE_VERSION is on, and the incoming source_version is less than or equal to the version the projection already holds, we print "Ignore old or duplicate event" and leave the projection alone. Otherwise we apply it. We copy the status, the source_version, and the last_event_id into the projection, and print "Apply".
+Atlas evaluates the condition and changes the document atomically. We do not read a version into Python and then make a separate decision that another writer could invalidate before our write. Python dictionaries here describe the query and update. The database document itself lives in the resident collection on Atlas.
 
-Notice that it says less than or equal. Equal catches the duplicate. Less than catches the late old event. Both get ignored for the same reason: they carry nothing newer.
+The result object gives us matched count and modified count. The next command, find one, makes a fresh read so we can inspect the stored status and version. Read both pieces of evidence. A zero match needs interpretation, which we will return to shortly.
 
-The last_event_id field records which event supplied the current state. Repeating the event leaves the latest projected state unchanged.
-
-Read the note under the code. Each cell run resets the projection to open, version 16. That is deliberate. Each rerun starts from the same initial state so the results are comparable.
-
-And the second line: the dictionary loop models one consumer. The notebook runs this example one step at a time. The check and the assignment are two separate Python steps, and two real workers could both read version 16 before either one writes. In a few slides we will see the MongoDB command that does the check and the write as one atomic operation.
+Each run of Cell zero five resets this notebook's practice resident document to open at sixteen, then processes the delivery list in its written order. That gives us the same starting state for the guarded and unguarded comparisons. With the guard disabled, only the version condition disappears. The writes still go to real Atlas.
 
 ## Slide 26
 
-Let's run the default list and read the trace from top to bottom. We start at open, version 16.
+Let's predict the default list, then compare these rows with the fresh Atlas reads after each delivery. We start at open, version 16.
 
 First delivery: version 17. It is newer than 16, so it applies. Stored state: resolved, 17. Second delivery: 17 again, the same event redelivered. 17 is not newer than 17, so the guard ignores the duplicate. Still resolved, 17. Third: version 16, arriving late. It carries the old open status, but 16 is older than 17, so it is ignored. Still resolved, 17. Fourth: version 18, closed. Newer, so it applies. Closed, 18.
 
@@ -280,9 +264,9 @@ That is why your experiment moves the old event to the very end. A correct final
 
 ## Slide 27
 
-Let's predict this sequence before we edit anything. Cell zero five models one ticket with complete-state events. Here the order is seventeen, seventeen again, eighteen, and sixteen late.
+Let's predict this sequence before we edit anything. Cell zero five updates a real Atlas resident document using complete-state events. Here the order is seventeen, seventeen again, eighteen, and sixteen late.
 
-With the version guard enabled, what should happen to the second seventeen and the late sixteen? Neither is newer than the state already stored, so the projection ends closed at version eighteen. With the guard disabled, the last delivery wins and puts it back to open at sixteen.
+With the version guard enabled, what should happen to the second seventeen and the late sixteen? Neither is newer than the state already stored, so the stored document should end closed at version eighteen. With the guard disabled, the last delivery wins and should put it back to open at sixteen.
 
 This illustrates the stale-write bug. Each event contains a complete status, and each ticket has one source version sequence. A series of increments would need a different policy. Keep the notebook unchanged during this explanation; you will make and test the small edit in the individual lab on slide thirty-six.
 
@@ -302,17 +286,13 @@ This is good interview reasoning, by the way. You can say where your technique w
 
 ## Slide 29
 
-Here is what the version rule looks like as a real database operation. Read the updateOne.
+This is the same PyMongo operation from Cell zero five with the incoming version written explicitly as eighteen. The first dictionary is the filter. Underscore id selects ticket one thousand eight, and dollar lt means the stored source version must be less than eighteen.
 
-The first object is the filter: underscore id 1008, and source_version less than 18, written as dollar lt 18. The second object is the update: dollar set status to closed, source_version to 18, and last_event_id to evt-1008-18.
+The second dictionary describes the update. Dollar set assigns closed, source version eighteen, and the identity of the event that supplied that state. This command changes the real Atlas resident collection. The printed matched and modified counts describe the write, and find one reads the document afterward.
 
-Why does this matter? Because MongoDB checks the filter and changes the document in one atomic operation. Compare that with the Python loop on slide 25, where we read the version and then wrote it in two separate steps. With two workers, that gap is a race. Here there is no gap. A slow, delayed writer cannot sneak in and lower the version after a newer one has landed, because its filter simply will not match.
+The condition and change form one atomic document operation. If a newer version has already landed, an older version's filter no longer matches. That prevents the late write from lowering the stored version under our event assumptions.
 
-Be clear about the scope. This is one existing document. It does not coordinate PostgreSQL, a message broker, and every MongoDB document together. Acknowledging the queue message is still a separate job.
-
-Read the small print. This is a reference for an existing practice document, and the notebook explains it but does not run it. Your required experiment stays local. If you try it later, use a disposable practice collection and look at the matched and modified counts.
-
-And notice there is no upsert option on this command. That is on purpose, and the next slide explains why.
+The scope is one document. This command does not coordinate a PostgreSQL database or acknowledge a message broker. Notice that upsert is absent. The notebook initializes the practice resident document explicitly. The next slide explains why a version-filtered upsert would need more care.
 
 ## Slide 30
 
@@ -330,17 +310,13 @@ So three different states need three different decisions. One retry option canno
 
 ## Slide 31
 
-Now the supplied incident. This is the paper incident in your lab, and it follows one event. All the times are UTC. Read down the timeline.
+We now return to the supplied architecture incident. This timeline describes PostgreSQL and MongoDB as separate systems. It is evidence provided with the lab, not a log produced by our one-cluster Atlas exercise.
 
-At 14:03:12, PostgreSQL commits resolved, version 17, and the outbox gets evt-1008-17. At 14:03:13, the relay marks the event published, and the consumer records that it received it. Then, between 14:03:13 and 14:03:14, the consumer times out writing the projection and queues a retry. At 14:04:00, the retry worker pauses, because its database credential has expired. At 14:04:05, a read of the resident projection still shows open, version 16.
+At fourteen oh three and twelve seconds UTC, PostgreSQL commits resolved at version seventeen and records the event. One second later, the relay marks it published and the consumer records receipt. The consumer then times out while writing the projection and queues a retry. At fourteen oh four, the retry worker pauses because its database credential has expired. Five seconds later, a read still shows open at sixteen.
 
-So where did progress stop? After receipt. The consumer got the event. It could not write, and the retry path cannot make progress.
+Where did progress stop? The consumer received the event, and the retry path is now blocked. A timeout alone would not prove whether a write happened. The later read establishes that the resident projection is behind. We should inspect other queued work before deciding the incident affects only this ticket.
 
-Notice what each piece of evidence proves. The published mark at 14:03:13 would not, on its own, prove the consumer received anything. We have the received log for that. The timeout alone would not prove the write failed. The later read at version 16 is what proves this projection is behind.
-
-Read the box at the bottom. Check the other affected tickets before closing the incident. A paused worker probably has a backlog, so do not assume only this ticket is affected, and do not assume everything is broken either. And keep this incident's version 17 separate from the notebook's version 18.
-
-The optional one-minute-twenty-four-second triage video on slide forty-six follows the same boundaries. After it, return to slide thirty-two to choose the repair direction.
+The optional one-minute-twenty-four-second triage video on slide forty-six follows those boundaries. After it, return to slide thirty-two to discuss the proposed repair.
 
 ## Slide 32
 
@@ -354,35 +330,27 @@ Also, when you compare after the repair, the correct answer might be newer than 
 
 Then go wider: inspect other queued tickets or consumer lag. The same expired credential probably affected more than the first complaint.
 
-In your write-up, this credential repair is a proposal. You did not perform it. What you actually ran is the notebook experiment. Keep those two clearly separate.
+In your write-up, this credential repair is a proposal. You did not perform it. What you actually ran is the Atlas notebook experiment. Keep those two clearly separate.
 
 ## Slide 33
 
-Now we zoom out from one ticket to several. These are still the notebook's synthetic tickets. Look at the table.
+Cell zero six reads the source and resident collections from Atlas. Python compares the returned records, but these are fresh database results. Count the documents first, then compare the IDs and the source-owned field values.
 
-Ticket 1008: closed, 18 on both sides. After the guarded experiment, it matches. Good. Now count the rows. The source has three records. The resident projection has three records. A simple count check passes. Read the box: three source records, three resident records, three discrepancies.
+After the repaired delivery run, both collections have three documents. The expected comparison still finds three discrepancies. Ticket one thousand nine is absent from the resident view. Ticket one thousand ten has the same version seven but the wrong status. Ticket nine thousand nine hundred ninety-nine appears in the resident view without an authoritative source ticket.
 
-Ticket 1009: resolved, version 5 in the source, absent from the projection. It is missing. Ticket 9999: absent from the source, open, version 1 in the projection. It is an extra record with no source. One missing plus one extra, and the count comes out even. That is why equal counts tell you almost nothing.
+Those failures explain why matching counts cannot establish agreement. One missing ID and one unexpected ID cancel numerically. An equal version also cannot prove the value is correct. Compare the fields that the source actually owns.
 
-Ticket 1010 is the nasty one. Both sides say version 7, but the source says resolved and the resident says open. If you only compared versions, you would miss it. This is the third row from slide 30, a wrong value at an equal version.
-
-So the second line of the box is the method. Compare the union of IDs from both sides, and compare the source-owned fields, status and version, for each one.
-
-The notebook reports three findings with the guard restored. If you leave the guard off with version 16 last, 1008 becomes a fourth. Compare the projected business fields. Keep last_event_id for tracking event processing.
+If you leave Cell zero five in its broken state, ticket one thousand eight adds another mismatch. That makes four findings. Use your actual output to explain your current database state rather than copying a number from this slide.
 
 ## Slide 34
 
-So how do we repair the projection? Not by patching it in place. We build a separate candidate from the authority. Read the code.
+Cell zero seven writes a separate candidate collection on Atlas. It reads the source-owned fields from tickets, clears only this notebook's candidate collection, and inserts the source documents there. It then makes new reads of the source and candidate and compares their IDs and values.
 
-rebuilt_records is a new dictionary. For each ticket_id and its fields in source_records, we copy the fields in. The source is only read, never changed. That is the point of this slide: the repair direction is explicit. Data flows from the authority into a new candidate.
+The expected comparison is true. That is evidence that this candidate matches the source-owned fields read for the exercise. It is stronger than comparing two Python variables immediately after assigning one to the other, because the cell reads the written database collection again.
 
-Then two prints. The first checks that the set of IDs matches the source. The second checks that the field values match. Read the result line: both comparisons return True, and the source stays unchanged.
+Look at the boundary: the resident collection remains unchanged. We have created and checked a candidate, not switched the resident page to it. A production cutover would also need a policy for writes arriving during the rebuild, fields owned elsewhere, and switching readers safely. The classroom exercise does not run that cutover.
 
-Let me be honest about what that proves. We built the candidate by copying the source, so of course it matches. The check cannot really fail here. It also does not fix the three discrepancies in the existing resident records, because it never touches them. What it shows is the pattern: build from the authority, verify the candidate, and leave both the source and the live copy alone while you do it.
-
-Read the limit box. A real rebuild must keep fields the projection owns separately, handle new writes that arrive during the rebuild, and switch readers over safely. This model does none of that cutover.
-
-And ticket 9999, the extra record? Investigate it before you delete it. It might be a deleted source record or an ownership mistake.
+After you finish the database work, Cell zero eight closes the client connection. Closing a client does not delete Atlas data. The separate optional cleanup step names the practice collections and requires confirmation.
 
 ## Slide 35
 
@@ -404,6 +372,8 @@ Now read the bottom box. Write down the final status and version from the broken
 
 If Python gives you a syntax error after the move, it is almost always a missing comma between dictionary entries or the closing square bracket of the list. You do not need to touch the loop or write a new function. The small edit is enough to expose the ordering problem. When you are done, use the reconciliation observations to help choose your broader check, then write the one incident response described on the next slide.
 
+The final state must come from the resident collection's fresh read. If Atlas is disconnected, reconnect and finish the experiment before reporting an observed result. Keep credentials out of the response.
+
 ## Slide 37
 
 Here is what you hand in. One Brightspace text response, and it is short.
@@ -414,7 +384,7 @@ Then name one broader check before closing the incident, such as other queued ti
 
 Write it for a colleague who needs to know what is affected and what happens next. A list of product names does not help them. A sentence like "the source accepted a newer status, and the consumer cannot advance the resident copy" does.
 
-Be precise about what kind of claim each sentence makes. The supplied record supports your diagnosis. Your notebook supplies the broken and repaired results. Describe the proposed credential repair. Label your observations and proposals separately.
+Be precise about what kind of claim each sentence makes. The supplied record supports your diagnosis. Your fresh Atlas reads supply the broken and repaired results. Describe the proposed credential repair. Label your observations and proposals separately.
 
 Read the bottom box. Work individually. Submit one Brightspace text incident update. The notebook is your working material; no notebook link, notebook attachment, or separate timeline is required.
 
@@ -514,17 +484,13 @@ This is individual work. Use this time to make one concrete improvement to your 
 
 ## Slide 45
 
-Last slide for the week, and it is about how you talk about this work. Read the paragraph in the box.
+For the exit, state one result you verified, one remaining risk, and your next action. If you completed the Atlas operations, you can explain that you tested a transaction, delivered duplicate and delayed events to a real collection, and compared stored IDs and values.
 
-It starts with the setting: in a class experiment. That is honest, and honest is more convincing than claiming distributed-database experience after one notebook. Then it names the problem, a stale resident view traced to a paused consumer. Then what was tested: duplicate and delayed full-state events. Then the comparison: IDs and values across the source and the projection. And then what was learned: why a version guard matters, and why matching record counts alone can miss corruption.
+Keep the incident diagnosis and the exercise separate. The PostgreSQL-to-MongoDB timeline was supplied evidence. Your runnable exercise used one Atlas cluster. You did not repair the supplied incident's production credential or operate its message broker.
 
-That pattern works for anything. A concrete problem, the mechanism you built, the result you observed, and the boundary of what you showed.
+If a connection failed or a step remains untested, say so. Explain the last operation that succeeded and what you would check next. That is more useful than claiming an output you did not observe.
 
-Read the bottom box. Describe the work you actually ran. Describe your experience running the local notebook. You did not run a production queue, coordinate concurrent workers, or do a live cutover. But you can still explain why a production MongoDB update needs the version check inside the atomic operation, and why independently owned data changes the recovery plan. Interviewers value that kind of precision.
-
-Use the same pattern for your final project. Pick examples you can explain down to the code and the data.
-
-Follow Brightspace for course review and your assigned demonstration slot. The goal is that you can make your database decisions clear to another person, including when they ask you what failed.
+Use the same precision in your final project. Follow Brightspace for course review and your assigned demonstration slot.
 
 ## Slide 46
 

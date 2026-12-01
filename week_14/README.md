@@ -24,12 +24,31 @@ Bring one point you want clarified. Reading supports the in-class work; it does
 not add a separate reading report. Optional textbook practice
 unless the weekly lab assigns it.
 
+## Before Class: Reuse Your Atlas Free Cluster
+
+Use the Free cluster and database user from Week 13. The notebook defaults to
+`DATABASE_NAME = "cst4714_week13"`; change that value if your existing user has
+`readWrite` permission on a different practice database. Do not create a paid
+cluster or change the final-project requirements.
+
+1. Save your own Colab copy. Run Setup A to install PyMongo and load the supplied helpers.
+2. Run Setup B. Add its **runtime IPv4 address with `/32`** to your Atlas project's IP access list, preferably as a temporary entry. The laptop's current IP is not the Colab runtime's IP.
+3. Wait until that rule is Active. Run Setup C using your existing `MONGODB_URI` Colab secret or the hidden Drivers-URI prompt. Use the database user's login, not your Atlas website login.
+4. Require the success message and the four practice collection names before continuing. Setup checks the connection and database access; a ping alone does not establish write permission.
+
+The notebook creates a random `w14_...` prefix and uses only its four named
+collections. Week 13 data and final-project collections are separate. Keep the
+prefix through setup retries. The core queries remain visible; helper code is
+collapsed under its heading. If setup fails, follow the notebook's safe error
+label and stop the database exercises until the connection is repaired. There
+is no automatic local substitute for the required Atlas work.
+
 ## Class Materials
 
 - [Week 14 student deck](week_14_polyglot_incident.pptx)
 - [Week 14 PDF handout](week_14_polyglot_incident.pdf)
 - [Week 14 transcript](week_14_polyglot_incident_transcript.md)
-- [Guided incident notebook](materials/notebooks/08_polyglot_incident.ipynb), using SQLite and Python without a database account or package installation
+- [Guided incident notebook](materials/notebooks/08_polyglot_incident.ipynb), using PyMongo to read and write real MongoDB Atlas Free collections
 - [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08_polyglot_incident.ipynb) for Lab 1; save a working copy in Drive.
 
 <!-- videos:start -->
@@ -61,14 +80,17 @@ path. Exact deadlines and presentation slots come from Brightspace.
 | 34–43 | One organized package and the 5–7 minute demonstration | 10–11 |
 | 43–50 | Rubric, questions, and the next project task | 12–13 |
 | 50–65 | Authoritative status, a derived copy, and the outbox | 14–19 |
-| 65–95 | Guided notebook Cells 01–04: rollback and committed updates | 20–23 |
+| 65–75 | Setup A–C and Cell 01: connect to Atlas and inspect the practice documents | 20 |
+| 75–95 | Cells 02–04: real transaction rollback and committed updates | 21–23 |
 | 95–100 | Explain what committed and what has not yet been delivered | 23 |
 
 Read the [complete data reference](DATA_REFERENCE.md) before running the notebook.
 The supplied incident describes PostgreSQL and MongoDB. The executable lesson
-uses a disposable SQLite database and Python dictionaries. It requires no Atlas
-or Supabase account and no package installation. Colab itself requires a Google
-sign-in; local Jupyter is also available.
+uses **real MongoDB Atlas Free** for four collections: authoritative tickets,
+outbox events, a resident projection, and a separate rebuild candidate. PyMongo
+sends the transactions and queries from Colab to Atlas. This exercise uses one
+Atlas cluster; it does not establish a live PostgreSQL-to-MongoDB integration.
+Local Jupyter can run the same Atlas connection.
 
 ## Day 2: Delivery, Incident Lab, and Project Clinic
 
@@ -114,11 +136,11 @@ The required lab uses complete-state events for one ticket. Now imagine version
 17 says "add one item" and version 18 says "add two items." If 18 arrives first,
 explain why ignoring 17 loses an effect even with a monotonic version guard.
 Propose an ordered replay or reconciliation strategy and a missing-version alert.
-Do not claim the dictionary model implements a concurrent production consumer.
+The atomic update runs on Atlas. This short exercise does not implement a production relay, queue, or consumer service.
 
 ## Industry/Career Connection — Netflix: changes and snapshots must agree
 
-Netflix's 2019 DBLog account explains propagating committed database changes and combining log processing with chunks of a table dump. Keeping downstream stores current requires controlling the interaction between past snapshot rows and newer changes. We use a small classroom model to explore transaction boundaries and version checks. A platform engineer should identify the authoritative source, replay behavior, and reconciliation evidence before calling a derived view repaired.
+Netflix's 2019 DBLog account explains propagating committed database changes and combining log processing with chunks of a table dump. Keeping downstream stores current requires controlling the interaction between past snapshot rows and newer changes. We use small Atlas collections to execute transactions, version checks, and reconciliation; the cross-engine architecture remains the discussion case. A platform engineer should identify the authoritative source, replay behavior, and reconciliation evidence before calling a derived view repaired.
 
 Read the [company's own account](https://netflixtechblog.com/dblog-a-generic-change-data-capture-framework-69351fb9099b).
 
