@@ -48,8 +48,12 @@ No production credentials need to be changed for this paper incident.
 
 Click **Open in Colab** above. You can also
 [download the guided notebook](materials/notebooks/08_polyglot_incident.ipynb) for local Jupyter.
-It uses SQLite for the instructor's transaction demonstration and dictionaries
-for the projection experiment. It never connects to a cloud database.
+Run Setup A–C and Cells 01–04 first, using your existing **Atlas Free** cluster.
+The notebook executes real PyMongo transactions and writes real Atlas documents.
+Its four isolated collections hold the source tickets, outbox, resident projection,
+and rebuild candidate. The supplied incident above describes a two-engine
+architecture; the runnable exercise uses one Atlas cluster to practice the
+transaction and repair mechanisms. It does not connect to PostgreSQL.
 
 In **Section 2: Duplicate and Delayed Events**, predict which deliveries apply
 before running. Move version 16 to the **end** of `deliveries` and rerun that
@@ -62,11 +66,20 @@ version-17 observation in the incident above. In Section 3, use the reconciliati
 example to identify a broader check before closing the incident. It demonstrates
 why three source rows and three projection records can still disagree.
 
-This model assumes one ordered version sequence **per ticket** and events that
+This exercise assumes one ordered version sequence **per ticket** and events that
 contain the complete projected state. If events only contain changes such as
-"increment by one," skipping versions can lose effects. Concurrent production
-consumers also need an atomic comparison-and-update; a separate Python read and
-write would race. We will discuss that boundary in class.
+"increment by one," skipping versions can lose effects. The notebook uses an atomic `update_one` filter and `$set` on Atlas, then
+reads the stored document back. A separate Python read and unconditional write
+would not provide that guarantee. The loop controls delivery order for this
+exercise; it is not a deployed messaging service.
+
+Open Atlas **Data Explorer**, choose the database and resident collection printed
+by setup, and find `{ "ticket_id": 1008 }`. Refresh after each run to compare
+the stored status and version with the notebook output. A Python dictionary
+printed by PyMongo is a returned document, not a replacement for Atlas storage.
+Cell 07 writes a separate candidate collection and reads it back for verification.
+Cell 08 closes the client; it does not delete cloud data. Optional cleanup names
+and removes only this notebook's four collections after confirmation.
 
 **Submit:** one short incident update stating the user impact, observed failure,
 repair, and the duplicate/delayed-event behavior you tested. Include the final
