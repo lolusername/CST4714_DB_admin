@@ -4,11 +4,11 @@ When does an index help? It depends on the query, the column, and the data.
 
 2
 00:00:07,700 --> 00:00:10,200
-The table stores rows in arrival order.
+This sketch shows one physical row layout. Heap order is not guaranteed.
 
 3
 00:00:10,700 --> 00:00:14,266
-With no index on lname, the only way is to check every row.
+This example checks every row without an index on lname.
 
 4
 00:00:14,766 --> 00:00:23,866
@@ -36,7 +36,7 @@ Same two rows, different route.
 
 10
 00:00:41,766 --> 00:00:47,966
-On a table this tiny, PostgreSQL may still choose a Seq Scan. The win grows with the table.
+On a tiny table PostgreSQL may choose a Seq Scan. Benefits depend on size, selectivity, and workload.
 
 11
 00:00:48,466 --> 00:00:52,033
@@ -44,11 +44,11 @@ This query asks for every row. The index can't eliminate any of them.
 
 12
 00:00:52,533 --> 00:00:58,733
-Reading the table straight through is cheaper than walking the index and fetching every row.
+The planner may estimate a table scan costs less here than index traversal plus row fetches.
 
 13
 00:00:59,233 --> 00:01:03,800
-A sorted list of LAST names can't find a FIRST name. Full scan again.
+This last-name index cannot target the first-name filter. This query scans the table.
 
 14
 00:01:04,300 --> 00:01:10,500
@@ -56,7 +56,7 @@ The name users_lname_idx is only a label. ON users (lname) decides which column 
 
 15
 00:01:11,000 --> 00:01:13,800
-The table just adds the row at the end...
+The sketch adds the row here; actual heap placement can differ..
 
 16
 00:01:14,300 --> 00:01:16,800
@@ -76,5 +76,5 @@ Compare the plan, rows, and buffers before and after, on the same query and data
 
 20
 00:01:34,000 --> 00:01:44,000
-Remember: An index is a sorted copy of a column plus row locations. It helps when the WHERE clause uses that column and few rows match. No WHERE, or a different column: it can't skip anything. Every INSERT / UPDATE / DELETE also maintains the index. Don't guess: check the chosen plan with EXPLAIN.
+Remember: This B-tree index stores ordered keys with row locations. Useful filters and ordering depend on the index and workload. Neither example narrows matches through this last-name index. Indexes add storage and write work; some updates avoid index changes. Don't guess: check the chosen plan with EXPLAIN.
 

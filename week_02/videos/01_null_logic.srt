@@ -56,7 +56,7 @@ The subquery's list contains NULL, from tickets 1004 and 1009.
 
 15
 00:00:59,100 --> 00:01:02,600
-TRUE AND UNKNOWN is UNKNOWN. Every user fails the same way: zero rows.
+Matching assigned IDs yield FALSE; other IDs yield UNKNOWN. Neither passes WHERE.
 
 16
 00:01:03,100 --> 00:01:05,600

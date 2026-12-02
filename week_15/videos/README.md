@@ -2,11 +2,11 @@
 
 Short silent animations with on-screen captions. Each video has a matching `.srt` subtitle file. The diagrams trace the steps in each example.
 
-## [Four tickets, two totals: the course in one report](01_four_tickets_two_totals.mp4) (1:32)
+## [SQL reference: four tickets, two totals](01_four_tickets_two_totals.mp4) (1:32)
 
-[![Four tickets, two totals: the course in one report](01_four_tickets_two_totals.png)](01_four_tickets_two_totals.mp4)
+[![SQL reference: four tickets, two totals](01_four_tickets_two_totals.png)](01_four_tickets_two_totals.mp4)
 
-The backlog says three active tickets but staff counts add up to two. Define each population, trace the left join, break it on purpose, and recognize the same check in restores and projections.
+This SQL comparison explains why three active tickets and staff counts totaling two can both be correct. Trace the LEFT JOIN and its counting conditions, then compare the populations with the required Atlas notebook.
 
 [Watch](01_four_tickets_two_totals.mp4) · [Subtitles](01_four_tickets_two_totals.srt)
 
@@ -14,7 +14,7 @@ The backlog says three active tickets but staff counts add up to two. Define eac
 
 [![From lab evidence to a portfolio bullet](02_evidence_to_bullet.png)](02_evidence_to_bullet.mp4)
 
-A tool list says little. Gather the query, result, and experiment you actually ran, build a resume bullet and a STAR-R story where every phrase points to that evidence, and cut claims you cannot support.
+Use the Atlas review query, its zero-inclusive counts, and an assignment transaction that is read back and aborted to write a portfolio bullet and a STAR-R story. Name the classroom environment and the results you observed.
 
 [Watch](02_evidence_to_bullet.mp4) · [Subtitles](02_evidence_to_bullet.srt)
 

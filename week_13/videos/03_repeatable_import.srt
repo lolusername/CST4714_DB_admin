@@ -16,7 +16,7 @@ A ten-second timeout lets the client report connection problems.
 
 5
 00:00:16,400 --> 00:00:19,500
-Creating a client sends nothing. The ping is a real round trip.
+Creating a client does not prove connectivity. The ping is a real round trip.
 
 6
 00:00:20,000 --> 00:00:22,300

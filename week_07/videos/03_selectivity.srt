@@ -20,7 +20,7 @@ Seq Scan: read every page once, in order, and test each row.
 
 6
 00:00:23,600 --> 00:00:29,000
-4 pages vs 40: the index wins easily.
+4 heap pages vs 40; index-page and cache costs also matter.
 
 7
 00:00:29,500 --> 00:00:31,000
@@ -36,7 +36,7 @@ Seq Scan: read every page once, in order, and test each row.
 
 10
 00:00:41,000 --> 00:00:44,400
-Every page has a match, so the index can't skip any. Reading them straight through is cheaper.
+Every page has a match, so the index can't skip any. A sequential scan often costs less for this distribution.
 
 11
 00:00:50,500 --> 00:00:54,000
@@ -44,5 +44,5 @@ There is no magic cutoff. The planner ESTIMATES the cost of each path and picks 
 
 12
 00:00:56,600 --> 00:01:06,600
-Why a sequential scan can be cheaper: Selectivity = matching rows ÷ total rows. Few rows needed (low %): an index can skip most pages. Most rows needed (high %): just read every page once. Small tables: a scan is cheap anyway. The index may not match the query's column.
+Why a sequential scan can be cheaper: Selectivity = matching rows ÷ total rows. Few matches can mean fewer heap pages; their distribution matters. Many matches can favor a sequential scan. Small tables: a scan is cheap anyway. The index may not match the query's column.
 

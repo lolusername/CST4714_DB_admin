@@ -1,6 +1,6 @@
 1
 00:00:02,100 --> 00:00:03,600
-Schema validation: which documents may exist? A focused $jsonSchema rule checks every relevant write
+Schema validation: which writes are accepted? A focused $jsonSchema rule checks every relevant write
 
 2
 00:00:06,500 --> 00:00:10,000
@@ -8,7 +8,7 @@ Installed with collMod on tickets. It checks presence, types, and allowed values
 
 3
 00:00:10,500 --> 00:00:14,800
-Every insert or update to tickets must pass through it.
+Here, strict/error checks writes. An authorized validation bypass can skip the check.
 
 4
 00:00:15,300 --> 00:00:20,000

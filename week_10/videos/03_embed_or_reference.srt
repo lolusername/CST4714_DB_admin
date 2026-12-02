@@ -16,7 +16,7 @@ But every event makes this one document bigger, without a bound.
 
 5
 00:00:24,700 --> 00:00:28,700
-Patterns 4 and 5 push back: unbounded growth, and every report digs through every ticket.
+Patterns 4 and 5 expose growth and reporting costs: full-history reports may process many embedded arrays.
 
 6
 00:00:31,900 --> 00:00:35,400

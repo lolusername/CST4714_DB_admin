@@ -60,7 +60,7 @@ The snapshot preserves the status at the time of the event: open.
 
 16
 00:01:09,000 --> 00:01:11,500
-Every obligation doubles, and new ones appear at the boundary.
+Another store adds operating work and coordination at the boundary.
 
 17
 00:01:12,000 --> 00:01:14,500

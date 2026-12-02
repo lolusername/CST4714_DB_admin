@@ -44,7 +44,7 @@ Restore into a separate, empty target. Check the hash before parsing.
 
 12
 00:00:52,000 --> 00:00:54,800
-Load the documents from the file, then rebuild the indexes and validator separately.
+Extended recovery: rebuild indexes and validators separately. These checks are optional in the required lab.
 
 13
 00:00:57,700 --> 00:01:01,566
@@ -72,5 +72,5 @@ Then test the rebuilt rules: a duplicate ticket_id and invalid documents must be
 
 19
 00:01:21,266 --> 00:01:31,266
-Remember: Replicas copy a deletion as faithfully as an insert. Recovery needs a separate artifact: its moment sets the recovery point. RPO (data gap) and RTO (time to service) pass or fail separately. Atlas Free: no native backup. Export and restore yourself, elsewhere. Check the count, values, and rules.
+Remember: Replicas copy a deletion as faithfully as an insert. Recovery needs a separate artifact: its moment sets the recovery point. RPO (data gap) and RTO (time to service) pass or fail separately. This class exports and restores documents. Check current Atlas plan features. Check the count, values, and rules.
 

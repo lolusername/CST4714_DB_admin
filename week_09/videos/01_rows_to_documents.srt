@@ -60,11 +60,11 @@ Access patterns from the chapter. Each shape makes different work direct.
 
 16
 00:00:56,300 --> 00:00:58,300
-Embedding makes the page and one-ticket changes direct, single-document atomic.
+In MongoDB, one update to an embedded document is atomic. JSON layout alone makes no such promise.
 
 17
 00:00:58,800 --> 00:01:01,200
-Separate events support long history and cross-ticket reports, at the cost of a second query.
+Separate events support long history and cross-ticket reports, with additional lookup work.
 
 18
 00:01:01,700 --> 00:01:04,100

@@ -32,11 +32,11 @@ But tickets keep collecting events, for years.
 
 9
 00:00:35,833 --> 00:00:40,633
-The document grows without bound. Every read of the ticket carries it all.
+The array grows without bound. Reading the whole ticket carries that history.
 
 10
 00:00:41,133 --> 00:00:42,933
-A cross-ticket report must dig into every ticket's nested array.
+A report over complete event history may need to unwind many ticket arrays.
 
 11
 00:00:47,233 --> 00:00:50,533

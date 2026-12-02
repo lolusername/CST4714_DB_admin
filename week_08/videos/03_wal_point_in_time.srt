@@ -4,7 +4,7 @@ Point-in-time recovery. A base backup plus an unbroken chain of write-ahead log
 
 2
 00:00:07,500 --> 00:00:09,900
-Every committed change is first described in the write-ahead log (WAL).
+For logged tables, WAL records changes before their data pages are written.
 
 3
 00:00:10,400 --> 00:00:11,600
@@ -20,7 +20,7 @@ The 14:17 DELETE from the incident is in the log too, as one more committed chan
 
 6
 00:00:19,300 --> 00:00:20,900
-A base backup copies the database's storage at one point. Here, 13:00.
+This physical base backup starts at 13:00. WAL is needed to reach a consistent state.
 
 7
 00:00:21,400 --> 00:00:24,000
@@ -36,7 +36,7 @@ Restore the base backup somewhere separate, then replay the log forward.
 
 10
 00:00:35,100 --> 00:00:37,900
-Replay stops at the target. The DELETE is never applied to this copy.
+Recovery stops at the target. The recovered state excludes the committed deletion.
 
 11
 00:00:38,400 --> 00:00:40,600

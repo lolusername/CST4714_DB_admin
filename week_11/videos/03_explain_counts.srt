@@ -20,7 +20,7 @@ COLLSCAN: every document is read to find the 2,000 open ones.
 
 6
 00:00:25,600 --> 00:00:31,000
-All open candidates are sorted in memory to pick the newest 20.
+The sort examines the open candidates to keep the newest 20.
 
 7
 00:00:31,500 --> 00:00:34,500
@@ -60,5 +60,5 @@ Same pipeline, same data, before and after: then compare the counts.
 
 16
 00:01:07,500 --> 00:01:17,500
-Remember: Check both the limit and the number of documents examined. Read nReturned, totalDocsExamined, totalKeysExamined together. COLLSCAN + SORT vs IXSCAN + FETCH: same 20 answers, different work. An index serves the start of a pipeline, before $group / $unwind. Reordering $limit or $match can change the answer. Check results first.
+Remember: Check both the limit and the number of documents examined. Read nReturned, totalDocsExamined, totalKeysExamined together. COLLSCAN + SORT vs IXSCAN + FETCH: same 20 answers, different work. This index serves the collection read before $group / $unwind. Reordering $limit or $match can change the answer. Check results first.
 
