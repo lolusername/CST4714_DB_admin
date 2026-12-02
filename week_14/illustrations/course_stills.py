@@ -38,7 +38,7 @@ class RepeatImport(Scene):
   for x,label,count in [(-5.2,'Empty target','0'),(0,'After first import','75'),(5.2,'After second import','75')]:
    text(self,label,x,1.9,30,BLUE,True,width=4.8);text(self,count,x,.5,78,bold=True)
   arrow(self,-3.45,.5,-1.55,.5);arrow(self,1.7,.5,3.5,.5)
-  text(self,'Key: cveID → SQL cve_id',0,-1.15,34)
+  text(self,'Atlas match key: cveID (unique)',0,-1.15,34)
   rule(self,-2.0);text(self,'Do not reset before the repeat. Check fields as well as counts.',0,-2.65,31,bold=True)
 class VersionGuard(Scene):
  def construct(self):
