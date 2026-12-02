@@ -18,7 +18,7 @@ Today we follow one request through those boxes. Next meeting we look at the row
 
 ## Slide 2
 
-Here is the case we will use all week. It is a fictional repair desk, and it is small on purpose, so you can hold all of it in your head.
+Here is the case we will use all week. The fictional repair desk gives us a complete set of records to trace through each query.
 
 Look at the first card, stored facts. Each ticket has an ID, a subject, a status, and an assignee, and one row represents one request. The ID matters most. It lets us talk about the same request even when its subject or status changes.
 
@@ -65,7 +65,7 @@ Why bother with the distinctions? Because a broken query is a different problem 
 
 ## Slide 5
 
-This is a real Supabase project screen, captured for the course in August 2026, with the account details redacted. Notice what it shows: the project overview, the health of the service, resource use. Open Data Explorer to inspect the ticket collection. Use the labels to find the same tools as the interface changes. Learn what each tool is for.
+This is a real Supabase project screen, captured for the course in August 2026, with the account details redacted. Notice what it shows: the project overview, the health of the service, resource use. Use the Table Editor to inspect PostgreSQL tables, or the SQL Editor to run a query. Use the labels to find the same tools as the interface changes. Learn what each tool is for.
 
 Look at the two boxes at the bottom. The first one is what the platform adds: the dashboard, managed infrastructure, API services, authentication, logs, and configuration. The second is what PostgreSQL still does: tables, SQL, constraints, transactions, query planning, indexes, and roles. Supabase gives each project a real PostgreSQL database. All the relational work happens there.
 
@@ -73,7 +73,7 @@ Supabase has a table editor and a SQL editor. The table editor lets you look at 
 
 Authentication is one of the platform services. It can tell the application who is signed in. Permissions determine what each person may read. That still takes authorization rules, which we build later with tests that should succeed and tests that should be refused.
 
-Here is why this matters for our mystery. A green "healthy" status tells you the service is running. Use the active-ticket rule to check the dashboard. Only the query and its result can. Use the supplied examples this week.
+Here is why this matters for our mystery. A green "healthy" status tells you the service is running. To check whether the dashboard includes every active ticket, compare the query result with the active-ticket rule and the supplied records.
 
 [Sources]
 - https://supabase.com/docs/guides/database/overview
@@ -120,7 +120,7 @@ Back to the mystery. Look at the top box, the observed symptom: the form reports
 
 Look at the response at the bottom: HTTP 201 Created, ticket_id 1004, status new. In HTTP, 201 means the request succeeded and created something. But it is one observation, and we still have to connect it to the stored row and to the later read.
 
-So we check the path in four steps, the four numbered boxes. One, client: did the browser send the request we think it sent? Two, API: what status and body came back? Three, database: did the command actually commit? The database commits the transaction before the application reports success. Four, the read path: is the query that builds the dashboard filtering the ticket out?
+So we check the path in four steps, the four numbered boxes. One, client: did the browser send the request we think it sent? Two, API: what status and body came back? Three, database: did the command actually commit? A successful write endpoint should report success after the database commits. We need evidence that this endpoint did so. Four, the read path: is the query that builds the dashboard filtering the ticket out?
 
 The write path and the read path are separate, and each can fail on its own. The lab gives you the stored rows, so you can check step four. If ticket 1004 is in the table and missing from the result, the rows do not support "it was deleted." A filter can drop a row, and so can a join that finds no match.
 
@@ -282,7 +282,7 @@ Next week is a substantial SQL review. We write filters, handle NULL carefully, 
 
 ## Slide 18
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Following one request (1:24); Selection and projection (1:34); Where did the requests go? (1:18). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 1 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 1 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 19
 
@@ -297,6 +297,7 @@ Editable static Manim source is provided in illustrations/teaching_stills.py. Us
 GitLab published an unusually detailed account of its January 2017 outage. Data was accidentally removed from the primary database, and several expected backup paths did not provide the recovery they needed. The company’s Git repositories and its application database were different stores. Knowing which service failed helps us identify the affected data. Our dashboard example traces how a query handles a saved ticket. The connection is the habit of checking the actual system boundary and evidence. A DBA or reliability engineer needs to explain that difference clearly.
 
 Source: GitLab engineering postmortem · February 10, 2017
+
 https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
 
 The career connection is a teaching interpretation. Apply the case's diagnostic method to the course dataset.

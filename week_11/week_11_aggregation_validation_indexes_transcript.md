@@ -10,7 +10,7 @@ Picture a manager opening a dashboard that says three active requests. The page 
 
 So on Day 1 we take four tickets, follow a summary through every stage of a MongoDB pipeline, and add a useful calculation. Validation is not needed for this lab. The optional reference examines how to require a real opening date whenever the application writes a ticket. Run the supplied code, inspect its result, and change the grouping.
 
-On Day 2 we look at an ordered queue. The page shows twenty requests, but the database might look at thousands to find them. We add a compound index and check that the answer stays the same while the work goes down.
+On Day 2 we look at an ordered queue. The page shows twenty requests, but the database might look at thousands to find them. We add a compound index, check that the answer stays the same, and compare the work before and after.
 
 Chapter 11 covers all of this in more detail. Back your index decision with the measurements you collect. The optional reference examines where a validation rule stops.
 
@@ -84,7 +84,7 @@ Sources: Original fixture-derived results. Group stage: https://www.mongodb.com/
 
 Now we assemble the full baseline pipeline. Four stages in a Python list: match, the group stage from the last slide, a project, and a sort. Each stage receives the output of the stage before it.
 
-The project stage is the one people stumble on, so look closely. After grouping, _id holds the category value. The grouped _id contains the category value. So we copy it into a field with an honest name. Category gets dollar underscore id. The zero next to _id hides the original field, and the one next to active_count keeps the count we already calculated.
+After grouping, _id holds the category value. The project stage copies that value into a field named category. Category gets dollar underscore id. The zero next to _id hides the original field, and the one next to active_count keeps the count we already calculated.
 
 Then $sort with category 1 puts the categories in ascending order. Look at the result table: sanitation 1, then streetlight 2. That table is just what the pipeline returns. Nothing new was stored in the database.
 
@@ -108,9 +108,9 @@ Sources: Course worked extension. Conditional expression: https://www.mongodb.co
 
 Here is what the extended summary should look like. Sanitation: 1 active, 0 urgent, newest opening February 2. Streetlight: 2 active, 1 urgent, newest opening February 4.
 
-Here is the habit I want you to build. Explain the streetlight row without looking at any aggregation code. Its tickets are 1001 and 1004. Ticket 1001 is urgent and opened February 1. Ticket 1004 is low priority and opened February 4. Count them: two. Count the urgent one: one. Take the later date: February 4. If you can say that out loud from the source IDs, you actually understand the result, and you are not just trusting the output.
+Here is the habit I want you to build. Explain the streetlight row without looking at any aggregation code. Its tickets are 1001 and 1004. Ticket 1001 is urgent and opened February 1. Ticket 1004 is low priority and opened February 4. Count them: two. Count the urgent one: one. Take the later date: February 4. Tracing the source IDs gives us an independent check of the result.
 
-Now look at the caution at the bottom. Ticket 1003 is urgent and it is a streetlight ticket, but it is resolved, so it contributes to none of these totals. That ticket is in the fixture on purpose, as a trap. Suppose a mistake let 1003 into urgent count but kept it out of active count. Every number would still look plausible, but the columns would no longer describe the same set of tickets.
+Now look at the caution at the bottom. Ticket 1003 is urgent and it is a streetlight ticket, but it is resolved, so it contributes to none of these totals. That ticket provides a counterexample to counting all urgent tickets. Suppose a mistake let 1003 into urgent count but kept it out of active count. Every number would still look plausible, but the columns would no longer describe the same set of tickets.
 
 That is why checking a report means checking its definitions, not only its arithmetic. A column name does not tell you what was counted. In the lab's explanation cell, name the source IDs and the condition that selected them, including anything unexpected you had to fix.
 
@@ -122,9 +122,9 @@ Now a different question. Expand the events array to produce one row per event. 
 
 $unwind takes a document with an array and emits one document per element. Then project keeps the ticket ID and reads the event's type, and sort orders by ticket ID and then by event type.
 
-Look at the result table: 1001 assigned, 1001 created, 1002 created. Three rows. Two quick points. Assigned appears before created only because the sort is alphabetical. The sort orders the event labels alphabetically. And ticket 1004 is gone entirely. A default $unwind produces nothing for an empty array, so a ticket with no events contributes no rows.
+Look at the result table: 1001 assigned, 1001 created, 1002 created. Three rows. Two quick points. Assigned appears before created because the query sorts event labels alphabetically, rather than by event time. And ticket 1004 is gone entirely. A default $unwind produces nothing for an empty array, so a ticket with no events contributes no rows.
 
-This is a perfectly good operation when events are what you want to analyze. If you want to count event types, you need the individual events. The problem comes when you put this stage in front of a ticket count. A ticket with two events now shows up twice. And here is the sneaky part: every row still has a ticket_id field, so the output looks like ticket rows. Read the IDs to see how many times each ticket appears. Trace a source record through the stage to identify what each output row represents.
+This is a perfectly good operation when events are what you want to analyze. If you want to count event types, you need the individual events. The problem comes when you put this stage in front of a ticket count. A ticket with two events now shows up twice. Every output row still has a ticket_id field, but repeated IDs now identify separate events. Read the IDs to see how many times each ticket appears. Trace a source record through the stage to identify what each output row represents.
 
 Sources: Notebook 07 event arrays. Unwind behavior: https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/
 
@@ -192,7 +192,7 @@ Submit the Colab link to your completed notebook in Brightspace. Make sure the i
 
 Validation is not needed for this lab. It remains optional reference. Keep the reference section collapsed and do not run it or include validation answers in this lab submission. The work for this lab ends with the aggregation explanation.
 
-Use the local practice mode for today’s aggregation. It computes the pipeline results from the four-ticket fixture. When your work and outputs are saved, any cleanup should affect only this notebook’s uniquely named practice collection. Keep the saved Colab copy accessible to the instructor.
+Use the local practice mode for today’s aggregation. It computes the pipeline results from the four-ticket fixture. When your work and outputs are saved, cleanup removes only tickets from this run’s uniquely named practice database. Keep the saved Colab copy accessible to the instructor.
 
 Sources: Week 11 Lab 1 and Notebook 07; instructor’s current submission and sequencing instructions.
 
@@ -216,7 +216,7 @@ Here is the dataset for my live demonstration. Look at the table. A collection c
 
 Why such regular data? Because it lets us check the answer independently. In my setup, ticket IDs increase as the dates advance. So I can tell you in advance that the newest open ticket is 39995, the next one is 39990, and the twentieth result is 39900. If the query returns anything else, something is wrong. The query still sorts explicitly by date and ID, though. We never rely on the order the documents happened to be inserted.
 
-Read the note at the bottom. The four-ticket case explains correctness. This larger case makes query-plan work visible. With four documents, scanning everything is instant and nothing looks different. Here, there are thousands of irrelevant resolved tickets, and far more open tickets than the twenty we display, so a poor access path actually shows up in the numbers.
+Read the note at the bottom. The four-ticket case explains correctness. This larger case makes query-plan work visible. With four documents, a scan is inexpensive and timing differences may be hard to interpret. Here, there are thousands of irrelevant resolved tickets, and far more open tickets than the twenty we display, so a poor access path actually shows up in the numbers.
 
 These measurements come from the classroom dataset. Real systems have different status mixes, document sizes, and traffic, and those can change the plan. Repeat the comparison on the workload you need to support.
 
@@ -270,7 +270,7 @@ Returned documents: 20 before, 20 after. Documents examined: 10,000 before, 20 a
 
 So before the index, MongoDB read all ten thousand documents, kept the open ones, and sorted them to find the newest twenty. After the index, it walked into the open section in the right order and stopped after twenty entries. That is the access path we designed on slide 21.
 
-Now read the notes, because they keep us honest. First, both runs return the same ordered IDs and field values. That matters, because a query that returns different tickets can look faster for the wrong reason. Second, these work counts do not establish a 500-times runtime speedup. Ten thousand divided by twenty is five hundred, and it is very tempting to say that. We measured the work performed by the query.
+The notes define what these measurements support. First, both runs return the same ordered IDs and field values. That matters, because a query that returns different tickets can look faster for the wrong reason. Second, these work counts do not establish a 500-times runtime speedup. Ten thousand divided by twenty is five hundred, and it is very tempting to say that. We measured the work performed by the query.
 
 These numbers also belong to this fixture, this query, and this set of indexes. Do not expect every indexed query to examine exactly as many keys as it returns. Other filters and data distributions can need more. Our conclusion is narrower and stronger: this index cut the search and ordering work for this defined queue while keeping the answer the same.
 
@@ -348,7 +348,7 @@ Sources: Week 11 Lab 2. Assigned video: https://www.youtube.com/watch?v=1XeG3VDt
 
 ## Slide 29
 
-Last slide. Read the paragraph in the box. It is one way to describe this week's work in an interview. Notice what makes it work. It names the calculation, the error you caught, the input rule you tested, and the comparison behind an index choice. That gives an interviewer four concrete things to ask you about. Compare it with "I know MongoDB," which gives them nothing.
+Last slide. Read the paragraph in the box. It is one way to describe this week's work in an interview. Notice what makes it work. It names the calculation, the population error and the source-based checks. An interviewer can ask how the pipeline produced each result.
 
 Now read the line under it: adapt this account to the work you actually completed. If you used the local validation trace, say you interpreted the rule. If you ran the inserts against MongoDB, you can describe the actual acceptances and rejections. And watching me compare plans is different from running that comparison yourself. State what you measured.
 
@@ -364,11 +364,13 @@ Sources: Original career-communication example tied to Week 11 work. Notebook 07
 
 Validation is not needed for this lab. It remains optional reference; skip these slides in the required route.
 
+
+
 Let's switch from reading data to protecting it on the way in. A report is only as trustworthy as its inputs, and MongoDB lets us attach a validator to a collection that describes which documents are allowed.
 
 Look at the table, because each rule checks one thing and leaves something else alone. Required checks that the field exists. It says nothing about its type or value. bsonType date checks that the value is a real BSON date. It does not check whether that date is plausible. Enum checks that a value belongs to a list. It does not check whether a status change is allowed.
 
-Why spend time on that last column? Because people overclaim what a rule does. Our status list is new, open, in progress, resolved, and closed. It stops a value like almost done. But it cannot stop someone from reopening a closed ticket, because that depends on what the status was before. That needs a separate rule in the application or the database. Dates are the same: a date in the distant future still has the right type.
+The last column distinguishes each rule’s scope. Our status list is new, open, in progress, resolved, and closed. It stops a value like almost done. But it cannot stop someone from reopening a closed ticket, because that depends on what the status was before. That needs a separate rule in the application or the database. Dates are the same: a date in the distant future still has the right type.
 
 The note at the bottom matters too. A focused schema can allow additional fields. Our baseline requires ticket_id, status, and subject, and other fields can still appear. Flexibility is the point of a document database, and validation does not have to take it away. In optional study, examine this small example rule and say honestly what it protects and what it does not.
 
@@ -378,13 +380,15 @@ Sources: Schema validation: https://www.mongodb.com/docs/manual/core/schema-vali
 
 Validation is not needed for this lab. It remains optional reference; skip these slides in the required route.
 
+
+
 Here is the baseline validator as a Python dictionary. Let's read it from the outside in.
 
 The outer key, $jsonSchema, tells MongoDB what kind of rule this is. bsonType object applies to the document itself. The required list names the three fields that must be present: ticket_id, status, and subject. Then properties sets rules for individual fields. ticket_id can be either of two BSON integer types, int or long. Status has to be one of the five strings in the enum. Subject has to be a string.
 
 Notice what is not required yet: category, priority, events, and the opening date. That is deliberate. The optional example uses an opening date to demonstrate how to require a field and specify its type.
 
-Now read the note at the bottom, because it trips people up. A Python variable by itself does not install a server validator. Creating a dictionary called validator does nothing to the database. It is like typing a SQL constraint into an editor and never running it. A separate command installs it, and you will see that command on the next slide.
+The note separates a Python value from a server setting. A Python variable by itself does not install a server validator. Creating a dictionary called validator does nothing to the database. It is like typing a SQL constraint into an editor and never running it. A separate command installs it, and you will see that command on the next slide.
 
 One more thing. This looks like standard JSON Schema, but it is MongoDB's version. Words like date and long in bsonType are MongoDB-specific. Knowing where Python ends and MongoDB begins helps you diagnose problems. A Python syntax error, an unsupported command, a permission failure, and a rejected document are four different messages with four different fixes.
 
@@ -393,6 +397,8 @@ Sources: Notebook 07 baseline validator. JSON Schema validation: https://www.mon
 ## Slide 32
 
 Validation is not needed for this lab. It remains optional reference; skip these slides in the required route.
+
+
 
 The new rule says every ticket needs a real opening date. Look at the title: that takes two declarations, and here is why.
 
@@ -410,6 +416,8 @@ Sources: Notebook 07 date extension. collMod: https://www.mongodb.com/docs/manua
 
 Validation is not needed for this lab. It remains optional reference; skip these slides in the required route.
 
+
+
 Now we test the rule with one document that should pass and three that should fail, each different in one specific way. Look at the table.
 
 1099 has status new and a real BSON date: accept. 1100 has status almost_done: reject, invalid status. 1101 has an opened_at that is text shaped like a date: reject, incorrect type. 1102 has no opened_at at all: reject, missing field.
@@ -424,7 +432,7 @@ Sources: Notebook 07 test cell. Handling invalid documents: https://www.mongodb.
 
 ## Slide 34
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Follow the documents through a pipeline (1:11); Schema validation: which documents may exist? (1:05); Did the index change the work? (1:18). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 11 README. The diagrams illustrate the design.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 11 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## License
 

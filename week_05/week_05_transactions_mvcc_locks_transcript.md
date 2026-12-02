@@ -24,7 +24,7 @@ Here is the assignment we will use all through Day 1. Look at the first row of t
 
 Now the second row. Event 5998 does not exist yet. When we create it, it records that this assignment happened: who made it, the old status, and the new status. So the ticket answers "who is responsible right now," and the event answers "how did it get that way." They do different jobs, which is why we keep both.
 
-Here is the problem. Imagine the ticket update succeeds, and then the connection drops before the event is inserted. A staff member sees Agent 202 on the ticket. Someone reviewing the history finds no assignment at all. Each table, on its own, looks perfectly valid. The action is still only half done.
+Here is the problem. Imagine the ticket update commits on its own, and then the connection drops before the event is inserted. A staff member sees Agent 202 on the ticket. Someone reviewing the history finds no assignment at all. Each table, on its own, looks perfectly valid. The action is still only half done.
 
 Read the line at the bottom. Wrap related SQL statements in a transaction. PostgreSQL has no idea that these two commands belong together. We have to say so. That is what a transaction is for: drawing a boundary around changes that mean one thing to the application. In your lab the agent and the event number are different, and the tables are disposable copies, but the relationship between current state and history is exactly the same.
 
@@ -190,7 +190,7 @@ Look at the two boxes on top. The committed version of 1004 is medium and open. 
 
 The notebook runs that reader before B even starts, so you can compare both observations directly. B's update waiting for the row is a separate behavior, which we get to in two slides.
 
-Two things MVCC is not. These versions belong to one ticket. These are internal versions of one logical row. PostgreSQL eventually reclaims obsolete versions. Save long-term history in an event table. Database maintenance reclaims versions that nobody can see anymore. If you need a lasting record of what changed, you store it on purpose, like the events table from Day 1.
+These are internal versions of one logical ticket row. PostgreSQL can reclaim obsolete versions once they are no longer needed by any snapshot. If you need a lasting record of what changed, you store it on purpose, like the events table from Day 1.
 
 Also, a long-running transaction can keep old versions relevant and get in the way of that cleanup. One more reason to finish transactions promptly.
 
@@ -220,7 +220,7 @@ Now the writer. Read the two code blocks as two different connections. On the le
 
 Notice that they change different columns. That does not matter. They change the same row, and a row change has to wait for another transaction's uncommitted change to that row. So B waits, before it ever reaches its COMMIT. The fact that a reader could see medium and open a moment ago gives a second writer no permission to skip that coordination.
 
-Now look at B's SET LOCAL statement_timeout line. The timeout limits how long B waits. Read the note at the bottom: a timeout in B would not end A's transaction. If B times out, A is still holding its uncommitted change.
+Now look at B's SET LOCAL statement_timeout line. The timeout limits B’s entire statement, including its wait. Read the note at the bottom: a timeout in B would not end A's transaction. If B times out, A is still holding its uncommitted change.
 
 The notebook's code differs from the slide in small details. It sets B's fifteen-second timeout for the whole session, it adds RETURNING so you can see the row, and it gives A its own idle-in-transaction timeout as a second safety net. The mechanism is the same. It runs the sequence in one cell: B waits in a small background worker, while the main code captures the activity, ends A's transaction, and waits for B to finish. Use the notebook's persistent connections for these blocks.
 
@@ -317,7 +317,7 @@ Now the steps. Open the Lab 2 page from the Week 5 README and click Open in Cola
 
 The Supabase SQL editor lives inside your project, so it can already reach the database. Colab runs somewhere else, so it needs connection details. Read the line at the bottom: run today's code in Colab. Do not paste Python into the SQL editor, and do not treat two browser tabs as two controlled database sessions. The notebook opens and labels the real connections.
 
-The notebook's First-Time Setup section near the top walks through all of this before it asks for any credential. It creates its own lock_lab row, medium and open. The Lab 1 event IDs do not matter today.
+The notebook's First-Time Setup section near the top walks through all of this before it asks for any credential. It creates ticket 1004 in lock_lab.tickets, initially medium and open. The Lab 1 event IDs do not matter today.
 
 [Sources]
 - Week 5, Lab 2 and Notebook 02 introduction.
@@ -407,7 +407,7 @@ Next week, as the bottom of the slide says, roles and permissions determine who 
 
 ## Slide 26
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: One assignment, one transaction (1:28); Row versions and snapshots (1:22); Who is waiting on whom? (1:28). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 5 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 5 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 27
 
@@ -419,9 +419,10 @@ Editable static Manim source is provided in illustrations/teaching_stills.py. Us
 
 ## Slide 28
 
-GitLab investigated timeouts that were not explained by a simple slow-query story. Their article connects long-running transactions, subtransactions created by savepoints, and internal lightweight-lock waits. They changed their savepoint use after understanding that mechanism. Compare GitHub's lock with the row lock in the classroom exercise. The connection is how they reasoned: collect wait evidence and transaction context, then change the cause. In our lab, application names, backend PIDs, blocking PIDs, and the final row let us make a smaller but similarly evidence-based explanation.
+GitLab investigated timeouts that were not explained by a simple slow-query story. Their article connects long-running transactions, subtransactions created by savepoints, and internal lightweight-lock waits. They changed their savepoint use after understanding that mechanism. GitLab investigated internal lightweight locks; our classroom exercise observes a row-lock wait. The connection is how they reasoned: collect wait evidence and transaction context, then change the cause. In our lab, application names, backend PIDs, blocking PIDs, and the final row let us make a smaller but similarly evidence-based explanation.
 
 Source: GitLab engineering · September 29, 2021
+
 https://about.gitlab.com/blog/why-we-spent-the-last-month-eliminating-postgresql-subtransactions/
 
 The career connection is a teaching interpretation. Apply the case's diagnostic method to the course dataset.

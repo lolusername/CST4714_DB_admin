@@ -4,9 +4,9 @@ The transcript follows the slide order and includes source references.
 
 ## Slide 1
 
-Welcome to Week 15, our last week together. I want to start with a report that looks wrong. Look at the three lines on the slide. Three active tickets. Two assigned tickets. One report to explain. The support dashboard says three tickets are active, but when you add up every staff member's active count, you get two. So is the database losing a ticket? Before anyone touches the code, we have to decide whether those two numbers should even be equal. A staff workload report and a full backlog report can both be correct and still be counting different things.
+Welcome to Week 15, our last week together. I want to start with a report that looks wrong. Look at the three lines on the slide. Three active tickets. Two assigned active tickets. One report to explain. The support dashboard says three tickets are active, but when you add up every staff member's active count, you get two. So is the database losing a ticket? Before anyone touches the code, we have to decide whether those two numbers should even be equal. A staff workload report and a full backlog report can both be correct and still be counting different things.
 
-We will work this out with just four tickets, so every record stays visible. On the way we will touch almost everything from the semester: selecting rows, a left join, counting, a transaction we roll back, the same facts as JSON, and a restore whose row count matches even though a value is wrong.
+We will work this out with just four tickets, so every record stays visible. On the way we will touch almost everything from the semester: filtering documents, lookup and array counts, a transaction we abort, grouping, and a restore whose document count matches even though a value is wrong.
 
 Here is the plan. Day 1 is this worked review, and then you build one individual GitHub concept guide, which is a single README. Day 2 is final demonstrations and interview practice. Your demonstration slot follows the schedule in Brightspace, and slots may continue into the final exam meeting. The final-project assignment is still the source of its requirements. Nothing today adds extra reports or asks you to build a new application.
 
@@ -26,38 +26,38 @@ Read the line at the bottom. One ticket report connects data meaning with operat
 
 ## Slide 3
 
-This is our tool for Day 1, Notebook 09, Four Tickets, Two Different Totals. Choose Open in Colab on the weekly page and run the cells in order. Colab needs a Google sign-in, but you do not need an Atlas or Supabase account, a database password, or any package installation. Local Jupyter works too.
+Open Notebook zero nine from the Week 15 page. This review runs against your real MongoDB Atlas Free cluster through PyMongo. Complete Setup A, B and C first: install and import the driver, check the current runtime IP and Atlas access rule, then enter the driver URI privately and confirm the ping. The notebook prints safe diagnostic labels if the connection fails. Resolve that step before running the review cells.
 
-Look at the table. First row: SQLite runs inside Python, so this is real SQL with real constraints, a real rollback, and an isolated restore. But the database lives in memory, inside the notebook, completely separate from your Supabase project and your Atlas cluster. Why do it this way? Because today I want you changing things freely, and nothing you do here can damage a cloud project.
+Each run creates uniquely named practice collections for staff, tickets and the restored copy. Cell zero one loads the three staff members and four tickets we will follow throughout the lesson. The reset and restore cells are restricted to these collections.
 
-Second row: later cells turn the same ticket facts into Python dictionaries and JSON. Third row: the MongoDB pipeline you will see is a reference printed on the page. The example models the grouping in Python. The notebook never sends it anywhere.
+The table lists what we will execute: filters and projections, an aggregation report, transaction aborts, a validator rejection, grouping, and a typed document export with read-back. These are server operations on Atlas. Python supplies the dictionaries and displays the results.
 
-Let's be honest about the boundary. Use PostgreSQL or Supabase to test permissions, concurrent sessions, and application access. We use it for query meaning, a constraint failure, rollback, and a small restore. Run it once in order, then go back to the assignment cell and change one input. There is no notebook submission.
+Run the nine core cells in order. Closing the client ends the connection, but keeps the records in Atlas. The separate optional cleanup removes only the collections named for this run. There is no notebook submission; use the review to prepare the individual concept guide.
 
 [Sources]
 - Notebook 09, setup and execution boundaries.
-- https://docs.python.org/3/library/sqlite3.html
+- https://www.mongodb.com/docs/languages/python/pymongo-driver/current/
 
 ## Slide 4
 
-Here is the entire dataset. Look at the left table first: three staff members, Agent 201, Agent 202, and Agent 203. One row per staff member. Now the right table: four tickets. Ticket 1 is assigned to 201 and open. Ticket 2 is also assigned to 201, but resolved. Ticket 3 is new and has NULL in assignee_id. Ticket 4 is assigned to 202 and open.
+Here is the complete business dataset: three staff documents and four ticket documents. Agent 201 has tickets one and two, Agent 202 has ticket four, and Agent 203 has none. Ticket three has no assignee. We store that value as BSON null; PyMongo represents it as Python None.
 
-Read the definition at the bottom, because everything today depends on it. Active means new, open, or in_progress. So before we run a single query, we can predict the answer: tickets 1, 3, and 4 are active. That is three. Two of them have an assignee. Agent 203 is a real staff member with no tickets at all. Ticket 3 is a real ticket with no staff member at all. Both are legitimate. Nothing here is broken data.
+Active means new, open or in progress. Tickets one, three and four meet that definition, so the active total is three. Two of those tickets have an assignee. Agent 203 and the unassigned ticket are both valid cases that the report must handle.
 
-Why does that NULL matter so much? The schema uses this value for a ticket that is awaiting assignment. The notebook also turns on SQLite's foreign-key checking and adds a CHECK constraint on status. Those two choices let it tell an allowed unassigned ticket apart from a reference to a staff member who does not exist. Keep these two tables in your head. Every number today comes from them.
+Each ticket also has an underscore id matching its ticket ID. The setup creates a unique ticket ID index and a validator for the required fields and allowed statuses. It does not create a foreign key to staff. Before the assignment experiment, the notebook checks that the selected staff ID exists. That is an application check, distinct from the server's status validator.
+
+Keep both populations in view: the staff collection supplies the people who must appear in the workload report; the ticket collection supplies the backlog.
 
 [Sources]
 - Notebook 09, original synthetic staff and ticket fixture.
 
 ## Slide 5
 
-First query: which tickets are active? Read it the way the database does. FROM tickets is the input. WHERE keeps the rows whose status is in our active set. SELECT picks the three columns we want to see. ORDER BY ticket_id makes the order predictable, so when you compare your output with mine, the rows line up.
+This is the active-ticket query from Cell zero two. The first dictionary is the filter: status must be one of the values in ACTIVE_STATUSES. The second dictionary is the projection. A one includes a field, and the zero suppresses underscore id. We keep ticket ID, assignee ID and status.
 
-The result is IDs 1, 3, and 4. Active-ticket count: 3. Ticket 2 is gone because it is resolved. Now look at ticket 3. It is still there, even with no assignee. Why? Because we never asked about assignment. The filter only looked at status.
+Find returns a cursor. Sorting by ticket ID gives a predictable order, and list consumes the cursor so the notebook displays the documents. The expected ticket IDs are one, three and four. Ticket three remains in this result because the filter says nothing about having an assignee.
 
-This is the relational algebra from Week 2. Read the box. WHERE selects matching rows. That is selection. SELECT chooses columns. That is projection. SQL handles duplicates and NULL. Here, the result has one row per ticket. And because we kept ticket_id in the output, we can check exactly which tickets contributed. A count with no IDs behind it is much harder to argue about.
-
-When you run this in Python, ticket 3's assignee prints as None. That is just Python's spelling of SQL NULL. The row was not lost. So say the population out loud: all tickets that are currently active, including unassigned ones. That sentence is what we compare against next.
+This is the same selection-and-projection idea we used in SQL, expressed through PyMongo. The filter decides which documents qualify; the projection decides which fields we return. Neither operation changes the meaning of one result document: it still represents one ticket.
 
 [Sources]
 - Notebook 09, active_sql.
@@ -65,31 +65,25 @@ When you run this in Python, ticket 3's assignee prints as None. That is just Py
 
 ## Slide 6
 
-Before we count anything, I want you to see the rows a left join actually produces. Staff is on the left. The matching rule has two parts: the assignee has to equal the staff ID, and the ticket has to be active.
+For the staff report, we start from staff and use lookup to match agent ID with the ticket's assignee ID. Lookup adds an array of matching tickets to each staff document. We then filter that array to active statuses.
 
-First row: Agent 201 matches ticket 1, open. Ticket 2 also belongs to 201, but it is resolved, so it fails the active part and does not match. Second row: Agent 202 matches ticket 4. The third row is the interesting one. Agent 203 has no matching active ticket, but because staff is on the left, the join keeps that staff row anyway and fills the ticket columns with NULL.
+Agent 201's lookup initially finds tickets one and two, but the active filter removes resolved ticket two. Its remaining array contains ticket one. Agent 202's array contains ticket four. Agent 203 has an empty array, and the staff document remains in the pipeline.
 
-That NULL row is a joined result row. Nobody inserted anything, and ticket 3 has not been assigned to Agent 203.
-
-So where is ticket 3? Read the second line in the box. Its assignee is NULL, and NULL does not equal any staff ID, so it matches nobody. A left join promises to keep every row from the left side. It makes no promise about the right side. Inspect the preserved side and the match rule to explain the result.
-
-Now predict: if Agent 201 had two active tickets, you would get two rows for that agent before grouping. Which brings us to the real question. Which column do we count?
+That gives us the three rows shown here. The important distinction is between an empty array and an absent staff member. We want Agent 203 present with zero active tickets. Ticket three has a null assignee, so it matches no staff ID. It belongs to the backlog but not to any person's assigned workload.
 
 [Sources]
-- Course textbook, Chapter 15, worked SQL example.
+- Course textbook, Chapter 15; SQL reference for the equivalent staff population.
 - https://www.postgresql.org/docs/current/queries-table-expressions.html
 
 ## Slide 7
 
-Here is the full staff report. Read it top to bottom. We select the agent ID and the name, plus COUNT of t.ticket_id as active_count. FROM staff on the left, LEFT JOIN tickets. The ON clause has the two-part match we just traced: the assignee equals the agent, and the status is active. Then GROUP BY the agent ID and name, and ORDER BY the agent ID.
+Here is the pipeline behind that report. Read it from top to bottom. Lookup names the tickets collection, matches agent ID to assignee ID, and writes the matches into assigned_tickets.
 
-Two choices make this report correct, and I want you to be able to explain both. First, the status test lives inside ON. Read the first line of the box. The ON condition defines a matching active ticket. Because "active" is part of what counts as a match, the left join can still keep a staff member with zero matches. And that is the question we were asked: every staff member, including zero.
+Set adds active_tickets. Its filter walks the matched array using the variable ticket; the double dollar sign refers to that variable. The condition keeps an element when its status is in ACTIVE_STATUSES. An empty input array remains empty.
 
-Second, look at what we count. COUNT of a column skips NULLs. Agent 203's placeholder row has a NULL ticket_id, so it adds nothing. That is how we get a real zero without inventing a fake ticket.
+Project keeps the staff identity and name, and computes active_count with size. Size counts array elements, so Agent 203 gets zero without creating a ticket placeholder. Finally, sort puts the staff IDs in order, and list consumes the aggregation cursor.
 
-One more detail. Why group by the ID and not just the name? Because two people can share a display name. Group only by name and you could quietly merge two people's workloads into one. The name is for reading. The ID is the identity.
-
-In the notebook, this statement is saved as report_sql, so we can rerun the exact same report after we change the data.
+The notebook separates the lookup and filter stages into report_join so the counterexamples can reuse them. This compact version shows the same stages together. We can check every result against the four source tickets before relying on the output.
 
 [Sources]
 - Notebook 09, report_sql.
@@ -97,48 +91,46 @@ In the notebook, this statement is saved as report_sql, so we can rerun the exac
 
 ## Slide 8
 
-And here is the result. Agent 201, one. Agent 202, one. Agent 203, zero. Add them up and you get two. Our first query said three active tickets. So which query is wrong?
+The staff report returns one for Agent 201, one for Agent 202 and zero for Agent 203. Its counts sum to two. The active-ticket query returned three. Both results are correct because they count different populations.
 
-Neither one. Look at the line across the middle: assigned active, 2. Unassigned active, 1. All active, 3. Two plus one is three. The difference is ticket 3, the unassigned one. The staff report did exactly what the join and the count asked for. It counts tickets that belong to staff, and ticket 3 belongs to nobody.
+The difference is ticket three. It is active, but it has no assignee. The staff report starts from staff and counts tickets matched to those people. The backlog query starts from tickets and includes an active ticket whether or not it is assigned.
 
-Check which population the report includes. It is whether the dashboard says what it is showing. If a manager looks at this staff table and treats it as the whole backlog, ticket 3 is invisible to them. That is an application design problem, even though every query is valid. Read the bottom line: a staff workload report needs a separate unassigned category to describe the full backlog. You could show an unassigned queue next to the staff counts, or add a clearly labeled unassigned row. What you must not do is assign the ticket to a made-up person just to make the sum match.
-
-Here is the habit I want you to keep. When two totals disagree, define each population, then explain the gap with actual record IDs. It works the same way for event counts, document groups, restores, and synchronized copies.
+For a manager who needs the whole backlog, add a separate unassigned category or display the unassigned count alongside staff workloads. Assigning that ticket to an arbitrary person would change the facts to fit the report. Instead, name the population and show the record that explains the difference.
 
 [Sources]
 - Notebook 09, active and staff query results.
 
 ## Slide 9
 
-Run Cells 02 and 03 and compare the returned IDs and totals. Active ticket IDs are one, three, and four. The assigned ones are one and four. Ticket three is unassigned, so it is outside the matched staff workload. The left join keeps Agent 203 even though there is no matching active request, and counting ticket_id gives that agent zero. Nothing is contradictory about three active tickets and only two assigned active tickets. Cell 05 temporarily assigns ticket three to an existing agent, then rolls the change back. Use that controlled comparison when explaining the join in the concept guide.
+This illustration follows the same four tickets. The staff report includes tickets one and four. Ticket two is resolved, and ticket three is active but unassigned. Agent 203 remains visible with zero.
+
+In Atlas, lookup and the filtered arrays preserve that staff population. The SQL reference video uses a left join and a count of matching ticket IDs to express the equivalent report. The mechanisms differ, but the records included in each total are the same.
+
+Cell zero five lets us change one fact temporarily: assign ticket three to Agent 203 inside a transaction. Predict the staff counts and the full active count before running it. Then compare the result during the transaction and after the deliberate abort.
 
 ## Slide 10
 
-Now let's break the report on purpose, two different ways, because that is how you prove you understand the correct version.
+Cell zero four changes the report in two ways. The correct version uses size on each filtered array, giving Agent 203 zero.
 
-Look at the table. The first row is our correct report: count ticket IDs, with the status test in ON. Agent 203 gets zero.
+The first incorrect version unwinds active_tickets while preserving empty arrays, then sums one for every resulting document. That preserved Agent 203 document is counted as though it were a ticket. The counts sum to three, but they describe the wrong assignment. Matching the backlog total does not validate the report.
 
-Second row: swap in COUNT star. COUNT star counts every row, including Agent 203's NULL placeholder. So Agent 203 gets one, for a ticket that does not exist. And here is the trap, in the box at the bottom. The COUNT star version totals 3. One plus one plus one. It matches the backlog, by accident. It did not find ticket 3. It counted a placeholder from a completely different population. If you only check the grand total, you would sign off on a wrong report. Check Agent 203's row and the error is obvious.
+The other version unwinds the original assigned-ticket array, then matches active status. Agent 203's empty-array case has no qualifying status, so the match removes that staff document. The person disappears instead of appearing with zero.
 
-Third row: keep COUNT of ticket IDs, but move the status test into WHERE. Now the filter runs after the join. Agent 203's row has a NULL status, so the condition is not true, and WHERE throws the row away. Agent 203 is absent from the report entirely, which breaks the one thing the question asked for. On an outer join, filtering in ON and filtering in WHERE mean different things.
-
-The notebook runs both broken versions next to the original. This is the counterexample technique: pick one small case, here a staff member with no tickets, that makes two similar queries disagree.
+Inspect the intermediate documents as well as the final totals. The question is which records the pipeline preserves and what one counted document represents at that stage.
 
 [Sources]
-- Notebook 09, COUNT(*) and WHERE counterexamples.
+- Notebook 09, unwind/count and post-lookup filter counterexamples.
 - https://www.postgresql.org/docs/current/queries-table-expressions.html
 
 ## Slide 11
 
-Now we change exactly one fact and watch what moves. Here is the SQL outline: BEGIN, assign ticket 3 to Agent 203, run the staff report and the active-ticket query again, then ROLLBACK.
+Now assign ticket three to Agent 203 inside a transaction. Cell zero five first checks that the target is an integer ID belonging to an existing staff member. The excerpt shows the update using the transaction's session. The report reads inside that same session see the temporary assignment.
 
-Predict before you look. Ticket 3's status stays new, so it is still active. Now read the first result line. During the change: Agent 201, 1. Agent 202, 1. Agent 203, 1. All active: 3. Agent 203 went from zero to one, and the assigned total went from two to three. The active total did not move, because we did not open, resolve, insert, or delete anything. We only changed who the ticket belongs to.
+During the transaction, every staff member has one active ticket, so the assigned total is three. The full active total stays three: we changed an assignee, not a status, and did not insert or remove a ticket.
 
-Second line. After rollback: Agent 201, 1. Agent 202, 1. Agent 203, 0. All active, still 3. We are back where we started. That is why the change sits inside a transaction. You can run the cell as many times as you want and nothing piles up.
+PlannedAbort is an exception defined for this experiment. Raising it exits the transaction context, which aborts the transaction. The notebook catches that expected exception outside the context and reads the stored ticket again. Its assignee is None, and the staff report returns to one, one, zero.
 
-Look at the small note at the bottom. The notebook does not paste the ID into the SQL string. It binds a target ID through a placeholder, and it puts the rollback in a finally block, so the change is undone even if reading a result throws an error.
-
-When you adapt this, try a different staff ID and predict which count moves and which total stays put. An ID that is not in the staff table should be rejected by the foreign key. And remember, this rollback is a rehearsal on disposable data.
+The full cell specifies snapshot reads and majority writes. Keep session=session on the operations that belong to the transaction; an operation outside the session would not be part of this rollback check.
 
 [Sources]
 - Notebook 09, TARGET_ASSIGNEE experiment.
@@ -146,15 +138,13 @@ When you adapt this, try a different staff ID and predict which count moves and 
 
 ## Slide 12
 
-This transaction makes two moves, and they end up in different places. Read the table from the top.
+Cell zero six tests an actual validation failure. It starts another transaction, assigns ticket three to Agent 203, and then tries to set the status to finished.
 
-Step one: assign ticket 3 to Agent 203. That is valid, so it succeeds, provisionally. Step two: set the status to finished. Our CHECK constraint only allows new, open, in progress, and resolved, so the database rejects finished, and Python reports an integrity error. We expected that error. Step three: ROLLBACK in the finally block. And here is the point. That rollback throws away the assignment too, even though the assignment was perfectly valid. Step four: read ticket 3 again. assignee_id is NULL, and status is new. Exactly where it started.
+Finished is outside the allowed status values, so Atlas rejects that update with validation error code one twenty-one. The exception leaves the transaction context and aborts the transaction. The earlier assignment is discarded too, even though that update succeeded provisionally.
 
-So we have two mechanisms doing two jobs. The constraint decides whether a value is acceptable. The transaction decides which changes become permanent together, or get undone together.
+The notebook accepts only the expected validation code as evidence for this check. An authentication, network or unrelated server error is a different failure to diagnose. After the abort, a fresh read must show ticket three with a null assignee and status new.
 
-Now read the box at the bottom carefully, because this is easy to get wrong. It was our explicit rollback that undid the assignment. In SQLite, the failed statement by itself does not establish that the earlier statement was undone. PostgreSQL handles an error inside a transaction in its own way, which we studied earlier, so do not generalize one engine's behavior from this tiny example.
-
-And name what you tested accurately. This was a constraint test with a rollback. Test permissions separately with the intended user. Nobody switched users.
+The validator and the transaction do different jobs. The validator refuses the invalid status. The transaction ensures the preceding assignment does not survive on its own.
 
 [Sources]
 - Notebook 09, expected constraint failure and rollback.
@@ -162,13 +152,11 @@ And name what you tested accurately. This was a constraint test with a rollback.
 
 ## Slide 13
 
-Here is the same ticket 3, now as JSON. Look at the three fields. _id is 3. assignee_id is null. status is new. The notebook does this for all four tickets.
+This is ticket three as a JSON display of the stored Atlas document. Underscore id is three, ticket ID is three, assignee ID is null, and status is new. PyMongo reads it into a Python dictionary, where the unassigned value appears as None.
 
-Notice how the spelling changes as we move between languages. In SQL it was NULL. When Python fetched the row, it became None. JSON writes the unassigned value as lowercase null without quotes. Use the JSON serializer to quote and escape text correctly.
+One document represents one ticket. Assignee ID is a reference to a staff identity; the staff document is stored separately. Changing from a table-shaped display to a JSON-shaped display does not create a relationship or assign the ticket.
 
-Now read the box. Each document still means one ticket. assignee_id refers to a staff member. And the last line is the one I care about most: changing the representation does not assign ticket 3 to a staff member. Moving from a row to a document does not create relationships, does not enforce them, and does not decide which records a report includes. Those are still your design decisions.
-
-We talked about embedding versus referencing when we did document modeling, and that reasoning still applies. Today we keep the same facts and the same IDs on purpose, so the only thing that changes is the representation. That isolates the reporting question. And to be clear, this JSON lives in memory. Nothing is sent to Atlas.
+These documents are already stored in Atlas. Later, Cell zero eight serializes them with Extended JSON so the export can retain BSON type information on a round trip. Ordinary display JSON and a typed backup artifact serve different purposes.
 
 [Sources]
 - Notebook 09, document conversion.
@@ -176,15 +164,11 @@ We talked about embedding versus referencing when we did document modeling, and 
 
 ## Slide 14
 
-Here is the comparable grouping in MongoDB. Read the pipeline. The match stage keeps documents whose status is in the same active set we used in SQL. Then the group stage uses assignee_id as the group key and adds one for each ticket.
+Cell zero seven sends this aggregation to Atlas. It starts from tickets, matches active statuses, and groups by assignee ID. Each input ticket contributes one through sum.
 
-Look at the results. 201 has 1. 202 has 1. And null has 1. That null group is ticket 3, the unassigned ticket. It is in the input, so it gets counted, just under null.
+The result has three groups: null with one, Agent 201 with one, and Agent 202 with one. The final sort gives that order. Agent 203 has no group because no active input ticket carries that assignee ID. Group does not consult the staff collection to invent a zero group.
 
-Now the important line: there is no Agent 203 group. Why not? Because this pipeline starts from tickets. There is no input document for a staff member with zero tickets, so there is nothing to group. Compare that with the SQL report, which started from staff and kept Agent 203. Same records, different starting population, different answer. Switching query languages did not settle the population question for us. If you wanted a zero-inclusive staff report here, you would have to start from the staff population, or combine the two on purpose.
-
-Also notice that group order is unspecified. If the order matters to the reader, add a sort stage.
-
-And read the bottom box honestly. This pipeline is a reference for a collection containing these four documents. The notebook actually runs a small Python grouping model that does the same calculation. This example runs in Python.
+Compare this with the earlier report. Starting from staff and using lookup preserved every staff member, including Agent 203. Starting from active tickets and grouping preserves the unassigned category but does not list people with no tickets. Choose the starting population according to the question the report must answer.
 
 [Sources]
 - Notebook 09, Python grouping and MQL reference.
@@ -192,33 +176,25 @@ And read the bottom box honestly. This pipeline is a reference for a collection 
 
 ## Slide 15
 
-Check the restored records and their values. The notebook exports the SQLite database as SQL statements, builds a separate in-memory database, and runs those statements there. The first comparison says everything matches. Then the notebook does something deliberate: it changes ticket 1 only in the restored copy, from open to resolved.
+Cell zero eight exports the ordered source documents to a temporary Canonical Extended JSON file, reads that file back, and inserts the decoded documents into this run's separate restore collection. The first comparison checks that the restored documents equal the source documents.
 
-Read the table. Number of tickets: 4 in the source, 4 in the copy. Ticket 3's assignment: NULL and NULL. So a count check passes. But look at the middle row. Ticket 1 is open in the source and resolved in the copy. If you only counted rows, you would call this restore good, and a manager would see a closed ticket that is actually still open.
+Then the cell deliberately changes only the restored copy: ticket one's status becomes resolved. Both collections still contain four tickets. Comparing IDs and values now detects the mismatch, while a fresh source read confirms ticket one remains open there.
 
-What catches it? Comparing the ordered IDs and their values. That is the second line in the box. The original database is never touched, and the cell rebuilds its own target before you rerun it.
+This is a small document-export exercise. The notebook keeps its source data idle during the export; it does not establish a consistent backup of a changing production workload. The temporary file also disappears with the runtime unless you retain it elsewhere.
 
-This connects back to our recovery work in PostgreSQL and MongoDB. A successful restore command and the right number of rows are useful signals, but you also need known records, relationships, and rules. Permissions and service settings may need their own rebuild.
-
-Now read the last line. The SQL dump lives in memory, in a Python variable. Retain the export outside the runtime for a durable recovery copy. If the notebook process dies, the dump dies with it.
+A document file does not recreate every collection setting. The source has its ticket ID index and status validator; those require separate restoration steps. Inspect the index comparison printed by the notebook and state which checks this exercise actually performed.
 
 [Sources]
-- Notebook 09, isolated SQLite restore and deliberate wrong-value comparison.
+- Notebook 09, isolated Extended JSON restore and deliberate wrong-value comparison.
 - Course textbook, Chapters 8, 12, and 15.
 
 ## Slide 16
 
-Our notebook covers a lot, but some claims need the real platform. This table points each concern back to the kind of test you already ran in your completed course work.
+This Atlas notebook exercises queries, a transaction, validation and a document export. Other operational claims need their own tests.
 
-Access: read as the intended user, then attempt a forbidden action. Why both? Because an administrator's successful read tells you nothing about what the application user can do. A CHECK constraint validates values. An access policy determines who can change them. They answer different questions.
+For access, run as the intended identity and check an allowed action and an expected denial. For performance, compare the same query, data and result before and after an index. For recovery, check the separate target's records and the rules the application needs. For multiple stores, compare the authoritative IDs and values with the derived copy.
 
-Performance: compare the same query and the same returned records before and after an index. Keep the query, the parameters, and the data fixed, or the comparison means nothing. An index also costs storage and write work. A four-row example can show query meaning, but it cannot support a claim about speed, so use your measured lab for that.
-
-Recovery: check the isolated restore's data and its required rules, the way we did on the last slide, but on the real engine.
-
-Multiple stores: compare authoritative IDs and values with the derived copy. Decide which store owns a fact before deciding which copy repairs the other.
-
-Now read the box. SQLite here does not reproduce Supabase row-level security, PostgreSQL lock diagnosis, or Atlas replication. If your demonstration makes one of those claims, back it with the earlier lab. And if a test has not run yet, call it a proposed next check. That lets your audience tell your completed work apart from your plans.
+Use the relevant earlier lab when explaining Supabase row-level security or PostgreSQL lock diagnosis. This review does not reproduce either feature, and connecting to Atlas does not by itself test failover. In your demonstration, identify the environment and the exact operation that supports each claim.
 
 [Sources]
 - Course textbook, Chapters 6, 7, 8, 12, 14, and 15.
@@ -236,11 +212,11 @@ Source: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2
 
 Now we shift to your Day 1 lab, the concept guide. This is what one looks like, and it all fits in a single README.
 
-Look at the title: "Why an active ticket is absent from a staff report." It is a question, and a concrete one. That is much better than a title like "SQL Joins," because it tells the reader exactly which puzzle they are about to understand. Under it, one sentence saying the example uses a left join and one unassigned ticket. Then a section called Example and result, with the small setup, the query, and the output. Then Explanation, where you explain the preserved population and the example you changed.
+Look at the title: "Why an active ticket is absent from a staff report." It is a question, and a concrete one. It tells the reader which question the example answers. Under it, one sentence saying the example uses a lookup and one unassigned ticket. Then a section called Example and result, with the small setup, the query, and the output. Then Explanation, where you explain the preserved population and the example you changed.
 
-Read the box at the bottom. Use this outline to document your own project. Your contribution is the explanation of a small change you understand. You could assign the unassigned ticket to someone else, add another staff member with no tickets, or compare the two COUNT expressions. Or pick a different concept from the course entirely.
+Read the box at the bottom. Use this outline to document your own project. Your contribution is the explanation of a small change you understand. You could assign the unassigned ticket to someone else, add another staff member with no tickets, or compare the array-size and preserved-document counts. Or pick a different concept from the course entirely.
 
-The second line of the box lists what else a reader needs: the tool, the run order, cleanup, one limit, and source credit. If your example uses this notebook, say that it runs with Python and SQLite. Each of those can be one sentence. You do not need separate files for setup, evidence, and reflection.
+The second line of the box lists what else a reader needs: the tool, the run order, cleanup, one limit, and source credit. If your example uses this notebook, say that it runs in Atlas through PyMongo in Colab. Each of those can be one sentence. You do not need separate files for setup, evidence, and reflection.
 
 [Sources]
 - Week 15 individual GitHub concept lab.
@@ -252,7 +228,7 @@ Here is how to build the guide entirely in the browser. No terminal, and no Git 
 
 Read the steps. Create a repository with a README, or open one you own. Open README.md and select the pencil icon. You need permission to change that repository. If you try to edit somebody else's, GitHub will offer to start a proposed contribution instead, and you do not need that.
 
-Third step: code goes inside fenced blocks. Look at the example on the right. Three backticks and the word sql, then the query on its own line, then three backticks to close the block. The language label tells GitHub how to color the code. It does not run the code, and it does not check that it is right. That is still your job.
+Third step: code goes inside fenced blocks. Look at the example on the right. Three backticks and the word python, then the query on its own line, then three backticks to close the block. The language label tells GitHub how to color the code. It does not run the code, and it does not check that it is right. Run the example in its stated environment to check the result.
 
 Then use Preview. Make sure the code stays inside its block, the expected result is clearly labeled, and your links work. Then Commit changes, with a message that says what you did. A commit records a version of the file. It does not turn a predicted result into an observed one.
 
@@ -266,9 +242,9 @@ If the repository is public, open the link while signed out to make sure it work
 
 Here is the lab itself. It is individual work, and we do it in class.
 
-Read the four lines. Choose one concept and a small example. You can start from the review notebook, or use another course exercise you completed. Change one input or query, predict what will happen, then explain the result in your own words. Why predict first? Explain how a step produced the result you predicted. Put the example and the explanation in one README. Then review the files before you share them: no credentials, no real personal data, and any cleanup touches only your example's disposable data.
+Read the four lines. Choose one concept and a small example. You can start from the review notebook, or use another course exercise you completed. Change one input or query, predict what will happen, then explain the result in your own words. Use the prediction to identify which part of the query controls the result, then compare it with the output. Put the example and the explanation in one README. Then review the files before you share them: no credentials, no real personal data, and any cleanup touches only your example's disposable data.
 
-If your guide is a worked explanation that you did not execute, label the result as predicted. That is a valid guide. Just do not word it as if you ran something you did not run. And if you adapted course material, keep its credit and license notice.
+If your guide is a worked explanation that you did not execute, label the result as predicted. That is a valid guide; a predicted result and an executed result should be labeled distinctly. And if you adapted course material, keep its credit and license notice.
 
 Now the submission box. Submit one public or instructor-accessible URL in Brightspace, with one sentence naming the concept and the result. That is the whole submission. And if an account or accessibility barrier keeps you off GitHub, the lab allows a local Markdown or code file instead. Talk to me in class.
 
@@ -291,13 +267,11 @@ Look at the second box. Present from your notebook, code, or prepared results. A
 
 ## Slide 22
 
-Here is what a complete query explanation sounds like, using our review example. Read it with me.
+Here is one way to explain the review query: the support manager needs staff workload, including zero. I started from staff, matched tickets by assignee ID and filtered each array to active statuses. The result was one for Agent 201, one for Agent 202 and zero for Agent 203. Ticket three was active but unassigned, so I identified it separately in the backlog.
 
-"The support manager needs to see staff workload, including zero." That is the user need. "I kept staff on the left and counted matching ticket IDs." Explain how each choice affected the result. "The result was Agent 201 1, Agent 202 1, Agent 203 0." That is a concrete result, with names and numbers. "Ticket 3 was still active but unassigned, so I identified it as a separate part of the backlog." That is the implication for the report.
+That gives the listener the need, the query choices, the result and its implication. A follow-up can then change one fact: what if a staff member has two active tickets, or ticket three gets assigned? We can follow the same pipeline and check the prediction.
 
-Notice the sequence: need, decision, result, implication. It is short, and it invites good follow-up questions. What if a staff member has two tickets? What if ticket 3 gets reassigned? What if the status test moves into WHERE? You can answer every one of those by following the same four tickets and testing one change. That is the payoff of choosing a small example you fully understand.
-
-Now read the box at the bottom. This describes the four-row review example. In your final demonstration, describe your own project and the output you actually observed. You do not need to memorize this paragraph. What you need is to make the link between your question, your code, and your result just as clear as it is here.
+Use your own project's records and observed output in the final demonstration. This paragraph is a worked explanation of the four-ticket review, rather than a script to copy unchanged.
 
 [Sources]
 - Notebook 09, report and counterfactual results.
@@ -305,13 +279,11 @@ Now read the box at the bottom. This describes the four-row review example. In y
 
 ## Slide 23
 
-Let's turn the same work into a resume bullet. Look at the first one: "Used SQL in a database class." That names a topic. A reader learns nothing about what you can actually do.
+The first resume bullet names a tool: used MongoDB in a database class. The second gives a reader something specific to discuss: diagnosed a zero-inclusive Atlas report using lookup and filtered arrays, then tested an assignment change to distinguish assigned work from the full backlog.
 
-Now the second one. "Diagnosed a zero-inclusive staff report with SQL joins and NULL-aware counts, then tested an assignment change to distinguish the assigned workload from the full backlog." It names an investigation, the techniques, and a result. And notice what it does not do. It does not invent a percentage or a dramatic business impact. When your result is a corrected interpretation or a reproducible counterexample, say exactly that. If you have a real measured result from another lab, use that one, with its real context.
+The actions and result come from the review. The environment is MongoDB Atlas through PyMongo in Colab. If you use this example, explain how lookup preserves staff, why an empty array has size zero, and what the transaction experiment changed. Use wording that corresponds to the work you completed.
 
-Read the box. Use this wording only after doing and understanding the work. And name the actual environment. This review ran in SQLite inside Python. It does not become a Supabase deployment just because Supabase was part of the course. If you ran the equivalent SQL against your own PostgreSQL project, say that.
-
-Here is the test for any bullet. An interviewer can point at any phrase and say "tell me about that." Can you explain what NULL-aware counting means? Why the join keeps Agent 203? What the assignment experiment changed? If yes, keep the bullet. If you only watched the work, leave it off.
+You do not need an invented percentage to describe a useful technical result. Here, the result is a reproducible explanation of two different populations. If another lab provides a measured performance result, include the conditions and measurement from that lab.
 
 [Sources]
 - Course textbook, Chapter 15, portfolio and resume writing.
@@ -319,15 +291,11 @@ Here is the test for any bullet. An interviewer can point at any phrase and say 
 
 ## Slide 24
 
-Interviewers often ask, "Tell me about a problem you investigated." STAR-R gives your answer a shape: situation, task, action, result, and reflection. Let's walk the table.
+STAR-R gives an investigation a clear order: situation, task, action, result and reflection. Here is the review in that form.
 
-Situation: the backlog count was 3, but staff counts summed to 2. Task: explain the discrepancy without hiding a ticket, and without assigning it to the wrong person. Action: I traced the matched rows of the left join and tested an assignment inside a transaction. Result: the unassigned ticket explained the gap, and rollback restored the starting state. Reflection: the report needs a named unassigned category for the whole backlog.
+The situation was a backlog count of three while staff counts summed to two. The task was to explain the difference while preserving the correct assignments. The action was to trace the lookup results and test an assignment inside a transaction. The result was that the unassigned ticket explained the difference, and aborting the transaction restored the starting state. The reflection was that a whole-backlog report needs an explicit unassigned category.
 
-Why the extra R? Because reflection is where you show judgment. Anyone can describe what they did. Saying what you would change in the design is what makes an interviewer believe you would handle it well on the job.
-
-Notice that the result is observable. Three versus two, and then explained. That is what makes the story believable. It is a small classroom experiment, and that is fine. Say so. A specific small story beats a vague big one.
-
-Read the line at the bottom. Practice your own version individually, in your notes, using one thing you completed. Use the outline to start the conversation. Expect a follow-up question, which is exactly what the next slide is about.
+The final part names a design implication, rather than repeating the result. Practice the outline using a piece of work you completed. Name the classroom setting, the observed values and the limit of the experiment, then prepare to explain the mechanism behind them.
 
 [Sources]
 - Course textbook, Chapter 15, STAR-R framework.
@@ -335,13 +303,13 @@ Read the line at the bottom. Practice your own version individually, in your not
 
 ## Slide 25
 
-Here is a typical follow-up: "What changes if ticket 3 is assigned to Agent 203?" Let's answer it the way I want you to answer every follow-up. Start with the one fact that changes, and follow it through.
+Here is a typical follow-up: "What changes if ticket 3 is assigned to Agent 203?" Start with the changed assignment and follow its effect on each total.
 
-Ticket 3's assignee becomes 203. Its status stays new, so it is still active. Now read the answer on the slide. Agent 203's count changes from 0 to 1, because the join now finds a qualifying ticket. The assigned total changes from 2 to 3. The active total stays 3, because no ticket changed status, and nothing was inserted or removed. Agents 201 and 202 keep their count of one each. And rolling back restores the earlier assignment and report: Agent 203 back to zero, and the assigned total back to two.
+Ticket 3's assignee becomes 203. Its status stays new, so it is still active. Now read the answer on the slide. Agent 203's count changes from 0 to 1, because lookup now finds a qualifying ticket. The assigned active total changes from 2 to 3. The active total stays 3, because no ticket changed status, and nothing was inserted or removed. Agents 201 and 202 keep their count of one each. And rolling back restores the earlier assignment and report: Agent 203 back to zero, and the assigned total back to two.
 
 Look at the line at the bottom. Explain the mechanism, then identify the query or experiment that checks it. Here, that means running the report and the active-ticket query before, during, and after the transaction. Same queries, one deliberately changed fact.
 
-Why does this matter in an interview? Because you do not have to produce some unfamiliar command on the spot. State your assumption, follow the data through the operation, predict the result, and name the test. If the question changes something your experiment did not cover, say so. A precise next test is worth more than a confident rule you half remember.
+Why does this matter in an interview? Because you do not have to produce some unfamiliar command on the spot. State your assumption, follow the data through the operation, predict the result, and name the test. If the question changes something your experiment did not cover, say so. Name the next test that would resolve that uncertainty.
 
 [Sources]
 - Notebook 09, controlled assignment experiment.
@@ -349,7 +317,7 @@ Why does this matter in an interview? Because you do not have to produce some un
 
 ## Slide 26
 
-Another classic interview question: "Would you choose PostgreSQL or MongoDB?" The honest answer starts with the workload, and then you actually say what the workload is. Look at the table.
+Another classic interview question: "Would you choose PostgreSQL or MongoDB?" The answer starts with the workload, and then you actually say what the workload is. Look at the table.
 
 First row: appointments share clients and time slots. Lots of shared facts, relationships, and rules about what is valid. So a reasonable starting design is relational tables, keys, constraints, and transactions. But be careful. Choosing PostgreSQL does not automatically stop overlapping appointments. You would still need an explicit scheduling rule, and you would test it.
 
@@ -369,7 +337,7 @@ This table connects work you did in this course to responsibilities you will see
 
 Correct a report and verify its population: that is application support and data analysis. Test a permission boundary: database administration and security support. Compare plans and index costs: backend development and database performance. Restore and check a separate target: database operations and recovery. Load data repeatedly without duplicate identities: data integration and engineering.
 
-Now read the box at the bottom, because it keeps you honest. These responsibilities overlap across roles. At a small company, one person might do all five. At a large one, they are split across teams. The O*NET profile for database administrators is a good reference for this vocabulary.
+The box at the bottom defines the scope of this comparison. These responsibilities overlap across roles. At a small company, one person might do all five. At a large one, they are split across teams. The O*NET profile for database administrators is a good reference for this vocabulary.
 
 So here is how to use a posting. Pick one action it asks for and connect it to one specific piece of your work. If it says troubleshooting, name the incident you investigated and the query that supported your diagnosis. If a posting mentions automation, describe your repeatable import or restore and the part you tested yourself.
 
@@ -383,7 +351,7 @@ Your GitHub guide helps here. It is one small example you can discuss in depth, 
 
 Last slide. What do you learn next? Choose one skill gap in a role that interests you.
 
-Read the three lines. Choose one gap. Build one small experiment that addresses it. Describe the result and the next question it raises.
+Read the three lines. Choose one skill to develop. Build one small experiment that addresses it. Describe the result and the next question it raises.
 
 Look at the example. If a role asks for operational scripting, you could automate a logical restore into a disposable target, check known records and constraints, and report a failure clearly. Why is that a good project? Because it builds on a workflow you already understand, the restore check from slide 15, and adds exactly one new responsibility, automation. Start with the manual procedure. Know what can change, what must stay untouched, and what success and failure look like. Then automate one piece. A script that reliably reports a mismatch is useful even on a small dataset. Scheduling and monitoring can come later, as separate steps.
 
@@ -397,7 +365,7 @@ Read the last line. Expand a workflow you can demonstrate. That has been the who
 
 ## Slide 29
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Four tickets, two totals: the course in one report (1:32); From lab evidence to a portfolio bullet (1:11); Presenting a technical decision (1:19). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 15 README. The diagrams illustrate the design.
+The first video is a SQL reference for the same four-ticket problem. It uses a left join and counts of matching ticket IDs; our Atlas notebook expresses the staff report with lookup, filter and size. Compare which records each version includes. The other two videos show how to explain a result in a portfolio bullet and a technical presentation. Choose a thumbnail in PowerPoint Slide Show to play it. The weekly page includes the video files and subtitles; the PDF contains still images.
 
 ## License
 

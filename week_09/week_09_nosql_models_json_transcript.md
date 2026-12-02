@@ -137,7 +137,7 @@ The last family is vectors, and this is where a lot of the current excitement is
 
 Look at the flow across the top. Incident text goes into an embedding model, and a numeric vector comes out. Now read the two sentences in the middle. "Lamp outside the library is flickering." "Streetlight repeatedly turns off and on." Almost no words in common, but they describe related problems. A suitable model can place those two descriptions near each other. Then a new report could pull up similar past incidents, even when people used different words.
 
-Here is the division of labor, and it is easy to get wrong. The model makes the numbers. The database stores the vectors and retrieves nearby candidates. Creating a vector index does not train anything. And notice the word suitable. Evaluate the model with examples from the task where you plan to use it.
+The model and the database perform different jobs. The model makes the numbers. The database stores the vectors and retrieves nearby candidates. Creating a vector index does not train the text-embedding model. And notice the word suitable. Evaluate the model with examples from the task where you plan to use it.
 
 Now the bottom line on the slide: no embedding API key or vector deployment is required this week. Over the next few slides we use tiny, invented coordinates so we can see the geometry for ourselves. Use these example vectors to practise the calculation.
 
@@ -185,7 +185,7 @@ So which one is right? Both. They answer different questions. Cosine compares di
 
 Look at the last box, because there is a neat connection. If you divide each vector by its own length, every vector becomes length one. For those unit vectors, distance squared equals two minus two times cosine. So on the same normalized vectors, the biggest cosine is always the smallest distance, and the exact rankings agree, allowing for ties.
 
-Choose the distance measure that suits the question and the data. It is that the measure has to match the representation and the question you want the search to answer.
+Choose a distance measure that fits the vector representation and the question the search should answer.
 
 [Sources]
 - Course textbook, Chapter 9, worked distance comparison and normalization identity.
@@ -210,7 +210,7 @@ Now let's put all the families side by side. Read the table across each row: a w
 
 A known session token points to key-value. The cost: finding sessions when you do not have their keys. One device's ordered readings point to wide-column. The cost: other query patterns, and hot keys. One ticket with bounded details points to a document. The cost: shared facts that get copied, and arrays that keep growing. Multi-hop dependencies point to a graph. The cost: how big a traversal gets, and what an edge actually means. Similar incident descriptions point to vector search. The cost: retrieval quality, and keeping track of model versions. And shared facts with changing reports still point to relational. Its cost: joins, and schema evolution.
 
-I want you to look hardest at the third column. Anyone can name a candidate. The design skill is naming what the choice costs, and what you would need to measure before claiming it is better.
+For each candidate, examine the cost in the third column. Explain what you would measure to decide whether that tradeoff suits the workload.
 
 Read the note at the bottom. These are starting points. Products often support more than one model, and a small application is often better off using a feature inside the database it already runs than adding a whole new service. A sound recommendation has three parts: the operation, the candidate, and the cost it brings.
 
@@ -282,7 +282,7 @@ ticket_id is the number 1004, no quotes. subject is Broken bench slat, a string,
 
 Then tags. It opens with a square bracket and closes with one, so it is an array. Inside are two strings, parks and bench, with a comma between them.
 
-Now look at the punctuation box. Curly braces enclose an object. Square brackets enclose an array. A colon connects a name to its value. A comma separates neighbors. Put commas between members and close the object after tags. That is the mistake people make most often.
+Now look at the punctuation box. Curly braces enclose an object. Square brackets enclose an array. A colon connects a name to its value. A comma separates neighbors. Put commas between members and close the object after tags. The final member has no comma after it.
 
 Read the note at the bottom. Names and strings use double quotes, and indentation shows containment. Indentation is for human readers. It makes it easy to see what is inside what, but the braces and brackets are what actually define the structure. We added tags to ticket 1004 for this example. In your lab, keep the required source facts first, and be clear about anything you add.
 
@@ -292,7 +292,7 @@ Read the note at the bottom. Names and strings use double quotes, and indentatio
 
 ## Slide 21
 
-Here is a repair you will make yourself, probably more than once. Look at the first line: a curly brace, then status and open in single quotes, then a comma, then the closing brace. It looks like a Python dictionary, and Python would accept it. JSON will not.
+This example has two syntax errors to repair. Look at the first line: a curly brace, then status and open in single quotes, then a comma, then the closing brace. It looks like a Python dictionary, and Python would accept it. JSON will not.
 
 Read the reasons. There are two separate errors. First, single quotes. JSON names and strings must use double quotes. Second, the comma after the final member. JSON does not allow a trailing comma. Now look at the repaired line. Double quotes, no final comma. Valid.
 
@@ -312,7 +312,7 @@ These four little examples look almost the same, and they mean four different th
 
 An empty object, just two braces, has no assignee property at all. The second one has assignee_id, and its value is null. The third has an events array with nothing in it. The fourth has estimated_cost set to the number zero.
 
-Why fuss over this? Because an application has to decide what each one means, and JSON does not decide for you. Read the first line at the bottom. One application might treat a missing assignee and a null assignee as the same thing. Another might use missing to mean "we didn't ask for that field" and null to mean "we asked, and nobody is assigned." You have to read or define that contract.
+The application needs a meaning for each case; JSON supplies the value kinds. Read the first line at the bottom. One application might treat a missing assignee and a null assignee as the same thing. Another might use missing to mean "we didn't ask for that field" and null to mean "we asked, and nobody is assigned." You have to read or define that contract.
 
 The empty events array has the same problem. Read the second line. It tells you what this response contains. Check the API contract to learn what an empty events list means here.
 
@@ -346,7 +346,7 @@ Read the first line at the bottom. Both upcoming examples preserve these facts: 
 
 Other CSV columns are left out on purpose. Omit the user's email address from this comparison. Leaving out an out-of-scope column is a decision. Dropping a fact you promised to keep is a mistake.
 
-And the last line: the student lab uses a different ticket, 1003, with three events. I am showing you the method on 1001. You will apply it yourself to 1003, so the worked example does not do your lab for you.
+And the last line: the student lab uses a different ticket, 1003, with three events. The worked example shows the comparison on 1001. Apply the same method to 1003 and preserve its three events.
 
 [Sources]
 - course/datasets/metro_support/users.csv
@@ -416,7 +416,7 @@ Now let me show you one place you can write the lab. You can also use any plain 
 
 Look at the example in the middle. A Markdown heading, Referenced design. Then three backticks and the word json. That opens a code block. Then the JSON itself: ticket_id 1004, assignee_id null. Then three backticks again to close it. The backticks belong to Markdown. They are not part of your JSON. And your explanation goes below the JSON block, outside the fences.
 
-Now read the bottom carefully, because people get this wrong. Preview checks the Markdown display. It makes the JSON look nice in a code box. Commit changes saves the text in your repository's history. Neither step validates the JSON syntax, and neither checks that your facts match the CSV. That part is your job, so reread your quotes, commas, and brackets before you submit.
+The editor and a JSON parser check different things. Preview checks the Markdown display. It makes the JSON look nice in a code box. Commit changes saves the text in your repository's history. Neither step validates the JSON syntax, and neither checks that your facts match the CSV. Parse each JSON block and compare its facts with the CSV before submitting.
 
 Then download the file and submit it to Brightspace. Create the same Markdown file in GitHub or a plain text editor. Use only the synthetic course data, and never put a password or connection string in the file or in your commit history.
 
@@ -426,7 +426,7 @@ Then download the file and submit it to Brightspace. Create the same Markdown fi
 
 ## Slide 30
 
-Next week we connect to MongoDB Atlas, so let's get the pieces straight today. Look at the table. Four components, four different jobs.
+Next week we begin MQL, with a local practice option and an Atlas connection path. Here are the parts of the Atlas path. Look at the table. Four components, four different jobs.
 
 The Atlas account and project are how you manage the cloud deployment. The free cluster runs the actual database service, with free-tier limits. A database user is what authenticates a database connection. And the IP access list permits a source network to attempt that connection.
 
@@ -448,7 +448,7 @@ Here is your lab: one ticket, two JSON designs. Read the input at the top. Your 
 
 Now the work. In one Markdown file, write two complete JSON objects in two separate fenced json blocks. The first is a referenced design, with users, tickets, and events arrays connected by IDs, like slide 25. The second is embedded or hybrid, with useful related information inside the ticket, like slide 26. Both designs must keep the same required facts. If one design is missing a fact, the comparison stops being fair.
 
-Below the JSON, write a short paragraph. How does the ticket page find the requester and the events in each design? Then, what happens when the requester changes their name, and when the ticket collects years of events? Keep all three events in both designs, and describe what gets harder. You don't have to solve the growth problem yet. Next week brings a new requirement: a page that shows only the latest two events, while keeping all history and contact details in one place.
+Below the JSON, write a short paragraph. How does the ticket page find the requester and the events in each design? Then, what happens when the requester changes their name, and when the ticket collects years of events? Keep all three events in both designs, and describe what gets harder. You don't have to solve the growth problem yet. The later modeling examples consider a page that shows the latest two events while retaining full history and keeping current contact details authoritative.
 
 This is individual work in a text editor, with no SQL, MQL, or Python. Submit week_09_json_models.md to Brightspace, with both examples and the paragraph in that one file. The lab page is the authoritative list of facts to keep.
 
@@ -462,7 +462,7 @@ Let's finish with how to explain a design decision, because that skill outlasts 
 
 It starts with an identity rule: I kept user IDs so a name change would not change identity. Then it names a specific read: for the ticket page, I considered embedding a small set of recent events. Then a consequence: I would keep the complete history separately because it continues to grow. And it ends with the cost: a recent-event copy would need a refresh rule, so readers could tell an up-to-date preview from an older one. Rule, read, consequence, cost. That is the pattern I want in your lab paragraph.
 
-Notice the wording, too. It says I considered, and I would keep. It does not say I deployed this and it got faster. Nobody measured anything, so the paragraph does not claim a result. That honesty matters in a technical handoff and in a job interview. You can describe class work truthfully and still show strong reasoning. The best answers name the problem, show the representation, and explain a limitation you understood.
+Notice the wording, too. It says I considered, and I would keep. It does not say I deployed this and it got faster. Nobody measured anything, so the paragraph does not claim a result. A reader can tell this is a proposed design. In a technical handoff or interview, explain the problem, show the representation and distinguish the proposed benefits from results you measured.
 
 Read the bottom of the slide. The lab practices this reasoning with concrete JSON: two examples holding the same facts. Next week we use MQL, MongoDB's query language, to retrieve and change documents. Because you already know the shape and meaning of every field, those commands will be much easier to read and to check.
 
@@ -471,19 +471,7 @@ Read the bottom of the slide. The lab practices this reasoning with concrete JSO
 
 ## Slide 33
 
-These three short videos give us another way to follow the changes we have been discussing. They are silent, with captions, so we can stop and talk about what moves. The thumbnails open the videos on GitHub; the Week 9 page also has the files and subtitles.
-
-For Same facts, two shapes, watch ticket 1001 and its two event IDs. First we see separate records connected by IDs. Then the related details move inside the ticket. Ask yourself: did any promised fact disappear, or did only its location change? The point is to account for the same information in both designs.
-
-For Strict JSON, from the punctuation up, watch the braces, brackets, quotes, and commas. When the invalid example appears, find both errors before the repair. Then pay attention to missing, null, empty, and zero. They can look like small differences in text but mean different things to an application.
-
-For What embedding costs over time, predict what happens when a person changes their name. An embedded current name needs to be refreshed; an intentionally historical name has a different meaning. Then watch the events grow. A bounded preview can make the ticket page convenient, but the complete history still needs a home and the preview needs a refresh rule.
-
-Use the illustrations to compare data layouts. For your lab, keep all three events for ticket 1003 in both designs. Use the videos to check your reasoning, then explain the read and the update consequences in your own paragraph.
-
-[Sources]
-- Course-created Week 9 videos and captions in videos/README.md.
-- Week 9 lab, One Ticket, Two JSON Designs.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 9 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 34
 

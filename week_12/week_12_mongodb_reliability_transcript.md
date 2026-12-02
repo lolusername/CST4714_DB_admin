@@ -32,7 +32,7 @@ w: "majority" asks for two voting, data-bearing members. In our case, A and B ca
 
 w: 3 asks for all three. That sounds safest, but C is isolated, so this cannot complete now. A stronger-sounding setting just turned into a write that cannot finish.
 
-Now the box at the bottom, which surprises people. A timeout can stop the acknowledgment wait without undoing the write. If the primary already applied the change and the wait runs out, the change can still be there. So a timeout means "I don't know," not "it failed." Journaling and the deployment's configuration are part of durability too.
+The timeout behavior is a separate issue. A timeout can stop the acknowledgment wait without undoing the write. If the primary already applied the change and the wait runs out, the change can still be there. So a timeout means "I don't know," not "it failed." Journaling and the deployment's configuration are part of durability too.
 
 That is why the choice comes from consequences. A resident's confirmed submission deserves a clear retention promise, and the developer also needs a defined response for when that promise cannot be confirmed in time.
 
@@ -72,11 +72,11 @@ The second number is recovery time objective, RTO. Measure the time between the 
 
 First, when does the clock start? Not when someone finally types the restore command. It starts at the incident. While people are noticing the problem, finding the artifact, and getting permission to use it, the service is already broken.
 
-Read the table. Detect the deletion: 2 minutes. Retrieve and authorize the artifact: 1 minute. Restore and pass application checks: 4 minutes. In this example the steps happen one after another, so the equation says 2 plus 1 plus 4 is 7 minutes. Against a ten-minute service-restoration objective, this drill passes.
+Read the table. Detect the deletion: 2 minutes. Retrieve and authorize the artifact: 1 minute. Restore and pass application checks: 4 minutes. In this example the steps happen one after another, so the equation says 2 plus 1 plus 4 is 7 minutes. Against a ten-minute service-restoration objective, this scenario meets the target.
 
 Now read the second line of the box. It still misses the five-minute data-loss objective from the previous slide. Same incident, one pass and one fail. That is exactly why these are two numbers and not one. You can come back quickly with old data, or recover very recent data and be down too long. Those are different consequences for different people.
 
-Last point. Seven minutes is an observed result from one rehearsal, under these supplied conditions. A new workload or failure calls for a fresh measurement. Our Atlas exercise does not measure a full incident-to-service interval. Identify any unmeasured part of the recovery interval.
+Last point. Seven minutes is the calculated duration in this supplied scenario. An actual workload or failure requires a measured interval. Our Atlas exercise does not measure a full incident-to-service interval. Identify any unmeasured part of the recovery interval.
 
 Sources: Original course worked recovery timeline; current Week 12 instructor guide. No production service-level guarantee is implied.
 
@@ -148,7 +148,7 @@ Keep everything together in your own Drive copy. Your explanation should name wh
 
 ## Slide 19
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Replica sets: oplog, lag, and elections (1:24); Write concern, read preference, and read concern (1:39); Recovering deleted records from an export (1:31). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 12 README. The diagrams illustrate the design.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 12 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## License
 

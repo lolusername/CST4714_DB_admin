@@ -6,7 +6,7 @@ This transcript follows the current presentation order. Source references marked
 
 Welcome to Week 2. This week is a SQL review. We will build the SQL syntax as we go.
 
-SQL stands for Structured Query Language. The useful thing about it is that you describe the result you want, and the database works out how to find it. That separation is why the same SQL keeps working across different database systems.
+SQL stands for Structured Query Language. The useful thing about it is that you describe the result you want, and the database works out how to find it. The core ideas transfer across database systems, although SQL syntax and supported features differ.
 
 Look at the subtitle: finding requests, checking reports, and testing a careful data change. Those are the jobs this week. On Day 1 we find requests that need attention. On Day 2 we repair a staff report that loses unassigned requests, count work for staff who may have no assignments, and test a priority change without keeping it. Ordinary tasks, but a wrong report means a real request gets ignored.
 
@@ -70,7 +70,7 @@ WHERE priority = 'high' keeps rows whose priority is the text value high. Text i
 
 The result is four tickets: 1001, 1005, 1008, and 1011. Now look closer. 1005 and 1008 are resolved. Is the query wrong? No. It answers exactly what it asks, all high-priority tickets. Now add the remaining condition from slide 2. To get there we would add a condition on status.
 
-One more thing about grain. This result has one row per ticket because we kept ticket_id. If I selected only the priority column, I would get four rows that all say high. SELECT DISTINCT priority would give one row. Choosing a column and removing duplicates are two different decisions, and SQL makes you say which one you want.
+One more thing about grain. This query reads one row per ticket without a join or grouping that changes that grain. Keeping ticket_id lets us identify each returned ticket. If I selected only the priority column, I would get four rows that all say high. SELECT DISTINCT priority would give one row. Choosing a column and removing duplicates are two different decisions, and SQL makes you say which one you want.
 
 [Sources]
 - Course textbook, Chapter 2.
@@ -81,13 +81,13 @@ One more thing about grain. This result has one row per ticket because we kept t
 
 Two tickets in our dataset have nobody assigned yet. Their assignee_id is NULL. NULL means the information is missing. Here NULL marks a ticket awaiting assignment.
 
-Look at the three predicates on the slide. The first is the one everybody writes: assignee_id = NULL. Result: no rows. Why? Comparing a value to NULL returns unknown. It gives unknown. Even NULL compared to NULL is unknown, because two missing values are not known to be equal. And WHERE keeps only rows where the condition is true. Unknown is not true, so every row is dropped. The query runs fine, returns nothing, and looks like it is telling you every ticket is assigned. It is not.
+Look at the three predicates on the slide. The first uses ordinary equality: assignee_id = NULL. Result: no rows. Why? An ordinary equality comparison with NULL returns unknown. Even NULL compared to NULL is unknown, because two missing values are not known to be equal. And WHERE keeps only rows where the condition is true. Unknown is not true, so every row is dropped. The query runs fine, returns nothing, and looks like it is telling you every ticket is assigned. It is not.
 
 The second predicate, IS NULL, is built for exactly this. It returns tickets 1004 and 1009. The third, IS NOT NULL, returns the other ten. Ten plus two is twelve, so together they account for every ticket.
 
 One subtlety. WHERE keeps true and drops both false and unknown. NOT applied to unknown is still unknown, which is why negative conditions can surprise you. The chapter has a short truth table if you want to follow that further.
 
-For the lab, the skill is simple: recognize a missing value, use IS NULL, and be able to say which field is missing and whether the report must still include that row.
+For the lab, use IS NULL to identify missing assignees, then explain whether the report should include those tickets.
 
 [Sources]
 - Course textbook, Chapter 2, NULL.
@@ -231,7 +231,7 @@ Here are two ways to ask the same question: which tickets are assigned to users 
 
 The left version is a nested query, a SELECT inside parentheses. Read it inside out. The inner query returns the user IDs of agents. Then the outer query uses IN to ask: is this ticket's assignee_id in that list? It is a membership question, and you can run the inner part by itself first.
 
-The right version starts with WITH agents AS. That is a common table expression, a CTE. It gives the result in the parentheses a name, agents, and then the final SELECT joins tickets to that named result. Look at the note at the bottom: the name exists for this statement only. The alias names the users table within this query.
+The right version starts with WITH agents AS. That is a common table expression, a CTE. It gives the result in the parentheses a name, agents, and then the final SELECT joins tickets to that named result. Look at the note at the bottom: the name exists for this statement only. The CTE names the filtered result, while a is the shorter alias used for that result in the join.
 
 Why use a CTE? Readability. You give an intermediate result a meaningful name, and the main query reads almost like a sentence. Do not assume it makes anything faster, though. Depending on the query, the database may fold a CTE into the surrounding query or compute it separately.
 
@@ -281,7 +281,7 @@ Now the most important habit of the week: changing data carefully. This is a ful
 
 First a SELECT that previews the target. Ticket 1002 is medium in the starting data. You look before you change, so a wrong ID gets caught early.
 
-BEGIN starts a transaction, a boundary around related actions so they succeed together or get undone together. UPDATE sets priority to high, WHERE ticket_id = 1002. That WHERE is the whole safety of the statement. Leave it off and every ticket becomes high. RETURNING shows the row the update actually changed: 1002, high. The next SELECT shows high again, because a transaction can see its own changes.
+BEGIN starts a transaction, a boundary around related actions so they succeed together or get undone together. UPDATE sets priority to high, WHERE ticket_id = 1002. That WHERE limits this update to the intended ticket. Leave it off and every ticket becomes high. RETURNING shows the row the update actually changed: 1002, high. The next SELECT shows high again, because a transaction can see its own changes.
 
 Then ROLLBACK throws the change away, and the final SELECT shows medium again. Do not skip that last query. Read back the row to verify the rollback.
 
@@ -344,7 +344,7 @@ These are foundation skills for the rest of the course. Next week we use these s
 
 ## Slide 22
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: NULL: why = NULL finds nothing (1:20); What does one row mean after a join? (1:16); Counting workload, including zero (1:28). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 2 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 2 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 23
 
@@ -356,9 +356,10 @@ Editable static Manim source is provided in illustrations/teaching_stills.py. Us
 
 ## Slide 24
 
-Cloudflare’s engineering article includes a real reporting query. It filters to an account, a device, and a time range, then groups device-state records by hour and status. You can recognize the same SQL ideas we are learning: choose rows, group them, and count the resulting groups. Their storage and traffic are much larger than our fixture. Apply the company's measurement method to the classroom query. The useful connection is that a report’s filters and grouping have a meaning before they have a speed. A data engineer needs both a correct count and an explanation of what it counts.
+Cloudflare’s engineering article includes a real reporting query. It filters to an account, a device, and a time range, then groups device-state records by hour and status. You can recognize the same SQL ideas we are learning: choose rows, group them, and count the records within each group. Their storage and traffic are much larger than our fixture. Apply the company's measurement method to the classroom query. The useful connection is that a report’s filters and grouping have a meaning before they have a speed. A data engineer needs both a correct count and an explanation of what it counts.
 
 Source: Cloudflare engineering · July 8, 2025
+
 https://blog.cloudflare.com/timescaledb-art/
 
 The career connection is a teaching interpretation. Apply the case's diagnostic method to the course dataset.
