@@ -52,7 +52,10 @@ not your assigned ticket.
 
 Use double quotes for strings and field names, balanced braces/brackets, no
 comments inside JSON, and no trailing commas. Formatting and indentation should
-make the nesting readable. Validate the JSON before committing it to GitHub.
+make the nesting readable. Check each JSON block separately: it must contain
+one complete object, with no prose inside the fence. GitHub Preview shows
+formatting; it does not validate JSON syntax. A JSON validator in your text editor
+can check the two blocks without running SQL or connecting to a database.
 
 ## 2. Explain One Tradeoff
 
@@ -71,7 +74,7 @@ a new workload: a page that displays only its latest two events while retaining
 all history and updating contact details in one place.
 
 **Submit:** `week_09_json_models.md` with two JSON examples and your paragraph.
-Submit the JSON file for this exercise.
+The JSON examples belong inside that Markdown file; no separate `.json` file is required.
 
 **Using GitHub's editor:** in your own repository, choose **Add file > Create new
 file**, enter the filename, write the Markdown and JSON blocks, use **Preview**,

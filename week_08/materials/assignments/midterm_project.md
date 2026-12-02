@@ -130,7 +130,7 @@ The recommended route is the index experiment already in the starter. Its query 
 | Scan in the plan | Seq Scan on tickets | Seq Scan on tickets |
 | index_bytes | not applicable | 16384, which is 16 kB |
 
-With only 12 tickets, PostgreSQL may keep a sequential scan and timings may barely change. **That is a correct result.** Explain the planner’s choice using the measurements you collected. Do not add fake rows or change planner settings to force a result. Cost numbers can drop after CREATE INDEX even when the plan stays the same, so compare the scan type.
+With only 12 tickets, PostgreSQL may keep a sequential scan and timings may barely change. **That is a correct result.** Explain the planner’s choice using the measurements you collected. Keep the supplied twelve-row fixture and default planner settings for the comparison. Cost numbers can drop after CREATE INDEX even when the plan stays the same, so compare the scan type.
 
 **Write in README, section "One improvement"**
 
@@ -207,17 +207,32 @@ Use the code and notebooks we have already worked with. A small working project 
 
 ## See every result: Colab helper
 
-Use this when your editor shows only the last result of a transaction block. Open a blank [Colab notebook](https://colab.research.google.com/) and run this cell once. At the hidden prompt, paste your Supabase **Connect > Session pooler** URI with your database password in place of the placeholder. Encode special characters in the password, for example `@` as `%40`. The prompt hides the URI, so it is never saved in the notebook.
+Use this when your editor shows only the last result of a transaction block. Open a blank [Colab notebook](https://colab.research.google.com/) and run this cell once. At the hidden prompt, paste your Supabase **Connect > Session pooler** URI with your database password in place of the placeholder. Encode special characters in the password, for example `@` as `%40`. The prompt hides your input. Keep the URI out of code and saved output; the helper below reports a safe error class and code if connection fails.
 
 ```python
 %pip -q install "psycopg[binary]>=3.2,<4"
 from getpass import getpass
 import psycopg
+from psycopg.conninfo import conninfo_to_dict
 
-connection = psycopg.connect(
-    getpass("Session-pooler URI (hidden): "),
-    sslmode="require", connect_timeout=10, autocommit=True,
-)
+connection_uri = getpass("Session-pooler URI (hidden): ")
+try:
+    parameters = conninfo_to_dict(connection_uri)
+    if parameters.get("sslmode", "prefer") not in {"require", "verify-ca", "verify-full"}:
+        parameters["sslmode"] = "require"
+    connection = psycopg.connect(
+        **(parameters | {"connect_timeout": 10, "autocommit": True})
+    )
+except psycopg.Error as error:
+    raise RuntimeError(
+        f"Connection failed [{type(error).__name__}; "
+        f"SQLSTATE {error.sqlstate or 'not supplied'}]. "
+        "Check the Session pooler host and username, database password, "
+        "password encoding, and network access. Keep TLS enabled."
+    ) from None
+finally:
+    connection_uri = None
+    parameters = None
 
 def run_sql(sql_text):
     try:

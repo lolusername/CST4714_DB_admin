@@ -14,7 +14,7 @@ A category report that joins raw events counts water as 5 requests: ticket 1003 
 
 [![Conditional counts without losing tickets](05_conditional_counts.png)](05_conditional_counts.mp4)
 
-count(*) FILTER (WHERE ...) computes 12 total, 7 active, and 2 high-or-urgent active tickets in one pass. Per category, FILTER keeps parks and transportation with a zero, while a top-level WHERE removes them before any count.
+count(*) FILTER (WHERE ...) computes 12 total, 7 active, and 2 high-or-urgent active tickets. In the separate resolved-ticket example, parks and transportation remain with zero resolved tickets; a top-level WHERE status = 'resolved' would remove those categories. Each FILTER applies only to its own count.
 
 [Watch](05_conditional_counts.mp4) · [Subtitles](05_conditional_counts.srt)
 

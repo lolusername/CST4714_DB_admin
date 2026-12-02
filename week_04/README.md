@@ -37,7 +37,7 @@ outside the temporary runtime; submit one SQL file for each lab.
 Short silent animations with captions (3 for this week). Each has a subtitle file; see [all Week 4 videos](videos/README.md).
 
 - [Count each request once](videos/04_count_at_grain.mp4) (1:30): A category report that joins raw events counts water as 5 requests: ticket 1003 three times and 1008 twice. Summarizing events per ticket in a CTE first gives 12 requests and 21 events, and a second query checks the water row.
-- [Conditional counts without losing tickets](videos/05_conditional_counts.mp4) (1:19): count(*) FILTER (WHERE ...) computes 12 total, 7 active, and 2 high-or-urgent active tickets in one pass. Per category, FILTER keeps parks and transportation with a zero, while a top-level WHERE removes them before any count.
+- [Conditional counts without losing tickets](videos/05_conditional_counts.mp4) (1:19): count(*) FILTER (WHERE ...) computes 12 total, 7 active, and 2 high-or-urgent active tickets. In the separate resolved-ticket example, parks and transportation remain with zero resolved tickets; a top-level WHERE status = 'resolved' would remove those categories. Each FILTER applies only to its own count.
 - [One latest event per ticket](videos/06_latest_event.mp4) (1:41): ROW_NUMBER numbers each ticket's events newest first, with event_id breaking timestamp ties, and an outer query keeps rn = 1. A LEFT JOIN from tickets keeps all 12 requests, including unassigned 1004 and 1009.
 
 <!-- videos:end -->
@@ -81,6 +81,6 @@ See [licenses](materials/LICENSE.md) and [attributions](materials/ATTRIBUTIONS.m
 - [Worked still diagram and editable Manim source](illustrations/README.md): slide **26**.
 - [Industry / Career Connection](INDUSTRY_CONNECTION.md): slide **27**.
 
-Teach the diagram beside its matching example and the three-minute company case before the lab. Existing slide numbers and embedded videos remain intact; the deck now has **27 slides**. PDF/GitHub previews show stills; desktop PowerPoint or the external MP4/VTT is the playback route.
+Use the diagram to review the worked example and the company case to connect it to professional practice. The deck has **27 slides**. PDF and GitHub previews show still images. Play the videos in desktop PowerPoint or open the linked MP4 files and subtitles.
 
 **Required hand-ins remain:** Day 1: `week_04_category_report.sql`; Day 2: `week_04_latest_event.sql`. The runnable notebook is a workspace when a SQL file is assigned. Keep required comments and observed error details in the SQL file. No additional notebook hand-in is required.

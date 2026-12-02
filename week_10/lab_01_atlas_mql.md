@@ -65,7 +65,7 @@ cleanup. Later weeks supply fresh fixtures, so you do not need to retain this
 database or pay for a service.
 
 **Submit:** your saved Colab copy’s sharing link in Brightspace, with instructor viewer access, query changes, output, and short explanation.
-No additional model report or Atlas screenshot is required. Day 2 develops the
-embedding/referencing design.
+No additional model report or Atlas screenshot is required. Chapter 10 and the
+optional Day 2 reading response develop the embedding/referencing design.
 
 **Before working:** use the [complete data reference](DATA_REFERENCE.md) for this week’s fixture and exact field names.

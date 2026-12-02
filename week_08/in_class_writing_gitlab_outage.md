@@ -73,7 +73,8 @@ Write **150 to 250 words**. Answer all three questions.
 Requirements:
 
 - Use at least **three** of the terms above correctly.
-- Write full sentences. Support your argument with evidence from the video.
+- Write full sentences. Support your argument with the case facts above or the
+  linked GitLab postmortem; use the video for context.
 - Base claims about GitLab on the facts above or the postmortem. Label your own
   ideas as recommendations, and do not invent details.
 
@@ -84,6 +85,6 @@ Write your response in the Brightspace assignment for this week.
 ## Why this sits in Week 8
 
 Today's lab restores a backup into a separate database and tests it. GitLab
-had several ways to make backups, but nobody had tested restoring from them.
-The lesson of the week in one sentence: a backup only counts once a restore from
-it has been tested.
+reported that its backup procedure was not tested regularly and had no assigned
+owner. A successful backup job is one check; a restore rehearsal tests whether
+the artifact can recreate the required database state.

@@ -38,7 +38,7 @@ unless the weekly lab assigns it.
 Short silent animations with captions (3 for this week). Each has a subtitle file; see [all Week 11 videos](videos/README.md).
 
 - [Follow the documents through a pipeline](videos/01_pipeline_grain.mp4) (1:11): Four tickets flow through $match, $group, and $sort, with the grain labeled after each stage. Then $unwind turns tickets into events, and two streams of three documents turn out to count different tickets.
-- [Schema validation: which documents may exist?](videos/02_schema_validation.mp4) (1:05): Five writes meet the chapter's $jsonSchema rule: a date-shaped string, a status outside the list, and a missing opened_at are rejected, while a valid ticket and an extra optional field pass. Adding the rule does not fix documents already stored.
+- [Schema validation: which writes are accepted?](videos/02_schema_validation.mp4) (1:05): Five writes meet the chapter's $jsonSchema rule: a date-shaped string, a status outside the list, and a missing opened_at are rejected, while a valid ticket and an extra optional field pass. Adding the rule does not fix documents already stored.
 - [Did the index change the work?](videos/03_explain_counts.mp4) (1:18): The course's 10,000-ticket sort demo read through explain("executionStats"): newest 20 open tickets cost COLLSCAN + SORT over 10,000 documents before the index and IXSCAN + FETCH of 20 after. In a pipeline the index serves only the early stages, and moving $limit changes the answer.
 
 <!-- videos:end -->
@@ -58,7 +58,7 @@ actual output after filtering, grouping, and projection. The second example
 expands events and exposes why equal totals can still count different tickets.
 
 **Validation is not needed for this lab; it remains optional reference.** Slides
-12-15 are hidden reference slides. All notebook validator material is together
+30–33 are hidden reference slides. All notebook validator material is together
 in one collapsed section; leave it collapsed and keep `RUN_VALIDATION = False`.
 
 **Industry/Career Connection (slides 13-15):** Read [Buffer’s engineering account

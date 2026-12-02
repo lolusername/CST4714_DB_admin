@@ -24,8 +24,8 @@
 ## Purpose
 
 Design, build, query, and document one small cloud database system. The project
-is beginner-friendly and is graded on database decisions, working queries, and
-operational reasoning, not on building a polished web application.
+is graded on database decisions, working queries, and operational reasoning.
+A web application is optional.
 
 This is an individual project.
 
@@ -49,7 +49,7 @@ PostgreSQL might own authoritative users and tickets while MongoDB stores flexib
 event details. The split must solve a real modeling or operational problem. More
 technology does not automatically earn more credit.
 
-## Beginner-Friendly Ideas
+## Project Ideas
 
 - campus club event tracker;
 - small inventory and restock tracker;
@@ -78,9 +78,9 @@ create, identify them as synthetic sample data. Choose values that let your
 queries demonstrate useful results, such as different statuses, categories,
 dates, or relationships. The record minimum above applies to either option.
 
-Do not build a full social network, e-commerce platform, learning management
-system, multi-tenant SaaS product, or anything that depends on paid cloud
-features.
+Choose one focused workflow that fits these limits and runs entirely on free
+cloud features. For example, track club event registrations or inventory
+restocking rather than an entire organization’s software system.
 
 ## Required Project Work
 
@@ -226,38 +226,38 @@ Each area is scored on the evidence in your package and your demonstration.
 **Data model (25 points).** Full credit: the structure fits your workload and
 records; every model element for your path is present; relationships or
 document boundaries make sense; integrity choices are stated; at least one
-index is justified by a real query. Points come off when a required element is
+index is justified by a real query. Credit is reduced when a required element is
 missing, the structure does not fit the workload, or a choice is not explained.
 
 **Meaningful queries (20 points).** Full credit: at least four correct queries
 answer realistic questions and show their results, including one aggregation
-or summary and one operational or administrative question. Points come off
+or summary and one operational or administrative question. Credit is reduced
 when there are fewer than four queries, a query fails or returns wrong results,
 results are not shown, or the aggregation or administrative query is missing.
 
 **Operations and reliability (20 points).** Full credit: all five operational
 items (index decision, access concern and response, logical backup and restore
 plan, restore verification checklist, and reliability tradeoff) are specific to
-your project and technically plausible. Points come off when an item is
+your project and technically plausible. Credit is reduced when an item is
 missing, is generic enough to describe any project, depends on paid features,
 or presents a plan as tested when it was not.
 
 **Seed data and reproducibility (15 points).** Full credit: enough realistic,
 varied records; the data source is identified; the instructor can rebuild and
 inspect the work from your files or specifically arranged access; no secrets
-appear. Points come off when records are too few or unrealistic, the source is
+appear. Credit is reduced when records are too few or unrealistic, the source is
 not identified, the work cannot be rebuilt, or the package exposes a password,
 connection string, or key.
 
 **Written explanation (10 points).** Full credit: one guide explains purpose,
 platform choice, model, query results, administrative decisions, recovery
-procedure, and one tradeoff, using your own project's results. Points come off
+procedure, and one tradeoff, using your own project's results. Credit is reduced
 when topics are missing, the guide is a generic product comparison, or the
 explanation is split across overlapping reports.
 
 **Presentation (10 points).** Full credit: a focused 5-7 minute demonstration
 of purpose, model, one query, one operational decision, and one lesson learned
 that is technically accurate, uses a saved-output fallback when needed, and
-shows no live credentials. Points come off when a required element is missing,
+shows no live credentials. Credit is reduced when a required element is missing,
 the demonstration is much shorter or longer than 5-7 minutes, a statement is
 inaccurate, or a credential is shown.

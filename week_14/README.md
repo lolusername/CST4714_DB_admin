@@ -21,8 +21,8 @@ Use [Chapter 14: Multiple Databases Multiply Options and Obligations](../Operati
 - **Before Day 2:** read the delivery, version-guard, and reconciliation examples. Review **Identity and Access Cross the Boundary Too**, **Backup and Restore Need an Order**, and **A One-Database Design Is Often the Stronger Decision** for the project clinic.
 
 Bring one point you want clarified. Reading supports the in-class work; it does
-not add a separate reading report. Optional textbook practice
-unless the weekly lab assigns it.
+not add a separate reading report. Textbook practice is optional unless the
+weekly lab assigns it.
 
 ## Atlas Setup: Reuse Your Week 13 Free Cluster
 
@@ -50,9 +50,9 @@ fails, follow the notebook's safe error label and stop the database exercises
 until the connection is repaired. There is no automatic local substitute for
 the required Atlas work.
 
-A new Colab runtime gets a new IP address and new collection names. At the
+A new Colab runtime can have a different IP address and receives new collection names. At the
 start of Day 2, or after any runtime restart, run Setup A, run Setup B and add
-its new runtime IPv4 address with `/32` in Atlas, wait until the rule is Active,
+its current runtime IPv4 address with `/32` in Atlas, wait until the rule is Active,
 run Setup C, then rerun Cells 01–04 before Cell 05. Cells 01–04 rebuild the
 same starting documents. The earlier run's collections stay in Atlas under their
 old prefix; leave them for now (the optional cleanup only removes the current

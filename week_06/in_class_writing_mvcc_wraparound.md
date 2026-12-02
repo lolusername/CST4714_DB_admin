@@ -54,7 +54,7 @@ Requirements:
 - Use at least **three** of the four terms above correctly.
 - Write full sentences in organized paragraphs. State an argument and support it with evidence.
 - Ground claims about Sentry in the article, including its correction. Use the class background for PostgreSQL concepts. Clearly label your proposed prevention steps as recommendations; do not invent incident details.
-- Distinguish **availability** (is the service up) from **correctness** (is the data right). The whole incident is about trading one for the other.
+- Distinguish **availability** (can the service answer requests) from **correctness** (does the data retain its intended meaning and rules). Explain how refusing new writes protected correctness, then how truncating one table traded selected data for restored availability.
 
 Suggested shape: one paragraph on the problem and why PostgreSQL intervened, one on the recovery tradeoff, one on prevention.
 

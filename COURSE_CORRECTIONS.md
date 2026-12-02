@@ -1,6 +1,6 @@
 # Corrections to the Course Materials
 
-Updated December 1, 2026. The [textbook PDF](Operating_Cloud_Databases.pdf)
+Updated December 2, 2026. The [textbook PDF](Operating_Cloud_Databases.pdf)
 includes the earlier October corrections and the updated Chapter 12 Atlas backup
 availability explanation. The class-plan and submission changes belong here
 and in the weekly materials; the textbook remains an independent study resource.
@@ -19,8 +19,8 @@ The current notebook uses PyMongo for real Atlas transactions, guarded updates,
 reads, reconciliation, and a separate rebuild candidate. Reuse the Week 13 Free
 cluster and authorized database. Setup A–C explains the current runtime IP,
 hidden login, and permission check before the lab writes. A new Colab runtime,
-including the one you open on Day 2, gets a new IP address and new collection
-names, so rerun Setup A–C with the new runtime IP (add its `/32` rule and wait
+including the one you open on Day 2, can have a different IP address. Setup
+also creates new collection names, so rerun Setup A–C with the current runtime IP (add its `/32` rule and wait
 until it is Active), then rerun Cells 01–04 before Cell 05. If you already saved
 an older Colab copy, reopen the current notebook and save a new working copy;
 an existing Drive copy does not update automatically when GitHub changes.
@@ -31,6 +31,15 @@ PostgreSQL-to-MongoDB architecture is the supplied incident case; the executable
 classroom exercise keeps its four collections in one Atlas cluster. The first
 50 minutes of Day 1 explain the final project. The incident lab still requires
 one Brightspace text response, with the actual broken and repaired results.
+
+## Week 15 review also uses Atlas Free
+
+The [Week 15 review notebook](week_15/materials/notebooks/09_synthesis_review.ipynb)
+now runs its queries, transactions, validation, and restore checks on Atlas Free.
+Setup A–C supplies the connection steps, and Cell 01 shows the complete small
+fixture before any query exercise. The original nine review topics and lab
+submission remain the same. Open a fresh copy if your saved notebook still
+starts a SQLite database.
 
 ## Calendar correction: Thanksgiving is Week 13
 

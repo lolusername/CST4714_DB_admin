@@ -55,8 +55,8 @@ and rebuild candidate. The supplied incident above describes a two-engine
 architecture; the runnable exercise uses one Atlas cluster to practice the
 transaction and repair mechanisms. It does not connect to PostgreSQL.
 
-A new Colab runtime gets a new IP address and new collection names. In a new
-runtime, for example on Day 2, rerun Setup A–C with the new runtime IP (add its
+A new Colab runtime can have a different IP address and receives new collection names. In a new
+runtime, for example on Day 2, rerun Setup A–C with the current runtime IP (add its
 `/32` rule and wait until it is Active), then rerun Cells 01–04 before Cell 05.
 Cells 01–04 rebuild the same starting documents.
 

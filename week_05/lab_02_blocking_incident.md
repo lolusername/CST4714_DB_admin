@@ -63,13 +63,14 @@ Explain why B can finish in both runs while the final priority differs.
 If a connection is unavailable, interpret the notebook's supplied rollback trace
 and predict the commit case. Label them **supplied trace** and **unexecuted
 prediction**, respectively. Tell the instructor so a connection demonstration can
-be arranged. Interpret the supplied trace for this fallback.
+be arranged.
 
 ## 3. Explain the Result to the Developer
 
 In that same Markdown cell, write a short update explaining which query waited,
 what blocked it, how the transaction decision changed the stored data, and one
-reason the classroom choice cannot be applied blindly to a real application.
+application fact you would need before deciding whether to commit or roll back
+a real transaction.
 Use one run's actual PIDs and blocking result, or label your supplied trace.
 
 **Submit:** the sharing link to your completed Colab notebook, including the

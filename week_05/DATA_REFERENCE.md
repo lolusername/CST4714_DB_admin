@@ -6,9 +6,10 @@ may request many tickets; a ticket may have one assignee or no assignee; a ticke
 may have many history events. Requester, assignee, and actor refer to different
 roles and all point to `users.user_id`.
 
-The fixture contains the values shown here. The
-baseline SQL declares keys, required fields, unique email, and the date-order
-check. In the integrity lab, you add CHECK constraints for some of the allowed values in status, priority, category, and role.
+The values listed below occur in the fixture. The PostgreSQL setup enforces
+keys, required fields, unique email, and the date-order check. It does not
+restrict status, priority, category, or role to the observed labels; that would
+require additional CHECK constraints.
 
 Every row has the declared columns. SQL NULL is a value marker for missing or
 inapplicable information. Empty

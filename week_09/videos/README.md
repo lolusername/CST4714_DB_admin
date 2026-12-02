@@ -22,7 +22,7 @@ The six JSON value kinds and their punctuation, a repair of single quotes and a 
 
 [![What embedding costs over time](03_embedding_tradeoffs.png)](03_embedding_tradeoffs.mp4)
 
-An embedded copy of a user's name goes stale after a name change unless its meaning is defined, and an embedded events array grows without bound. A hybrid keeps a bounded recent-event preview plus a separate history, which takes two writes and a refresh rule.
+An embedded copy of a user's name goes stale after a name change unless its meaning is defined, and an embedded events array grows without bound. A hybrid keeps a bounded recent-event preview plus a separate history, which requires a refresh rule and updates to both the history and preview when a new event changes the preview.
 
 [Watch](03_embedding_tradeoffs.mp4) · [Subtitles](03_embedding_tradeoffs.srt)
 

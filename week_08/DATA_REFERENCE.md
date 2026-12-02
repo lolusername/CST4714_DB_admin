@@ -156,4 +156,4 @@ event_id,ticket_id,actor_id,event_type,old_status,new_status,note,event_at
 
 ### Rules versus examples
 
-The SQL enforces primary keys, foreign keys, required fields, unique emails, and `closed_at IS NULL OR closed_at >= opened_at`. The table lists values observed in this fixture. A data dictionary does not silently add a CHECK rule. The Week 8 small recovery fixture has a separate status CHECK; do not confuse the two schemas.
+The SQL enforces primary keys, foreign keys, required fields, unique emails, and the CHECK `closed_at IS NULL OR closed_at >= opened_at`. The listed roles, categories, priorities, statuses, and event types are observed values, not enforced allowed-value lists. The Day 1 recovery fixture has a separate status CHECK; the full Metro Support fixture does not.

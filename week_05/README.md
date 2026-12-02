@@ -9,7 +9,7 @@ session and lock views reveal who is waiting on whom?
 
 - predict and verify commit and rollback outcomes;
 - connect ACID to observable database behavior;
-- explain MVCC snapshots and row versions at a beginner level;
+- explain how MVCC snapshots determine which row versions a query can read;
 - distinguish waiting, blocking, and deadlock; and
 - diagnose and resolve a controlled block using session and lock state.
 
@@ -112,7 +112,7 @@ See the [licenses](materials/LICENSE.md) and [source attributions](materials/ATT
 - [Worked still diagram and editable Manim source](illustrations/README.md): slide **27**.
 - [Industry / Career Connection](INDUSTRY_CONNECTION.md): slide **28**.
 
-Teach the diagram beside its matching example and the three-minute company case before the lab. Existing slide numbers and embedded videos remain intact; the deck now has **28 slides**. PDF/GitHub previews show stills; desktop PowerPoint or the external MP4/VTT is the playback route.
+Use the diagram to review the worked example and the company case to connect it to professional practice. The deck has **28 slides**. PDF and GitHub previews show still images. Play the videos in desktop PowerPoint or open the linked MP4 files and subtitles.
 
 **Required hand-ins remain:** Day 1: `week_05_transaction_outcomes.sql`; Day 2: a viewable link to the saved Colab locks notebook. The runnable notebook is a workspace when a SQL file is assigned. Keep required comments and observed error details in the SQL file. No additional notebook hand-in is required.
 

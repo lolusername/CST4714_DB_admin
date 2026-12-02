@@ -38,7 +38,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 - [Same facts, two shapes](videos/01_rows_to_documents.mp4) (1:16): Ticket 1001's CSV rows become a referenced JSON object, where IDs connect three arrays, and an embedded ticket document, where containment connects the events. Both keep the same facts but make different reads and changes direct.
 - [Strict JSON, from the punctuation up](videos/02_json_value_kinds.mp4) (1:20): The six JSON value kinds and their punctuation, a repair of single quotes and a trailing comma, and why missing, null, empty, and zero differ. JSON has no date type; MongoDB stores BSON, and the sender decides what becomes a Date.
-- [What embedding costs over time](videos/03_embedding_tradeoffs.mp4) (1:21): An embedded copy of a user's name goes stale after a name change unless its meaning is defined, and an embedded events array grows without bound. A hybrid keeps a bounded recent-event preview plus a separate history, which takes two writes and a refresh rule.
+- [What embedding costs over time](videos/03_embedding_tradeoffs.mp4) (1:21): An embedded copy of a user's name goes stale after a name change unless its meaning is defined, and an embedded events array grows without bound. A hybrid keeps a bounded recent-event preview plus a separate history, which requires a refresh rule and updates to both the history and preview when a new event changes the preview.
 
 <!-- videos:end -->
 
@@ -52,7 +52,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 These resources cost students nothing but are linked external resources, not
 claimed as course-created OER.
 
-Links and published lesson outlines checked September 8, 2026. A free learning
+Links and published lesson outlines checked December 2, 2026. A free learning
 account may be required. The required lab works without these services.
 
 ## Day 1: Why Multiple Data Models Exist
@@ -86,8 +86,9 @@ This activity is optional, ungraded, and does not add a submission.
 Classify each case as invalid JSON, valid but interoperability-dangerous, or valid
 with application-defined meaning: single quotes, a trailing comma, `NaN`, the
 number `01`, duplicate object names, and an ISO timestamp stored as a string.
-Verify syntax with a standard parser, but explain why successful parsing does not
-settle duplicate-name behavior, numeric precision, date semantics, or schema
+Check syntax with a parser configured to reject non-JSON values such as `NaN`;
+some parsers accept extensions by default. Explain why successful parsing does
+not settle duplicate-name behavior, numeric precision, date semantics, or schema
 quality. The goal is to separate grammar from a reliable data contract.
 
 ## End-of-Week Self-Check

@@ -379,7 +379,7 @@ The original prose and synthetic data are available under [CC0 1.0](https://crea
 
 ## Day 2 insert-and-find notebook: a different small queue
 
-Day 2 uses a temporary local MongoDB server in Colab by default, or a clearly labeled simulation when selected. Day 1 uses its own six-ticket Atlas fixture. There is one `tickets` collection and no separate users or events collection.
+Day 2 uses a temporary local MongoDB server in Colab by default, or a clearly labeled simulation when selected. Day 1 uses its own six-ticket fixture. There is one `tickets` collection and no separate users or events collection.
 
 | Field | Type | Meaning and presence |
 |---|---|---|

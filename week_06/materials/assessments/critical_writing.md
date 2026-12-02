@@ -25,8 +25,8 @@ does not tell us whether the right order changed. A stronger explanation is:
 > has its original address. I would also check that the application shows the new
 > address before telling the customer the problem is resolved.
 
-The explanation distinguishes a useful check from what it cannot establish. It
-does not claim to have tested the application when only SQL was tested.
+The explanation identifies the rows checked in SQL and names a separate
+application check still to perform.
 
 ## 4. Explain an Access Boundary
 
