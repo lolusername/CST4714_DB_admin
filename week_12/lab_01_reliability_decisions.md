@@ -53,5 +53,5 @@ feature or perform a failover.
 **Optional practice only:** discuss your confirmation policy and recovery analysis; do not submit a separate response.
 Give a specific reason for each decision. During project work, reuse the
 same reasoning for one important write in your project; the
-[final project](materials/assignments/final_project.md) remains its sole requirements
+[final project](../final_project/README.md) remains its sole requirements
 document.

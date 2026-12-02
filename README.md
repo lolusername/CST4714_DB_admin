@@ -17,7 +17,7 @@ You will practice modeling, querying, access control, performance, and recovery.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
 - Short animated videos: each week's README has a **Videos** section, and the week's `videos/` folder holds the videos with subtitle files.
 - **[Midterm project: the whole midterm on one page](week_08/materials/assignments/midterm_project.md)** — due **Tuesday, November 3, 2026**
-- [Final cloud database project](week_12/materials/assignments/final_project.md) ([PDF with rubric](week_12/materials/assignments/final_project.pdf)) — due **Tuesday, December 22, 2026**
+- [Final cloud database project](final_project/README.md) ([PDF with rubric](final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**
 
 **Brightspace has announcements, deadlines, grades, and submission links.**
 

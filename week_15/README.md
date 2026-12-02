@@ -26,7 +26,7 @@ unless the weekly lab assigns it.
 
 ## Class Materials
 
-- [Canonical final project](../week_12/materials/assignments/final_project.md) ([PDF with rubric](../week_12/materials/assignments/final_project.pdf)) — due **Tuesday, December 22, 2026**
+- [Canonical final project](../final_project/README.md) ([PDF with rubric](../final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**
 - [Week 15 student deck](week_15_synthesis_careers.pptx)
 - [Week 15 PDF handout](week_15_synthesis_careers.pdf)
 - [Week 15 transcript](week_15_synthesis_careers_transcript.md)
@@ -74,7 +74,7 @@ final-examination meetings; the whole class is not expected to fit into one
 100-minute meeting.
 
 Present the final project according to the
-[canonical final-project requirements](../week_12/materials/assignments/final_project.md). Use prepared,
+[canonical final-project requirements](../final_project/README.md). Use prepared,
 redacted project material and a non-live fallback.
 
 Then practice turning one project decision into a resume bullet and an interview

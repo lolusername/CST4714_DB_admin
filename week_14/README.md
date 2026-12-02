@@ -17,7 +17,7 @@ trace propagation, repair safely, and verify more than one record?
 
 Use [Chapter 14: Multiple Databases Multiply Options and Obligations](../Operating_Cloud_Databases.pdf).
 
-- **Before Day 1:** open the [final project](../week_12/materials/assignments/final_project.md) ([PDF](../week_12/materials/assignments/final_project.pdf)) and its rubric. Read Chapter 14 through the outbox and transaction example.
+- **Before Day 1:** open the [final project](../final_project/README.md) ([PDF](../final_project/final_project.pdf)) and its rubric. Read Chapter 14 through the outbox and transaction example.
 - **Before Day 2:** read the delivery, version-guard, and reconciliation examples. Review **Identity and Access Cross the Boundary Too**, **Backup and Restore Need an Order**, and **A One-Database Design Is Often the Stronger Decision** for the project clinic.
 
 Bring one point you want clarified. Reading supports the in-class work; it does
@@ -79,7 +79,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 ## Day 1: Final Project Walkthrough, Then Transactions
 
-**First 50 minutes: the [final project](../week_12/materials/assignments/final_project.md) ([PDF](../week_12/materials/assignments/final_project.pdf)).** Follow slides **1–13**
+**First 50 minutes: the [final project](../final_project/README.md) ([PDF](../final_project/final_project.pdf)).** Follow slides **1–13**
 with the assignment open. Review the platform choices, small data model, seed
 data, four queries, operational decisions, recovery plan, package, demonstration,
 and 100-point rubric. Students may create realistic sample records or use a
@@ -122,7 +122,7 @@ broken and repaired results. The notebook is working material; no notebook
 attachment or Colab-link submission is required for this lab. Follow the lab
 page for the response contents.
 
-For the clinic, use the [same final-project assignment and rubric](../week_12/materials/assignments/final_project.md).
+For the clinic, use the [same final-project assignment and rubric](../final_project/README.md).
 Work individually on the highest-risk unfinished area: model, query, index,
 access, backup/restore, verification, reliability, or reproducibility. Keep the
 checkpoint inside your existing project package. It adds no separate Week 14
