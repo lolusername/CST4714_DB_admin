@@ -4,39 +4,39 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 1: Week 14: project decisions and incident response
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 2: A small system you can explain
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 3: Platform paths
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 4: A project workload
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 5: Model and seed data
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 6: Model evidence
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 7: Four queries that answer real questions
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 8: Operational decisions
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 9: Logical recovery plan
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 - https://www.mongodb.com/docs/atlas/backup-restore-cluster/
 - https://www.mongodb.com/docs/database-tools/mongoexport/
 - https://www.mongodb.com/docs/database-tools/mongodump/
@@ -44,19 +44,19 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 ## Slide 10: One organized submission package
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 11: One focused demonstration
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 12: The 100-point rubric
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 13: Your next project task
 
-- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_12/materials/assignments/final_project.md)
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
 ## Slide 14: Polyglot Incident Response
 

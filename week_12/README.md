@@ -66,7 +66,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 - Atlas documents an optional billed Free-cluster backup subscription in private preview. Do not enable it. We use our own synthetic document artifact. [Current backup options](https://www.mongodb.com/docs/atlas/backup-restore-cluster/).
 - This document file does not rebuild indexes, validators, users, or application configuration. Retain the runtime file outside Colab so you can restore it later.
 
-The existing [final-project page](materials/assignments/final_project.md) ([PDF](materials/assignments/final_project.pdf)) remains the sole project requirements document. This week's work adds no project deliverable.
+The existing [final-project page](../final_project/README.md) ([PDF](../final_project/final_project.pdf)) remains the sole project requirements document. This week's work adds no project deliverable.
 
 ## Reuse
 
