@@ -90,8 +90,8 @@ In Data Explorer, select the printed resident collection and use:
 {"ticket_id": 1008}
 ```
 
-Refresh after a run. The filter field is `ticket_id`, and the version field is
-`source_version`; no guessed column name is needed.
+Refresh after a run. Filter by `ticket_id` and read `source_version` to compare
+the stored version with the notebook result.
 
 ## Reconciliation and Separate Candidate
 

@@ -1,22 +1,24 @@
 # Week 15 data reference
 
-## Complete review fixture
+## Complete Atlas review fixture
 
-One staff row is one staff member. One tickets row is one request. `tickets.assignee_id` is a nullable foreign key to `staff.agent_id`. A NULL means unassigned; it does not create a fourth staff member. SQLite foreign-key enforcement is enabled in setup.
+A staff document represents one staff member; a ticket document represents one request. Setup B displays this run's names: `<prefix>_staff`, `<prefix>_tickets`, and `<prefix>_restored`, where the prefix starts `w15_`. All three are real Atlas collections. `restored` is a separate, disposable recovery target.
 
-|agent_id (integer primary key)|name (required text)|
-|---|---|
-|201|Agent 201|
-|202|Agent 202|
-|203|Agent 203|
+| Staff `_id` = `agent_id` (integer) | `name` (string) |
+|---:|---|
+| 201 | Agent 201 |
+| 202 | Agent 202 |
+| 203 | Agent 203 |
 
-|ticket_id (integer primary key)|assignee_id (integer or SQL NULL)|status (required text)|
-|---|---|---|
-|1|201|open|
-|2|201|resolved|
-|3|NULL|new|
-|4|202|open|
+| Ticket `_id` = `ticket_id` (integer) | `assignee_id` (integer or null) | `status` (string) |
+|---:|---:|---|
+| 1 | 201 | open |
+| 2 | 201 | resolved |
+| 3 | null | new |
+| 4 | 202 | open |
 
-Allowed status values are new/open/in_progress/resolved. No field is omitted from these SQL rows. Python prints SQL NULL as None; JSON encodes it as null. The JSON document uses the ticket identifier as its _id. It includes assignee_id and status.
+These tables show every field in the starting documents. Every field is present; ticket 3 has an explicit BSON null, represented as Python `None` and JSON `null`. Its missing assignment does not create a fourth staff member. Allowed statuses are `new`, `open`, `in_progress`, and `resolved`. Active means the first three values.
 
-Active IDs are 1, 3, 4. The zero-inclusive staff report counts matched ticket IDs and returns 201: 1, 202: 1, 203: 0. Ticket 3 is active but unassigned, so it is outside the matched staff workload. Three tickets are active. Two have an assignee.
+Setup creates unique business-ID indexes and a ticket validator for required fields, types and status values. MongoDB does not enforce a foreign key from `assignee_id` to `staff.agent_id`; the assignment cell checks that the selected staff member exists. That application check alone is not a general concurrency-safe referential-integrity guarantee.
+
+The active-ticket query should return IDs **1, 3, 4**. The staff report should return **201: 1, 202: 1, 203: 0**. Ticket 3 is active but unassigned, so it is outside the assigned staff workload. The two reports answer different questions.

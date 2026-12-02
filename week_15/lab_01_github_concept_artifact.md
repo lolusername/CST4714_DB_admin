@@ -14,6 +14,10 @@ This is individual work completed in class. Submit one URL.
 
 ## 1. Develop One Example
 
+The review notebook uses your existing Atlas Free cluster, three isolated
+collections, and Setup A–C before its queries. Its SQL blocks are reference
+examples; its Python cells execute MongoDB operations.
+
 Use the [review notebook](materials/notebooks/09_synthesis_review.ipynb) for a starting
 example, or choose another concept from work you completed in the course. For
 example:

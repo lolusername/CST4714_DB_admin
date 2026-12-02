@@ -10,7 +10,7 @@ Mattermost investigated a slow PostgreSQL query used in large message-indexing j
 
 A performance claim needs the same intended answer, measured work, and a stated environment. Our CSV inspection predicts results; PostgreSQL EXPLAIN supplies plan evidence later.
 
-Use the case to examine how the permission would work in Metro Support.
+Use the case to plan a query-performance comparison for Metro Support.
 
 ## A short application
 

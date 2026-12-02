@@ -120,4 +120,4 @@ condition does. These ideas become executable SQL in Week 2.
 - [Worked still diagram and editable Manim source](illustrations/README.md): slide **19**.
 - [Industry / Career Connection](INDUSTRY_CONNECTION.md): slide **20**.
 
-These supplemental slides retain the original slide numbers and embedded videos. Teach the diagram alongside the matching worked example, then the three-minute company case before releasing the lab. The deck has **20 slides**. PDF and GitHub previews show still images; play videos in desktop PowerPoint or open the external MP4 and captions.
+Use the diagram to review the missing-request example and the company case to compare database failures. The deck has **20 slides**. PDF and GitHub previews show still images; play videos in desktop PowerPoint or open the linked MP4 files and subtitles.

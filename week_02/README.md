@@ -138,6 +138,6 @@ transactions still need practice.
 - [Worked still diagram and editable Manim source](illustrations/README.md): slide **23**.
 - [Industry / Career Connection](INDUSTRY_CONNECTION.md): slide **24**.
 
-Teach the diagram beside its matching example and the three-minute company case before the lab. Existing slide numbers and embedded videos remain intact; the deck now has **24 slides**. PDF/GitHub previews show stills; desktop PowerPoint or the external MP4/VTT is the playback route.
+Use the diagram to review the worked example and the company case to connect it to professional practice. The deck has **24 slides**. PDF and GitHub previews show still images. Play the videos in desktop PowerPoint or open the linked MP4 files and subtitles.
 
 **Required hand-ins remain:** Day 1: `week_02_sql_review.sql`; Day 2: `week_02_relational_sql_studio.sql`. The runnable notebook is a workspace when a SQL file is assigned. Keep required comments and observed error details in the SQL file. No additional notebook hand-in is required.

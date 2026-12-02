@@ -64,7 +64,7 @@ fast stock lookups and a history of changes it can investigate.
 Use the same four-part, 200-300-word response. For the specific example, cite a
 fact from this written case instead of a video timestamp. Explain one benefit
 and one operational risk of the design; distinguish a proposed improvement from
-what the case already specifies. Use the written case for your response.
+what the case already specifies. Use this written case only when the video is unavailable.
 
 **Submit:** in one Brightspace text submission, paste the redacted lab completion image and
 the response. Do not create or upload a Markdown file.

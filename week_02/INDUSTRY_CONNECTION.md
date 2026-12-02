@@ -12,6 +12,6 @@ Read the worked course example first, then use this case for a three-minute conn
 
 ## Teaching explanation
 
-Cloudflare’s engineering article includes a real reporting query. It filters to an account, a device, and a time range, then groups device-state records by hour and status. You can recognize the same SQL ideas we are learning: choose rows, group them, and count the resulting groups. Their storage and traffic are much larger than our fixture. Apply the company's measurement method to the classroom query. The useful connection is that a report’s filters and grouping have a meaning before they have a speed. A data engineer needs both a correct count and an explanation of what it counts.
+Cloudflare’s engineering article includes a real reporting query. It filters to an account, a device, and a time range, then groups device-state records by hour and status. You can recognize the same SQL ideas we are learning: choose rows, group them, and count the records within each group. Their storage and traffic are much larger than our fixture. Compare what one row and one count represent in each report. The useful connection is that a report’s filters and grouping have a meaning before they have a speed. A data engineer needs both a correct count and an explanation of what it counts.
 
 The original course prose is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The linked company article retains its own license.

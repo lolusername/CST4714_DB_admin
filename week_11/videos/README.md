@@ -10,9 +10,9 @@ Four tickets flow through $match, $group, and $sort, with the grain labeled afte
 
 [Watch](01_pipeline_grain.mp4) · [Subtitles](01_pipeline_grain.srt)
 
-## [Schema validation: which documents may exist?](02_schema_validation.mp4) (1:05)
+## [Schema validation: which writes are accepted?](02_schema_validation.mp4) (1:05)
 
-[![Schema validation: which documents may exist?](02_schema_validation.png)](02_schema_validation.mp4)
+[![Schema validation: which writes are accepted?](02_schema_validation.png)](02_schema_validation.mp4)
 
 Five writes meet the chapter's $jsonSchema rule: a date-shaped string, a status outside the list, and a missing opened_at are rejected, while a valid ticket and an extra optional field pass. Adding the rule does not fix documents already stored.
 

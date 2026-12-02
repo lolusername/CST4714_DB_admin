@@ -11,14 +11,16 @@ document modeling, aggregation, and recovery.
 - `tickets.csv`: one row per support request.
 - `ticket_events.csv`: status changes and notes over time.
 - [postgres_setup.sql](postgres_setup.sql): creates the PostgreSQL tables, their
-  starting rules, and all sample rows. Use this file to load all three tables for Weeks 3 and 4.
+  starting rules, and all sample rows. Run it only when your lab needs a fresh
+  Metro Support fixture.
 
 ## First PostgreSQL Session
 
-Week 2 used DuckDB to practice SQL without a server. Weeks 3 and 4 use PostgreSQL
-because we are studying its stored definitions, constraints, views, and identity
-columns. Use **one** of the following environments, then follow the shared
-loading instructions below. Run this setup before the lab.
+The setup below loads the Metro Support tables into PostgreSQL. Follow the
+weekly lab for its required environment. Supabase SQL Editor and PGlite can run
+the single-session view, migration, and reporting examples; the blocking lab
+requires separate server connections. If your notebook already loaded the
+fixture into its own database, continue there instead of loading another copy.
 
 ### Supabase SQL Editor
 
@@ -30,7 +32,7 @@ sends statements to that database and displays its response. Committed tables an
    Name it something recognizable, such as `cst4714-practice`, and select a nearby
    region. Keep its database password private; it is different from your
    dashboard login. Wait for the database to finish starting.
-2. In that project, open **SQL Editor** and create a new query. Use the dashboard’s SQL Editor for this exercise. Native database connections come later.
+2. In that project, open **SQL Editor** and create a new query. The SQL Editor sends the statements to this project’s database.
 3. Paste this first statement into the editor and choose **Run**:
 
 ```sql
@@ -52,7 +54,7 @@ first statement above, and press **Enter** to execute it. Leave extension
 settings unchanged. Paste complete multiline blocks into that prompt, then press
 Enter once. Results appear above the prompt.
 
-This option supports our Weeks 3 and 4 exercises. This database lives in the browser’s local storage. Return using the same browser
+The playground keeps its practice database in this browser’s storage. Return using the same browser
 profile and keep your SQL file outside the page. Clearing site data, using a
 different profile, or choosing **Clear Playground Database** can remove your
 practice state. Export your SQL and keep a saved copy.
@@ -64,14 +66,16 @@ of its browser PostgreSQL implementation.
 
 ### Load the Course Tables Once
 
-**The setup file resets the database.** Its opening
+**The setup file resets the `metro_support` practice schema.** Its opening
 `DROP SCHEMA ... CASCADE` removes the existing `metro_support` schema and objects
 that depend on it, potentially including objects in other schemas. Use a
-dedicated practice environment with no work you need to keep. Do not rerun it
-between the Week 4 labs; the second lab uses the first lab's view.
+dedicated practice environment. Save existing SQL and results before resetting.
+The views/identity and migration labs share a view; keep it between those two
+exercises.
 
 1. Open [postgres_setup.sql](postgres_setup.sql). On GitHub, use **Raw** to see
-   just the SQL. Copy the entire file, including its final count query. Copy only the SQL inside the Markdown code block.
+   the SQL file without GitHub’s page controls. Copy the entire file, including
+   its final count query. This `.sql` file has no Markdown code fences to copy.
 2. Paste it into a new Supabase SQL query and run the complete script, or paste
    it at the PGlite prompt and press Enter. If the editor warns about destructive
    SQL, reread the reset warning above and confirm the target is disposable

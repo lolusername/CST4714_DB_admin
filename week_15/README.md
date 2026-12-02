@@ -21,8 +21,8 @@ Use [Chapter 15: Professional Communication Makes Technical Skill Visible](../Op
 - **Before Day 2:** read the demonstration and interview sections. Choose an explanation that accurately describes your own completed work.
 
 Bring one point you want clarified. Reading supports the in-class work; it does
-not add a separate reading report. Optional textbook practice
-unless the weekly lab assigns it.
+not add a separate reading report. Textbook practice is optional unless the
+weekly lab assigns it.
 
 ## Class Materials
 
@@ -34,9 +34,14 @@ unless the weekly lab assigns it.
 - [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb) for the review and optional final-lab example; save a working copy in Drive.
 
 Click **Open in Colab** above, or download the notebook for local Jupyter.
-It uses Python's SQLite library and synthetic records. Colab requires a Google
-sign-in; no Atlas/Supabase account, database password, or package installation
-is needed.
+Use your existing **MongoDB Atlas Free cluster** from Weeks 13–14. Colab runs
+Python and PyMongo; the queries, transactions and restore target use real Atlas
+collections. SQL examples are included as reference. Run Setup A–C before
+Cell 01: install the driver, allow the current runtime IPv4 `/32` in Atlas,
+wait for its rule to become Active, then connect with your permitted
+`MONGODB_URI` Colab Secret or the hidden URI prompt. The database user needs
+`readWrite` on the selected database. Setup displays three uniquely named
+practice collections; earlier labs and project collections are separate.
 
 <!-- videos:start -->
 ## Videos
@@ -54,10 +59,12 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 Use **slides 1-20** alongside the review notebook and individual concept lab.
 
 We start with four tickets and a dashboard whose staff counts do not equal its
-backlog. In the review notebook, we trace the SQL result, test an assignment
-change and rollback, compare the same facts as documents, and check why a restore
-can have the right row count but a wrong value. The examples reconnect earlier
-course skills without requiring several cloud connections.
+backlog. In the review notebook, we compare an Atlas ticket query with a
+zero-inclusive staff aggregation, test an assignment and transaction rollback,
+and restore a document file into a separate Atlas collection. A comparison
+then shows why the right document count can conceal a wrong value. SQL reference
+examples connect these results to earlier relational work. Reuse one existing
+Free cluster; no additional cloud platform is needed.
 
 Complete [Final lab: Teach one database concept in GitHub](lab_01_github_concept_artifact.md).
 

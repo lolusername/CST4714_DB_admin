@@ -22,8 +22,10 @@ Two residents run the same SELECT on one table and get different rows, because t
 
 [![Who is asking? Gates, roles, and tokens](03_who_is_asking.png)](03_who_is_asking.mp4)
 
-A query must pass network, TLS, authentication, privilege, and row-policy gates, and each failure looks different. In Supabase, many users share the authenticated role and the policy tells them apart with auth.uid(), while owners and BYPASSRLS roles skip the policy entirely.
+A query must pass network, TLS, authentication, privilege, and row-policy gates, and each failure looks different. In Supabase, many users share the authenticated role and a policy can distinguish them with auth.uid(). Superusers and BYPASSRLS roles bypass RLS. Table owners normally bypass it too, unless FORCE ROW LEVEL SECURITY applies.
 
 [Watch](03_who_is_asking.mp4) · [Subtitles](03_who_is_asking.srt)
+
+See PostgreSQL’s [row-security documentation](https://www.postgresql.org/docs/15/ddl-rowsecurity.html) for the owner and BYPASSRLS exceptions.
 
 Editable source: `course/animations/week_06/` in the course authoring folder. Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

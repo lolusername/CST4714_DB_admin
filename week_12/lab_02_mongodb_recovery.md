@@ -12,7 +12,7 @@ The [data reference](DATA_REFERENCE.md) lists all five records. In Cell 04, conf
 
 ## Your one-line change
 
-In **Cell 07**, replace `None` with the lookup for ticket 1004 in `saved_by_id`. Recover the saved document; do not type a guessed subject. Run the cell, then **Cell 08**. The repeat should show matched **1**, modified **0**, and **5** tickets, with all value checks passing. Refresh the target in Atlas Data Explorer and check the repaired subject.
+In **Cell 07**, replace `None` with the lookup for ticket 1004 in `saved_by_id`. Recover the complete saved document so its fields come from the artifact. Run the cell, then **Cell 08**. The repeat should show matched **1**, modified **0**, and **5** tickets, with all value checks passing. Refresh the target in Atlas Data Explorer and check the repaired subject.
 
 ## Explain what the evidence establishes
 
@@ -22,4 +22,4 @@ In Section 09, write 3–4 sentences covering the real connection/write-read evi
 
 ## Submit your saved Colab link
 
-Save outputs and your explanation. Give the instructor viewer access through **Share**, then paste your own saved Colab notebook URL into Brightspace. Check that the instructor can open it. **Submit your saved Colab link.** If you observed the instructor's demonstration, label the results as observations.
+Save outputs and your explanation. Give the instructor viewer access through **Share**, then paste your own saved Colab notebook URL into Brightspace. Check that the instructor can open it. If you observed the instructor's demonstration, label the results as observations.

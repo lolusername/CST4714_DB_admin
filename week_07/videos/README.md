@@ -6,7 +6,7 @@ Short silent animations with on-screen captions. Each video has a matching `.srt
 
 [![When does an index help?](01_index_usefulness.png)](01_index_usefulness.mp4)
 
-A last-name index finds two matching rows by looking up, then fetching. It cannot help a query with no WHERE clause or one on a different column, and every INSERT has to maintain it.
+A last-name index can locate matching names before fetching their table rows. The shown SELECT * without a filter still needs every row. Other queries may benefit from an index for ordering or an index-only scan; check the actual plan. Inserts also maintain the index.
 
 [Watch](01_index_usefulness.mp4) · [Subtitles](01_index_usefulness.srt)
 
@@ -22,7 +22,7 @@ SQL describes the answer and the plan describes the work. Read the plan tree ins
 
 [![Selectivity: why a Seq Scan can beat an index](03_selectivity.png)](03_selectivity.mp4)
 
-Tables are read in pages. When 2% of the rows match, an index skips most pages. When 80% match, reading every page once is cheaper.
+Tables are read in pages. An index can reduce page visits when few rows match, but scattered matches may still touch many pages. When most rows are needed, a sequential scan can be cheaper. The percentages in the diagram illustrate a workload, not a universal cutoff.
 
 [Watch](03_selectivity.mp4) · [Subtitles](03_selectivity.srt)
 
@@ -38,7 +38,7 @@ Root, internal, and leaf pages narrow an equality search to a few page reads. Li
 
 [![Composite indexes: column order matters](05_composite_index.png)](05_composite_index.mp4)
 
-An index on (status, opened_at DESC) answers "newest 20 open tickets" without a scan or a sort. Filtering on only its second column scatters the matches.
+An index on (status, opened_at DESC) can supply the newest open tickets through an ordered index scan, avoiding a full-table scan and a separate sort when the planner chooses it. An opened_at-only filter has matches across status groups, so check its plan separately.
 
 [Watch](05_composite_index.mp4) · [Subtitles](05_composite_index.srt)
 
@@ -49,5 +49,7 @@ An index on (status, opened_at DESC) answers "newest 20 open tickets" without a 
 Baseline, hypothesis, add index, remeasure, decide: the textbook's worked example, comparing plan shape, rows, sort, and buffers, and checking for the same answer.
 
 [Watch](06_index_experiment.mp4) · [Subtitles](06_index_experiment.srt)
+
+For the qualifications above, see PostgreSQL’s [index ordering](https://www.postgresql.org/docs/15/indexes-ordering.html) and [index-only scan](https://www.postgresql.org/docs/15/indexes-index-only-scans.html) explanations.
 
 Editable source: `course/animations/week_07/` in the course authoring folder. Atilio Barreda dedicates the original videos, captions, and source code to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -60,7 +60,7 @@ reference. The supplied rule allows optional fields but requires a valid ticket 
 status, and subject. The later example adds a required BSON `opened_at` date and
 compares an allowed date, an invalid status, a date stored as text, and a missing
 date. Atlas can enforce the rule; local mode provides an explicitly labeled
-trace to interpret. The supplied trace shows a recorded server result.
+trace to interpret. These are expected outcomes; local mode does not execute the server validator.
 
 Leave this material as optional reference. It is not part of this lab's submission.
 

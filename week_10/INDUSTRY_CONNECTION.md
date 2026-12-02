@@ -10,7 +10,6 @@ MongoDB’s customer account describes Forbes using a document-based content sys
 
 Flexible documents still require deliberate field meanings, precise filters, and checks after writes. Apply the case to the ticket examples below.
 
-We apply the company's example to the Metro Support design below.
 
 ## A short application
 

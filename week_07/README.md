@@ -27,11 +27,11 @@ Open the notebook with the button above and choose **File > Save a copy in Drive
 
 Short silent animations with captions (6 for this week). Each has a subtitle file; see [all Week 7 videos](videos/README.md).
 
-- [When does an index help?](videos/01_index_usefulness.mp4) (1:44): A last-name index finds two matching rows by looking up, then fetching. It cannot help a query with no WHERE clause or one on a different column, and every INSERT has to maintain it.
+- [When does an index help?](videos/01_index_usefulness.mp4) (1:44): A last-name index can locate matching names before fetching their table rows. The shown SELECT * without a filter still needs every row. Other queries may benefit from an index for ordering or an index-only scan; check the actual plan. Inserts also maintain the index.
 - [Reading a query plan](videos/02_reading_a_query_plan.mp4) (0:55): SQL describes the answer and the plan describes the work. Read the plan tree inside out and follow 100,000 rows down to 20, then compare EXPLAIN with EXPLAIN ANALYZE.
-- [Selectivity: why a Seq Scan can beat an index](videos/03_selectivity.mp4) (1:07): Tables are read in pages. When 2% of the rows match, an index skips most pages. When 80% match, reading every page once is cheaper.
+- [Selectivity: why a Seq Scan can beat an index](videos/03_selectivity.mp4) (1:07): Tables are read in pages. An index can reduce page visits when few rows match, but scattered matches may still touch many pages. When most rows are needed, a sequential scan can be cheaper. The percentages in the diagram illustrate a workload, not a universal cutoff.
 - [How a B-tree index finds rows](videos/04_btree_index.mp4) (0:58): Root, internal, and leaf pages narrow an equality search to a few page reads. Linked leaves serve ranges and ORDER BY, and the depth grows very slowly.
-- [Composite indexes: column order matters](videos/05_composite_index.mp4) (1:08): An index on (status, opened_at DESC) answers "newest 20 open tickets" without a scan or a sort. Filtering on only its second column scatters the matches.
+- [Composite indexes: column order matters](videos/05_composite_index.mp4) (1:08): An index on (status, opened_at DESC) can supply the newest open tickets through an ordered index scan, avoiding a full-table scan and a separate sort when the planner chooses it. An opened_at-only filter has matches across status groups, so check its plan separately.
 - [Testing an index hypothesis](videos/06_index_experiment.mp4) (1:03): Baseline, hypothesis, add index, remeasure, decide: the textbook's worked example, comparing plan shape, rows, sort, and buffers, and checking for the same answer.
 
 <!-- videos:end -->

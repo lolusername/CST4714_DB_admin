@@ -33,19 +33,22 @@ Have these ready:
 
 **Not using Supabase for the midterm?** If you chose another hosted PostgreSQL
 service, paste its connection URI instead; the notebook warns and continues.
-Colab cannot reach a database on your own computer, so if your midterm runs
-locally, do this lab in a free Supabase project. Your midterm can stay local.
+Colab cannot reach your computer's database through `localhost`: that name
+means the Colab runtime itself. If your midterm runs on your computer, use a free
+Supabase practice project for this lab. Your midterm can stay local.
 
 ## Why the Session Pooler
 
 | Connection | Host and port | Network | Today? |
 |---|---|---|---|
-| Direct | `db.[ref].supabase.co:5432` | IPv6 on the Free plan | No: Colab reaches only IPv4 |
+| Direct | `db.[ref].supabase.co:5432` | IPv6 by default | Use the session pooler for this lab |
 | **Session pooler** | `aws-[n]-[region].pooler.supabase.com:5432` | IPv4 | **Yes** |
 | Transaction pooler | same host, port `6543` | IPv4 | No: it hands the connection back after every transaction |
 
 The session pooler gives you one database connection for your whole session,
-so transactions and `pg_dump` behave as they would on a direct connection.
+so the lab can keep transaction state within each connection and use `pg_dump`.
+Use the URI supplied by your project; host names can vary. See
+[Supabase's connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).
 
 ## What You Do (about 80 minutes)
 
@@ -60,7 +63,7 @@ Run the cells in order. Each step says what you should see.
 | 4 | Part 5 | Write three checks first, then back up Supabase, restore the copy into a separate database in Colab, and compare | every check says MATCH | 15 |
 | 5 | | Write where you are and your next step, then run cleanup | | 5 |
 
-Use the Week 5 notebook for Part 3 on blocking. Use the
+For Part 3 on blocking, use the
 [Week 5 notebook](materials/notebooks/02_postgres_transactions_locks.ipynb) or
 its supplied trace.
 
@@ -69,14 +72,17 @@ matching `README.md` section. Each notebook step names the section.
 
 ## If the Connection Fails
 
-| If you see | It means |
+| Safe message | What to check |
 |---|---|
-| `Network is unreachable` or `could not translate host name` | You copied the direct connection, or the host has a typo. Copy the session pooler URI. |
-| `password authentication failed` | Wrong password, or a special character is not encoded (`@` is `%40`, `#` is `%23`, `/` is `%2F`). |
-| `Tenant or user not found` | The user must be `postgres.[ref]` and the host must match your region. Copy the URI again from **Connect**. |
-| `timeout expired` | Your project may be paused. Restore it from the dashboard and wait a minute. |
+| `URI: Could not parse` | Copy the session-pooler URI again. Replace its password placeholder and percent-encode special password characters. |
+| `DIRECT connection` or `TRANSACTION pooler` | Choose **Session pooler** in **Connect**, normally port `5432`. |
+| `AUTH` | Check the database password and its encoding. This is different from your dashboard login. |
+| `NETWORK_OR_PROJECT` | Confirm that the project is ready, the URI came from that project's session-pooler panel, and the username includes the project reference. A host typo, DNS/network problem, paused project, or another connection failure can produce this label. |
 
-## Be Honest About What You Ran
+The notebook deliberately hides the raw connection error. Share only its safe
+label when asking for help; keep the URI and password private.
+
+## Report What You Ran
 
 Step 4 backs up your Supabase project's `midterm_metro` and restores it into a
 separate database in Colab. If your midterm database is this Supabase project,
@@ -89,7 +95,8 @@ database stays a **proposed plan**.
 Keep the output, run the final cleanup cell, and save your copy in Drive.
 Use **Share** to give the instructor viewer access, then submit **your saved
 copy’s Colab sharing link** in Brightspace. Do not upload an `.ipynb` file or
-submit the starter link. Keep the backup file for your restore test. The cleanup leaves your
-Supabase project as it is.
+submit the starter link. Complete the restore test before cleanup: cleanup removes
+the temporary backup and restored database in Colab, but leaves your Supabase
+project as it is.
 
 **Before working:** use the [complete data reference](DATA_REFERENCE.md) for this week’s fixture and exact field names.

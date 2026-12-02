@@ -12,6 +12,6 @@ Read the worked course example first, then use this case for a three-minute conn
 
 ## Teaching explanation
 
-GitLab investigated timeouts that were not explained by a simple slow-query story. Their article connects long-running transactions, subtransactions created by savepoints, and internal lightweight-lock waits. They changed their savepoint use after understanding that mechanism. Compare GitHub's lock with the row lock in the classroom exercise. The connection is how they reasoned: collect wait evidence and transaction context, then change the cause. In our lab, application names, backend PIDs, blocking PIDs, and the final row let us make a smaller but similarly evidence-based explanation.
+GitLab investigated timeouts that were not explained by a simple slow-query story. Their article connects long-running transactions, subtransactions created by savepoints, and internal lightweight-lock waits. They changed their savepoint use after understanding that mechanism. GitLab's internal lightweight-lock wait differs from the row-lock wait in our classroom exercise. The connection is how they reasoned: collect wait evidence and transaction context, then change the cause. In our lab, application names, backend PIDs, blocking PIDs, and the final row let us make a smaller but similarly evidence-based explanation.
 
 The original course prose is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The linked company article retains its own license.

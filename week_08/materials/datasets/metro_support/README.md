@@ -15,10 +15,11 @@ document modeling, aggregation, and recovery.
 
 ## First PostgreSQL Session
 
-Week 2 used DuckDB to practice SQL without a server. Weeks 3 and 4 use PostgreSQL
-because we are studying its stored definitions, constraints, views, and identity
-columns. Use **one** of the following environments, then follow the shared
-loading instructions below. Complete setup as part of the lab.
+The setup below loads the Metro Support tables into PostgreSQL. Follow the
+weekly lab for its required environment. Supabase SQL Editor and PGlite can run
+the single-session view, migration, and reporting examples; the blocking lab
+requires separate server connections. If your notebook already loaded the
+fixture into its own database, continue there instead of loading another copy.
 
 ### Supabase SQL Editor
 
@@ -30,7 +31,7 @@ sends statements to that database and displays its response. Committed tables an
    Name it something recognizable, such as `cst4714-practice`, and select a nearby
    region. Keep its database password private; it is different from your
    dashboard login. Wait for the database to finish starting.
-2. In that project, open **SQL Editor** and create a new query. Use the dashboard’s SQL Editor for this exercise. Native database connections come later.
+2. In that project, open **SQL Editor** and create a new query. This introduction uses the dashboard’s SQL Editor. Follow the weekly lab if it instead connects through a notebook.
 3. Paste this first statement into the editor and choose **Run**:
 
 ```sql
@@ -67,11 +68,13 @@ of its browser PostgreSQL implementation.
 **The setup file resets the practice schema.** Its opening
 `DROP SCHEMA ... CASCADE` removes the existing `metro_support` schema and objects
 that depend on it, potentially including objects in other schemas. Use a
-dedicated practice environment with no work you need to keep. Do not rerun it
-between the Week 4 labs; the second lab uses the first lab's view.
+dedicated practice environment. Save existing SQL and results before resetting.
+The views/identity and migration labs share a view; keep it between those two
+exercises.
 
 1. Open [postgres_setup.sql](postgres_setup.sql). On GitHub, use **Raw** to see
-   just the SQL. Copy the entire file, including its final count query. Copy only the SQL inside the Markdown code block.
+   the SQL file without GitHub’s page controls. Copy the entire file, including
+   its final count query. This `.sql` file has no Markdown code fences to copy.
 2. Paste it into a new Supabase SQL query and run the complete script, or paste
    it at the PGlite prompt and press Enter. If the editor warns about destructive
    SQL, reread the reset warning above and confirm the target is disposable

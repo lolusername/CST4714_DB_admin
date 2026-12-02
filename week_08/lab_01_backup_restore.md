@@ -13,8 +13,9 @@ Work individually in class. Submit your saved Colab copy’s sharing link, with 
 
 Click **Open in Colab** above and save a working copy in Drive. The
 [downloadable notebook](materials/notebooks/03_postgres_backup_restore.ipynb) also supports local Jupyter.
-Run it in order. It creates an isolated PostgreSQL service and uniquely named
-practice databases inside the runtime. No Supabase password is needed.
+Run it in order. In Colab it starts PostgreSQL and creates uniquely named
+practice databases inside the runtime. Local Jupyter uses an already-running,
+disposable local PostgreSQL server. No Supabase password is needed.
 
 The notebook supplies a small three-table recovery fixture, creates a custom-format
 `pg_dump` archive, and restores to a **different** database. Inspect the source and
@@ -35,7 +36,8 @@ check showed, and one thing still untested. Explain which connection would chang
 if the source were Supabase rather than the temporary local service.
 
 Keep the actual output with your explanation, then run the final cleanup cell.
-It removes the practice databases and artifact folder and stops the Colab service.
+It removes the practice databases and artifact folder. In Colab it also stops
+the PostgreSQL service, so finish any other database work in that runtime first.
 Do not write a
 second report or reproduce the output as screenshots.
 

@@ -11,8 +11,10 @@ fixture; they do not have every column or every enforced rule of Metro Support.
 | ticket_events | `event_id INTEGER` primary key; `ticket_id INTEGER` related request; `actor_id INTEGER` person acting; `event_type VARCHAR` created/assigned/status_changed; `event_at TIMESTAMP` recorded event time. Every field is required. |
 
 The small fixture uses these ID relationships in its data but does not declare
-foreign keys or allowed-value CHECKs. The full lab fixture does declare foreign
-keys. Its timestamps include time-zone metadata; these small-example timestamps
+foreign keys or allowed-value CHECKs. The full PostgreSQL lab fixture declares foreign keys. The DuckDB lab copy
+omits only the event-to-ticket foreign key so the priority-update experiment
+can run; requester, assignee, and actor foreign keys remain enforced. The full
+fixture’s timestamps include time-zone metadata; these small-example timestamps
 do not. SQL NULL still means missing or inapplicable, never a string.
 
 Complete example rows, in the column order above:
@@ -34,9 +36,10 @@ may request many tickets; a ticket may have one assignee or no assignee; a ticke
 may have many history events. Requester, assignee, and actor refer to different
 roles and all point to `users.user_id`.
 
-The fixture contains the values shown here. The
-baseline SQL declares keys, required fields, unique email, and the date-order
-check. In the integrity lab, you add CHECK constraints for some of the allowed values in status, priority, category, and role.
+The values listed below occur in the fixture. The PostgreSQL setup enforces
+keys, required fields, unique email, and the date-order check. It does not
+restrict status, priority, category, or role to the observed labels; that would
+require additional CHECK constraints.
 
 Every row has the declared columns. SQL NULL is a value marker for missing or
 inapplicable information. Empty

@@ -108,8 +108,8 @@ role and `auth.uid()` from the user's JWT, rather than one PostgreSQL role per
 resident. Its ownership column would store the user's UUID. The SQL Editor's
 administrative role does not substitute for that resident's request.
 
-This lesson deliberately uses database roles so the visibility rule is easy to
-observe. It does not build a login system. Use the
+This lesson uses separate database roles so you can observe how the same query
+returns different rows for each actor. It does not build a login system. Use the
 [Supabase explanation in Chapter 6](../Operating_Cloud_Databases.pdf)
 to connect the two identity models.
 
