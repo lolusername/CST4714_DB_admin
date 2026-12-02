@@ -4,7 +4,7 @@ Least privilege: roles and grants. Give the role its job, then prove it can't do
 
 2
 00:00:07,500 --> 00:00:11,500
-A NOLOGIN role has no password. It only collects privileges.
+NOLOGIN prevents direct login. Here, the role groups privileges for its members.
 
 3
 00:00:12,000 --> 00:00:14,300

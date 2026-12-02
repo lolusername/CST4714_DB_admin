@@ -1,6 +1,6 @@
 1
 00:00:02,100 --> 00:00:03,600
-An ordinary view stores a query definition. Every read runs the definition against the current data
+How a view stores a query. Every read runs the definition against the current data
 
 2
 00:00:07,900 --> 00:00:12,500
@@ -56,5 +56,5 @@ Using one needs a refresh policy and an acceptable staleness limit.
 
 15
 00:01:04,300 --> 00:01:14,300
-Remember: An ordinary view stores a SELECT definition under a name. Each read runs it on current data: no copy to keep in sync. LEFT JOIN keeps unassigned tickets; their assignee_name is NULL. Check the query plan and the permissions for this view. A materialized view stores rows: only as fresh as its last REFRESH.
+Remember: An ordinary view stores a SELECT definition under a name. Each read runs it on current data: no copy to keep in sync. LEFT JOIN keeps unassigned tickets; their assignee_name is NULL. Check performance with EXPLAIN and assign access with GRANT. A materialized view stores rows: only as fresh as its last REFRESH.
 

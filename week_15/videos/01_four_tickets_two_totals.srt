@@ -1,6 +1,6 @@
 1
 00:00:02,100 --> 00:00:03,600
-Four tickets, two totals. One small report that uses the whole course
+SQL reference: four tickets, two totals. One small report that uses the whole course
 
 2
 00:00:07,500 --> 00:00:09,000
@@ -8,7 +8,7 @@ Is the database losing a ticket?
 
 3
 00:00:09,500 --> 00:00:15,500
-Before touching the SQL, decide whether these two numbers SHOULD be equal.
+Before editing either query, define the two populations.
 
 4
 00:00:16,000 --> 00:00:21,500

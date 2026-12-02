@@ -28,7 +28,7 @@ Range: find the START (450) the same way...
 
 8
 00:00:32,500 --> 00:00:35,500
-Leaves are already in order, so ranges and ORDER BY ticket_id need no sorting.
+An ordered index scan can supply this range and ORDER BY without a separate sort.
 
 9
 00:00:43,200 --> 00:00:46,700

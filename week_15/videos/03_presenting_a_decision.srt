@@ -52,7 +52,7 @@ Unless your work established them, these claims come out.
 
 14
 00:01:04,400 --> 00:01:07,400
-Honest scope plus concrete reasoning beats inflated certainty.
+State the scope and explain the result.
 
 15
 00:01:09,000 --> 00:01:19,000

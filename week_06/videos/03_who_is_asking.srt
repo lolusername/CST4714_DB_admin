@@ -44,7 +44,7 @@ Week 2's three-valued logic, now doing security work.
 
 12
 00:01:11,866 --> 00:01:14,866
-These roles bypass RLS and see every row. Superusers can bypass RLS.
+Owners bypass RLS by default. FORCE RLS can subject an ordinary owner to policies.
 
 13
 00:01:15,366 --> 00:01:18,366
@@ -56,5 +56,5 @@ Test as the role, token, and request path the application actually uses.
 
 15
 00:01:22,966 --> 00:01:32,966
-Remember: Find the failing gate before changing permissions. App users share one database role, e.g. authenticated. The verified token's user ID (auth.uid()) tells the policy who it is. No user → NULL → the equality is not true → no rows. Owners, superusers and BYPASSRLS roles skip RLS: test as the app's role.
+Remember: Find the failing gate before changing permissions. App users share one database role, e.g. authenticated. The verified token's user ID (auth.uid()) tells the policy who it is. No user → NULL → the equality is not true → no rows. Owners normally bypass RLS; FORCE RLS can apply. Superusers/BYPASSRLS still bypass.
 

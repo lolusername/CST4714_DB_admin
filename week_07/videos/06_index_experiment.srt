@@ -1,6 +1,6 @@
 1
 00:00:02,100 --> 00:00:03,600
-Testing an index hypothesis. Measure, change one thing, measure again, then decide
+Testing an index hypothesis. Illustrative 100,000-row example: measure, change one thing, compare
 
 2
 00:00:09,200 --> 00:00:13,700

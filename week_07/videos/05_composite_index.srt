@@ -4,7 +4,7 @@ Composite indexes: column order matters. INDEX ON tickets (status, opened_at DES
 
 2
 00:00:06,600 --> 00:00:09,600
-tickets: stored in the order they arrived. Statuses are mixed together.
+One possible heap layout: statuses are mixed. Physical row order is unspecified.
 
 3
 00:00:10,100 --> 00:00:17,600
@@ -28,11 +28,11 @@ With the index: jump straight to the first 'open' entry...
 
 8
 00:00:39,500 --> 00:00:42,000
-...read 3 entries already in date order, and STOP. No scan. No sort.
+...read 3 entries in date order, then STOP. No full-table scan or separate sort.
 
 9
 00:00:42,500 --> 00:00:46,500
-In the lab it's LIMIT 20 on 100,000 rows: the same idea, much bigger savings.
+A larger example uses LIMIT 20 on 100,000 rows. Measure its actual cost.
 
 10
 00:00:47,000 --> 00:00:47,800

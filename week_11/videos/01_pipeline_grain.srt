@@ -48,7 +48,7 @@ An urgent count over the events stream would report 2 urgent streetlights. Only 
 
 13
 00:00:53,900 --> 00:00:55,900
-For a ticket report, aggregate before unwinding.
+For this ticket count, omit unwind so each input remains one ticket.
 
 14
 00:00:56,400 --> 00:00:59,400

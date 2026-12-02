@@ -72,7 +72,7 @@ Unassigned 1004 and 1009 stay, with events 5008 and 5016.
 
 19
 00:01:13,200 --> 00:01:16,200
-A required join to users here would make both of them vanish.
+A required join to the assigned user would make both unassigned tickets vanish.
 
 20
 00:01:16,700 --> 00:01:21,200
@@ -88,5 +88,5 @@ Check it: 12 rows, 12 distinct IDs, and 1003's pick matches its own history.
 
 23
 00:01:30,800 --> 00:01:40,800
-Rank, filter, then join from tickets: ROW_NUMBER keeps every row and adds a position: still 21 events. PARTITION BY ticket_id restarts numbering for each ticket. event_id DESC breaks timestamp ties consistently. Filter rn = 1 in an outer query; the same SELECT can't see rn yet. Start FROM tickets and LEFT JOIN: all 12 requests stay, 1004 and 1009 too.
+Rank, filter, then join from tickets: ROW_NUMBER keeps every row and adds a position: still 21 events. PARTITION BY ticket_id restarts the numbering for each ticket. event_id DESC breaks timestamp ties in this report. Filter rn = 1 in an outer query; the same SELECT can't see rn yet. Start FROM tickets and LEFT JOIN: all 12 requests stay, 1004 and 1009 too.
 

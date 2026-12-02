@@ -12,7 +12,7 @@ Step 2: update MongoDB... and the call times out.
 
 4
 00:00:13,000 --> 00:00:15,500
-The PostgreSQL commit already succeeded. The copy now shows an older value.
+In this illustrated outcome, a read confirms that the copy still has the older value.
 
 5
 00:00:16,000 --> 00:00:18,500
