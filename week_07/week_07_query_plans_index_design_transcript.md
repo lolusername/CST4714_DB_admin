@@ -116,11 +116,11 @@ One detail confuses many people. After you create the index, the cost numbers in
 
 Many of you will see the same plan before and after the index, and you may think you did something wrong. You did not. An unchanged plan is a correct result for this database, and an honest explanation of it can earn full credit.
 
-Here is why it happens. All twelve tickets fit on a single eight-kilobyte page. To use the index, PostgreSQL would read index pages and then still read the table page. Reading the one table page directly is cheaper, so the planner chooses a sequential scan. An index like this one is designed for a much larger table, where reading every row would be slow.
+Here is why it happens. All twelve tickets fit on a single eight-kilobyte page. To use the index, PostgreSQL would read index pages and then still read the table page. The planner can estimate that reading one table page directly costs less, and choose a sequential scan. An index like this one is designed for a much larger table, where reading every row would be slow.
 
 The list on the right is what your One improvement section covers. First, the problem the index is meant to solve, which is finding the newest open tickets quickly as the table grows. Second, whether your plan changed, quoting the scan line from each plan. Third, whether the result stayed the same, comparing the ordered IDs. Fourth, one cost of keeping the index, such as the storage it uses or the extra work on every insert and on any update that changes an indexed column. Fifth, the short recommendation the starter asks for: keep the index or drop it, and why.
 
-Do not add fake rows or change planner settings to force an index scan. The assignment does not allow it.
+Keep the supplied fixture and planner settings when comparing plans. The assignment does not allow it.
 
 If you prefer a different improvement, you may choose one alternative from class instead: a least-privilege grant, a row-level security test, or a safe schema change. Complete one improvement only.
 
@@ -128,7 +128,7 @@ If you prefer a different improvement, you may choose one alternative from class
 
 Part 5 waits until after next week, when we cover backup and restore. I am showing it now so you can see the whole project.
 
-The recovery plan is one section of your README, about a page at most, and it covers the six items on the left. The source is your practice database and the midterm_metro schema. The backup is a logical export, like the pg_dump command we use in Week 8, limited to the midterm_metro schema and saved as a file such as midterm_metro.dump. The template calls that file the artifact, so name it. The destination is a separate, empty database, on a server with the same or a newer PostgreSQL version. Never restore over the source, because then you are not testing anything. The restore uses pg_restore into that separate database. The checks are at least three, each with an expected result. The table on the right lists four good ones: the counts of eight, twelve, and twenty-one; twelve tickets joined to requesters; ticket 1004 still at medium; and the index still present. The limits describe what the backup leaves out, such as roles, permissions, other schemas, and Supabase settings.
+The recovery plan is one section of your README, about a page at most, and it covers the six items on the left. The source is your practice database and the midterm_metro schema. The backup is a logical export, like the pg_dump command we use in Week 8, limited to the midterm_metro schema and saved as a file such as midterm_metro.dump. The template calls that file the artifact, so name it. The destination is a separate, empty database, on a server with the same or a newer PostgreSQL version. Use a separate destination to protect the source and allow a direct comparison. The restore uses pg_restore into that separate database. The checks are at least three, each with an expected result. The table on the right lists four good ones: the counts of eight, twelve, and twenty-one; twelve tickets joined to requesters; ticket 1004 still at medium; and the index still present. The limits describe what the backup leaves out, such as roles, permissions, other schemas, and Supabase settings.
 
 On the Status line, write proposed plan unless you actually performed the restore. Running the restore is optional. What matters is being clear about which checks you planned and which results you actually observed.
 
@@ -174,7 +174,7 @@ As the assignment says, a small working project with clear explanations is enoug
 
 ## Slide 16
 
-These are the mistakes I expect to see most often, so you can avoid them.
+Before submitting, check these parts of your work.
 
 Rerunning Section 1 partway through the project. It resets ticket 1004 and deletes the index. Run it once, then work section by section.
 
@@ -186,7 +186,7 @@ Copying the expected values instead of your own output. Use the expected values 
 
 Calling the supplied trace a live run. Label it supplied trace analysis.
 
-Adding fake rows or changing planner settings to force an index scan. An honest sequential scan is a good answer.
+Keep the supplied data and planner settings. A sequential scan is a valid outcome to explain.
 
 Pasting a password or a connection string into a file. Describe your environment in words instead.
 
@@ -220,7 +220,7 @@ The next cell lists tickets with one status, newest first. Run it with the statu
 
 Then inspect one ticket. Ticket 1004 is already filled in, and you may switch to another ID you saw. Record its status and its requester.
 
-Two details trip people up. A blank assignee means nobody has been assigned yet; every ticket still has a requester. MAX_ROWS limits the output to twenty matching tickets.
+Two details matter when reading the output. A blank assignee means nobody has been assigned yet; every ticket still has a requester. MAX_ROWS limits the output to twenty matching tickets.
 
 ## Slide 20
 
@@ -264,7 +264,7 @@ Before you go, keep the two submissions separate in your mind. Today's notebook 
 
 ## Slide 24
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: When does an index help? (1:44); Reading a query plan (0:55); Selectivity: why a Seq Scan can beat an index (1:07); How a B-tree index finds rows (0:58); Composite indexes: column order matters (1:08); Testing an index hypothesis (1:03). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 7 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 7 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 25
 

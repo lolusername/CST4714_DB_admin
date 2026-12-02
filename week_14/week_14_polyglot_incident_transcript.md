@@ -148,7 +148,7 @@ Before we get there, hold on to the failure model. The source committed. The sec
 
 ## Slide 17
 
-This slide is about one word that misleads people constantly: timeout.
+A timeout describes what the client observed, rather than the final stored state.
 
 A timeout is something the client observed. It means the client did not get a reply before its deadline. That is all it means. Look at the two rows. In the first, the request never reached the server, so nothing was written. In the second, the server applied the write and the reply got lost on the way back. Now look at the right-hand column. The client sees exactly the same thing in both cases: no reply before the timeout. Two different histories, one identical error.
 
@@ -178,7 +178,7 @@ On the left is PostgreSQL with two things in one transaction: the ticket update 
 
 After the commit, the relay reads pending events and publishes them. The consumer receives them and makes a version-checked write to MongoDB, the read projection on the right. Relay and consumer are responsibilities. In a small system, one process might do both jobs.
 
-Now read the line at the bottom, because it is the honest part. The outbox closes the gap between the source update and the event. Delivery, retries, lag, and reconciliation still remain. Every arrow after the first box crosses a failure boundary. A relay can publish an event and crash before it records that it did, so on restart it publishes again. A consumer can apply a change and lose its acknowledgment. Duplicates are normal.
+The line at the bottom defines what this pattern guarantees. The outbox closes the gap between the source update and the event. Delivery, retries, lag, and reconciliation still remain. Every arrow after the first box crosses a failure boundary. A relay can publish an event and crash before it records that it did, so on restart it publishes again. A consumer can apply a change and lose its acknowledgment. Duplicates are normal.
 
 So the outbox gives us one atomic boundary followed by retryable delivery. It does not give us exactly-once behavior anywhere downstream.
 
@@ -222,21 +222,21 @@ Keep the two stories separate. The supplied paper incident observes version seve
 
 The source transaction records outgoing work. It does not by itself deliver that work to the resident collection. Our notebook has no background relay or message broker. In the next class, Cell zero five explicitly performs the delivery writes through PyMongo, and we will read the resident document after each attempt.
 
-Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. By then, your notebook will be in a new Colab runtime, with a new IP address and new collection names. Before those checks, you will run Setup A and Setup B, add the new address in Atlas, and wait for that rule to become Active. Then you will run Setup C and run Cells zero one through zero four again. Those cells rebuild the same starting documents.
+Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. Start the next class with a fresh notebook run. Its collection names will be new, and its runtime IP may have changed. Run Setup A and Setup B, ensure the displayed address is allowed in Atlas, and wait for that rule to become Active. Then you will run Setup C and run Cells zero one through zero four again. Those cells rebuild the same starting documents.
 
 ## Slide 24
 
 Welcome back. Day two begins with forty minutes of lesson time. The first ten minutes reconnect the notebook, and the next thirty cover delivery, version checks, and reconciliation. After that, you will have twenty minutes for the individual experiment and one Brightspace text response, thirty-five minutes to work on your own final project, and five minutes to wrap up.
 
-Today's Colab runtime is new, so it has a new IP address and new collection names. Open your saved notebook and run Setup A. Run Setup B, then add the runtime IP address it shows, with slash thirty-two, in Atlas Network Access, and wait until the rule shows Active. Run Setup C, and then run Cells zero one through zero four again. They rebuild the same starting documents. Your day one collections stay in Atlas under their old names, so leave them alone. The optional cleanup removes only the four collections from today's run. Cell zero five can only find events recorded in this runtime, so it needs Cells zero one through zero four first.
+Begin with a fresh notebook run and new collection names. The runtime IP may have changed, so check the address displayed by Setup B. Open your saved notebook and run Setup A. Run Setup B, then add the runtime IP address it shows, with slash thirty-two, in Atlas Network Access, and wait until the rule shows Active. Run Setup C, and then run Cells zero one through zero four again. They rebuild the same starting documents. Your day one collections stay in Atlas under their old names, so leave them alone. The optional cleanup removes only the four collections from today's run. Cell zero five uses this run's collection handles, so run Cells zero one through zero four first to populate those collections.
 
 Last class we saw that the source change and its outbox event can commit together. That does not tell us that the resident copy has applied the event. Today we examine what happens when delivery repeats or arrives out of order.
 
-Two words people use as if they mean the same thing. They do not. Look at the table.
+The table separates repeat safety from ordering.
 
 Idempotency means doing an operation twice has the same final effect as doing it once. First row: set status to resolved, twice. You still have resolved. That is idempotent. Second row: add one to a counter, twice. Delivering the same increment twice increases the counter twice. Not idempotent. That is why retries are dangerous for some operations and harmless for others.
 
-Now the third row, which is the trap. Set an older status after a newer one. Say the ticket is closed, and then an old event arrives that says set it to open. Setting open is perfectly repeat-safe. Do it ten times and you still have open. But it replaced a newer accepted state with an older one. The resident's ticket just went backwards. Check the final state as well as its stability on reruns.
+The third row introduces an older event arriving late. Set an older status after a newer one. Say the ticket is closed, and then an old event arrives that says set it to open. Setting open is perfectly repeat-safe. Do it ten times and you still have open. But it replaced a newer accepted state with an older one. The resident's ticket just went backwards. Check the final state as well as its stability on reruns.
 
 That is why the box says a retry-safe state assignment still needs an ordering rule. Our events are complete-state events. Each one carries the full status at a version assigned by the source, and the consumer only accepts a version newer than the one it holds. Duplicates and old events become no-ops.
 
@@ -284,7 +284,7 @@ So delta events need a different policy. You might replay a complete ordered his
 
 Read the bottom box. The lab uses complete-state events. The delta case is an optional extension, and it is in the README if you want to try it. It is ungraded and adds no submission.
 
-This is good interview reasoning, by the way. You can say where your technique works and where it does not. The guard fits ticket status. It does not fit an inventory stream.
+This is good interview reasoning, by the way. You can say where your technique works and where it does not. The guard fits complete ticket status. An inventory stream of increments needs additional handling.
 
 ## Slide 29
 
@@ -298,13 +298,13 @@ The scope is one document. This command does not coordinate a PostgreSQL databas
 
 ## Slide 30
 
-Suppose the command from the last slide comes back with a matched count of zero. What does that mean? Nothing matched the filter. Inspect the operation and the error to find the cause. Look at the three rows.
+Suppose the command from the last slide comes back with a matched count of zero. What does that mean? Nothing matched the filter. Inspect the filter and the current stored document to find the cause. Look at the three rows.
 
 First row: the document is already at version 18 or newer. The less-than-18 filter fails. That is the normal, healthy case. A duplicate or stale event has nothing newer to apply, so ignoring it is correct.
 
 Second row: the document is absent. There is nothing to update. If you treat that like the first row, the resident record just stays missing. You need an initialization policy, ideally built from a verified complete source state.
 
-Third row, the sneaky one: version 18 with the wrong status. The document claims to be current, but the value is wrong. The filter fails because the version is not older, so resending the event will never fix it. Only reconciliation, comparing values as well as versions, will find it.
+Third row: version 18 with the wrong status. The document claims to be current, but the value is wrong. The filter fails because the version is not older, so resending the event will never fix it. Only reconciliation, comparing values as well as versions, will find it.
 
 Now read the warning box. The tempting fix is to add upsert, so that any zero match inserts a fresh document. But if a newer document with the same underscore id already exists, it fails the version filter, the upsert tries to insert, and that insert collides with the existing underscore id.
 
@@ -326,7 +326,7 @@ So how do we fix it? Read the steps on the slide in order.
 
 First, restore the consumer's approved access. The thing that cannot make progress is the retry worker with the expired credential, so that is what we fix, through the proper operational process, with only the narrow access this consumer needs. Then resume the recorded work through the normal version-checked handler. Then compare the resulting projection with the current source.
 
-Now read the bottom box, because this is the mistake people make under pressure. Keep PostgreSQL's accepted status. You could make both screens agree instantly by setting the PostgreSQL ticket back to open. Agreement achieved. And you would have thrown away a staff member's valid, committed update. Repair the projection from its authoritative source. The authority stays the authority.
+The bottom box gives the direction of the repair. Keep PostgreSQL's accepted status. You could make both screens agree instantly by setting the PostgreSQL ticket back to open. Agreement achieved. And you would have thrown away a staff member's valid, committed update. Repair the projection from its authoritative source. The authority stays the authority.
 
 Also, when you compare after the repair, the correct answer might be newer than 17. If another accepted update came in while the worker was paused, version 17 is no longer the target. Do not force the record back to the number in the incident report.
 
@@ -406,7 +406,7 @@ We will walk through access, indexes, recovery, and demonstration choices, and t
 
 First, access. An access test means something only if you know which identity ran it. Look at the table.
 
-First row: the administrator reads a record. That proves the administrator has access, which we already knew. It tells you nothing about the application's reader. This is the most common mistake I see in projects. Everything is tested as the admin, so everything passes.
+First row: the administrator reads a record. That establishes access for the administrator. Repeat the relevant operation as the application's intended reader to establish that identity's access.
 
 Second row: the intended reader reads an allowed record. Now you have shown the read path works for the identity that actually uses it. Third row: the intended reader attempts a forbidden write, and it is denied for the expected permission reason. That is the other half. You need both, the allow and the deny, the same idea from Week 6.
 
@@ -426,7 +426,7 @@ On the right is what you compare: the selected plan, how much work was examined,
 
 Read the bottom box. A small collection can legitimately use a scan. It is an observation to explain, and it is better than inventing a speedup. A single faster run is weak evidence, because caching changes timings.
 
-Also record the cost. Every index takes storage and adds work to every write. In the clinic, an easy improvement is adding the exact query, the observed plan, and one limitation to an index explanation you already have.
+Also record the cost. Indexes occupy storage and require maintenance when their entries need to change. In the clinic, an easy improvement is adding the exact query, the observed plan, and one limitation to an index explanation you already have.
 
 ## Slide 41
 
@@ -438,7 +438,7 @@ Third, inspect indexes, constraints, and access. Read the bottom box: a CSV or J
 
 If you test a restore, recording the command and elapsed time can help explain the result. That describes one run under those conditions. It is not a promise about every future recovery.
 
-Keep the restore isolated so the original data stays available while you inspect it. Use the recovery approach that fits your platform and artifact. And be honest about which steps you actually ran and which are still a plan. Today is a good day to turn one recovery claim into a checked result.
+Keep the restore isolated so the original data stays available while you inspect it. Use the recovery approach that fits your platform and artifact. Distinguish the steps you ran from the steps still in the plan. Today is a good day to turn one recovery claim into a checked result.
 
 ## Slide 42
 
@@ -496,11 +496,7 @@ Use the same precision in your final project. Follow Brightspace for course revi
 
 ## Slide 46
 
-These three videos are optional. We can use a clip within the stated lesson block, or you can watch it for review. This reference slide does not add a separate timed block. In PowerPoint Slide Show, click a thumbnail to play it full screen. They are embedded in this file and also available from the weekly materials.
-
-The first explains one owner per fact and runs for one minute thirty seconds. After using it with the ownership discussion, return to slide sixteen. The second follows the outbox and version guard and runs for one minute forty-two seconds. Return to slide twenty for the transaction demonstration. The third follows incident triage and runs for one minute twenty-four seconds. Return to slide thirty-two for the repair discussion.
-
-The videos use on-screen captions. They illustrate the mechanisms; the notebook and supplied incident provide the evidence we analyze in class.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 14 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## License
 

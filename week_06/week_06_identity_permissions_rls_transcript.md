@@ -22,7 +22,7 @@ So the rule at the bottom of the slide is the lesson. The server has to enforce 
 
 ## Slide 3
 
-Four words that people mash together, and we are going to keep them apart all week.
+These four terms describe different parts of an access decision.
 
 Identity: who is claiming to act? That is the account saying "I am Resident A." Authentication: can we verify that claim? That is the password check or the token check. Authorization: now that we believe you are A, are you allowed to do this specific action on this specific data? And auditing: did we write down what happened?
 
@@ -32,7 +32,7 @@ When something goes wrong this week, your first question is always "which of the
 
 ## Slide 4
 
-Least privilege is a phrase everyone uses and many people get backwards. Start with the role's job, grant the privileges that job requires, and test the boundaries.
+Least privilege starts with the work a role needs to perform. Start with the role's job, grant the privileges that job requires, and test the boundaries.
 
 Look at the two rows. The report reader has a real job: read open ticket IDs, categories, and statuses, for a dashboard. What is outside that job? Reading residents' email addresses, or changing tickets. The lab analyst, which is your Day 1 lab, has the same shape: read ticket summaries and count them by status, and never read the private source tables or edit anything.
 
@@ -49,7 +49,9 @@ Now the second block. BEGIN starts a transaction. SET LOCAL ROLE makes me act as
 That shape, BEGIN, SET LOCAL ROLE, the test, ROLLBACK, is the pattern for every test this week. Run it in your own practice project. Roles belong to the whole server, so never do this in someone else's.
 
 [Sources]
+
 https://www.postgresql.org/docs/15/sql-set-role.html
+
 https://www.postgresql.org/docs/15/user-manag.html
 
 ## Slide 6
@@ -63,7 +65,9 @@ Read the note at the bottom. Grant the role SELECT on the view and keep the base
 One practical note. Load the Metro Support fixture first, because the view points at metro_support.tickets. If CREATE VIEW reports "relation does not exist," load the fixture first and rerun the access test.
 
 [Sources]
+
 https://www.postgresql.org/docs/15/ddl-priv.html
+
 https://www.postgresql.org/docs/15/sql-createview.html
 
 ## Slide 7
@@ -78,7 +82,7 @@ One warning that will save you time in the lab. Run the whole batch on one conne
 
 Now the other half: a test that must fail. Same shape, but the action is an UPDATE. Set ticket 1004 to high priority, as the reader. The reader has no grant on the tickets table at all, so the expected result is an error: "permission denied for table tickets," error code 42501.
 
-That code matters. 42501 means "you reached the database, and it refused this operation for this role." A network error is not that. A typo in the table name is not that. Only 42501 is a passed denial test. If the client stops at the error and leaves you inside the transaction, run ROLLBACK by itself to get out.
+That code matters. 42501 means "you reached the database, and it refused this operation for this role." A network error is not that. A typo in the table name is not that. For this test, confirm SQLSTATE 42501 names the intended table and operation. A permission error on a different object would not establish the same boundary. If the client stops at the error and leaves you inside the transaction, run ROLLBACK by itself to get out.
 
 Here is the clever part of wrapping the test in a transaction. Suppose I got the grants wrong and the UPDATE actually succeeds. The ROLLBACK still throws the change away. The data is safe, I have learned that my grant is too broad, I fix it and run the test again. A denied test built this way is safe to run even when you are wrong.
 
@@ -88,22 +92,24 @@ Something subtle happened on slide 7 that is worth stopping on. The reader has n
 
 Because a normal view runs with its owner's permissions on the tables underneath. I own the view. I can read tickets. When the reader selects from this view, PostgreSQL checks the owner's access to tickets. That is exactly what makes a view a good reporting interface: the reader gets three columns of three rows and never touches the source table.
 
-But it is also a warning. If the owner is powerful, the view is powerful. On Day 2 we add row-level security to a table, and a view owned by an administrator would happily show every row regardless, because the owner bypasses those rules. So a view is not automatically a safe window for a resident.
+But it is also a warning. If the owner is powerful, the view is powerful. On Day 2 we add row-level security to a table, and a default view whose owner bypasses RLS can expose rows the caller would not otherwise see. Check the owner and any FORCE ROW LEVEL SECURITY setting. So a view is not automatically a safe window for a resident.
 
 PostgreSQL 15 and later has an option, security_invoker, that makes a view check the caller's permissions instead. But then the caller needs its own access to the base tables. Different design, different test. Know which one you built.
 
 [Sources]
+
 https://www.postgresql.org/docs/15/sql-createview.html
 
 ## Slide 10
 
 Before the lab, a triage table, because the most expensive mistake this week is fixing the wrong layer. Four things that all look like "it doesn't work" and are completely different.
 
-Network unreachable: the client never got to the database. No permission check happened at all. Password authentication failed: you reached the database, but the login did not check out. That is authentication. 42501, permission denied: you are in, you are authenticated, and this role is not allowed this operation on this object. That is authorization, and the fix is a specific grant for a specific role. Zero rows with no error: the query ran, it was allowed, and either nothing matched or, on Day 2, a row policy filtered the rows out.
+Network unreachable: the client never got to the database. No permission check happened at all. Password authentication failed: you reached the database, but the login did not check out. That is authentication. 42501, permission denied: you are in, you are authenticated, and this role is not allowed this operation on this object. That is authorization. Compare the rejected operation with the intended permissions before deciding whether a grant should change. Zero rows with no error: the query ran, it was allowed, and either nothing matched or, on Day 2, a row policy filtered the rows out.
 
-The bottom line matters most. When something fails, the reflex is "grant more." Granting more does nothing for the first two and quietly destroys your security for the other two. Find the failing layer first.
+The bottom line matters most. Additional grants do not repair network or authentication failures. For authorization and row visibility, first check whether the denial is the intended result. Find the failing layer first.
 
 [Sources]
+
 https://supabase.com/docs/guides/database/connecting-to-postgres
 
 ## Slide 11
@@ -112,7 +118,7 @@ Here is Lab 1. Create the supplied analyst role and the limited view over all tw
 
 Then two tests that must fail: reading the email column from the users table, and updating a ticket. Both should give 42501.
 
-Write a few sentences explaining what the analyst can do, which tests show the boundary, and why testing only as the owner would prove nothing, since the owner can do everything.
+Write a few sentences explaining what the analyst can do, which tests show the boundary, and why testing only as the owner would prove nothing, because its privileges differ from the analyst’s.
 
 Submit one file, week_06_least_privilege.sql, with the SQL, the observed results in comments, your explanation, and the cleanup at the end. No screenshots, and no passwords in the file. Use your own project. If Supabase hides your results, use the Colab display cell in the lab.
 
@@ -130,7 +136,7 @@ One thing to keep in mind all day: each resident is a database role today, which
 
 Here is our entire dataset for today. Four tickets in a table called resident_tickets, inside a schema called security_demo. Look at the owner_role column, because that is the important one. Tickets 1 and 2 belong to resident_a_demo. Tickets 3 and 4 belong to resident_b_demo. Ownership is written down explicitly in a column. We never guess it from the ticket number or the subject.
 
-Both resident roles have been given two things. USAGE on the schema, which just lets them see that the schema exists, and SELECT on this table. Nothing else. No insert, no update, no delete.
+Both resident roles have been given two things. USAGE on the schema, which lets them look up objects inside it, and SELECT on this table. Nothing else. No insert, no update, no delete.
 
 Now notice what happens before we add any row rule. If I switch to resident A and select from this table, I get all four rows. Watch the first column, current_user. It says resident_a_demo, and there are four rows. The grant did exactly what grants do. It let the role read the table. It has no idea that owner_role is supposed to limit anything. That is our baseline. Everything we add from here is about turning four rows into the right two.
 
@@ -140,7 +146,7 @@ One housekeeping note. Your lab uses a separate schema called security_lab and r
 
 Two statements here, and I want to run them separately, because the gap between them teaches something.
 
-First: ALTER TABLE, ENABLE ROW LEVEL SECURITY. That enables row-level security. Policies determine which rows each role can see. Watch what happens when I rerun resident A's query right now. Zero rows. No error, just nothing. Once row security is on, the default is deny. An ordinary role sees no rows until a policy allows some. That is a safe default. It is also the moment where people panic and write USING true to make the rows come back. Do not do that. That allows every row, and you are right back where you started.
+First: ALTER TABLE, ENABLE ROW LEVEL SECURITY. That enables row-level security. Policies determine which rows each role can see. Watch what happens when I rerun resident A's query right now. Zero rows. No error, just nothing. Once row security is on, the default is deny. An ordinary role sees no rows until a policy allows some. That is a safe default. For our ownership rule, USING true would allow every row and defeat the intended boundary. Add the ownership condition before repeating the test.
 
 Second statement: CREATE POLICY. Read it clause by clause. ON names the table. FOR SELECT means this rule only governs reading. Writes would need their own rule. TO lists the roles the rule applies to, our two residents. USING is the condition PostgreSQL checks against every row: keep the row if owner_role equals current_user, the role running the query.
 
@@ -149,11 +155,12 @@ So when A runs a SELECT, PostgreSQL silently adds "and this row belongs to A" to
 One more thing. The policy did not give anyone permission to read the table. The grant did that. The grant says whether. The policy says which rows. You need both.
 
 [Sources]
+
 https://www.postgresql.org/docs/15/ddl-rowsecurity.html
 
 ## Slide 15
 
-Now the test. This query is deliberately boring: current_user, ticket id, subject, ordered by ticket id. There is no WHERE clause about ownership anywhere in it.
+Now the test. This query selects current_user, ticket id, subject, ordered by ticket id. There is no WHERE clause about ownership anywhere in it.
 
 We wrap it in BEGIN, SET LOCAL ROLE, the query, and ROLLBACK, all together as one batch. SET LOCAL ROLE makes me act as resident A until the transaction ends, and ROLLBACK ends it, so afterward I am myself again. I run it as A: two rows, 1 and 2, and current_user says resident_a_demo. Now I change exactly one word, the role, to resident_b_demo, and run the identical query: two rows, 3 and 4. Same SQL, different answer, because the actor changed. The table still has all four rows. Nobody deleted anything.
 
@@ -171,13 +178,13 @@ One caveat we only get because we built the data ourselves: we know ticket 3 exi
 
 ## Slide 17
 
-Here is the test that catches lazy rules. Before I run anything, predict. I am going to insert ticket 5, owned by resident A, subject Blocked drain. What does A see afterward? What does B see?
+This test checks whether the ownership rule works for a new row. Before I run it, predict the results. I am going to insert ticket 5, owned by resident A, subject Blocked drain. What does A see afterward? What does B see?
 
 The insert runs as me, the administrator, because the residents have no insert permission, and that is deliberate. Now I rerun A: 1, 2, and 5. I rerun B: still 3 and 4. I did not edit the policy. It compared the new row's owner_role to the current role, the same as every other row.
 
 Compare that to a rule someone might write in a hurry: "A can see tickets 1 and 2." That rule passes every test we ran before this slide, and it fails the moment a new ticket arrives. Describe the relationship between the user and each row the policy allows.
 
-Insert ticket 5 for resident 102, then rerun both resident queries. If you accidentally run the insert twice you get a duplicate key error on ticket 5. That just means it already worked. Read back the row you inserted.
+In the lab, the new ticket instead belongs to resident 102. Rerun both resident queries after inserting it. If ticket 5 already exists, read its stored owner and subject before deciding whether a prior attempt succeeded.
 
 ## Slide 18
 
@@ -190,22 +197,25 @@ There is a setting called FORCE ROW LEVEL SECURITY that makes a plain table owne
 The lesson for your write-up: a security claim names its actor. "The policy works" means nothing. "Resident 101 sees 1 and 2, resident 102 sees 3, 4, and 5, and the direct lookup for 3 returns nothing" is a claim someone can check.
 
 [Sources]
+
 https://www.postgresql.org/docs/15/ddl-rowsecurity.html
 
 ## Slide 19
 
-So far every resident has been a PostgreSQL role. That is great for a classroom and wrong for a real application. You do not create a database role for every person who signs up.
+So far every resident has been a PostgreSQL role. The Supabase application model we discuss next uses a shared database role for many signed-in users.
 
 Here is what actually happens in a Supabase app. A resident signs in through Supabase Auth and gets back a token, a signed piece of text that says "this is user such-and-such." Every request the app makes carries that token. Supabase's API verifies the signature, then runs your query as one shared database role called authenticated. Everybody who is signed in shares that same role.
 
 So how does the policy tell people apart? Through the token. A function called auth.uid returns the user ID from the verified token for the current request. The policy compares the row's owner to that ID.
 
-Two things to be careful about. One, the browser cannot become someone else by sending a different user ID in the request body. The ID has to come from a token the server verified. Two, a signed token is usually readable. You can decode it and see the claims inside. It is still a credential. If someone copies it, they are you until it expires. Do not paste tokens into shared notebooks.
+Two things to be careful about. One, the browser cannot become someone else by sending a different user ID in the request body. The ID has to come from a token the server verified. Two, a signed token is usually readable. You can decode it and see the claims inside. It is still a credential. Someone who obtains a usable token may act with that session’s authority while it remains valid. Do not paste tokens into shared notebooks.
 
 And to be honest about what we did today: switching roles with SET ROLE is a database test. Test login behavior separately.
 
 [Sources]
+
 https://supabase.com/docs/guides/database/postgres/row-level-security
+
 https://supabase.com/docs/guides/getting-started/api-keys
 
 ## Slide 20
@@ -214,10 +224,12 @@ This is what our policy looks like translated for a real app. Instead of compari
 
 The example illustrates how a UUID-based application identifies its users. Our tickets have integer requester IDs. Supabase Auth identifies people with UUIDs, those long hexadecimal strings. A UUID identifies a record. Migrating from integer IDs to UUIDs requires updating keys and references. You would have to actually map every existing ticket to a real signed-in user.
 
-Here is a nice connection to Week 2. If there is no signed-in user, auth.uid returns NULL. What is NULL compared to anything? The result is unknown. Unknown. And a row is only kept when the condition is true. So an anonymous request matches no rows. The same three-valued logic that bit you in your WHERE clauses is now quietly doing security work.
+Here is a nice connection to Week 2. If there is no signed-in user, auth.uid returns NULL. What is NULL compared to anything? The comparison evaluates to unknown. And a row is only kept when the condition is true. So an anonymous request matches no rows. The same three-valued logic from WHERE clauses also affects this ownership condition.
 
 [Sources]
+
 https://supabase.com/docs/guides/database/postgres/row-level-security
+
 https://www.postgresql.org/docs/15/functions-comparison.html
 
 ## Slide 21
@@ -231,13 +243,14 @@ Two reminders. Use a grant to permit the operation and a policy to select its ro
 When you write up your lab, say that you tested reads only. Do not claim you tested writes you did not test.
 
 [Sources]
+
 https://supabase.com/docs/guides/database/postgres/row-level-security
 
 ## Slide 22
 
 The word "key" causes a lot of damage, because people treat all keys as the same thing. Four different credentials, four different powers.
 
-The publishable key, which older projects call the anon key, identifies your application to Supabase. It is meant to live in browser code. It does not identify a person, and anything using it is subject to row security.
+A publishable key, or a legacy anon key, identifies your application to Supabase. It is meant to live in browser code. It does not identify a person, and requests made as anon or authenticated follow the grants and applicable row-security policies.
 
 The user's access token is the person. That is what makes auth.uid work. Keep it private.
 
@@ -248,6 +261,7 @@ And the database password or connection URI is a fourth thing. It logs into Post
 Last thing. If a secret ends up in Git, deleting the line does nothing. It is still in the history, and anyone who saw it still has it. Rotate the secret first, then clean up.
 
 [Sources]
+
 https://supabase.com/docs/guides/getting-started/api-keys
 
 ## Slide 23
@@ -270,128 +284,152 @@ You already know the mechanism underneath this from last week: MVCC, row version
 
 Here is the plan. Four short slides of background: row versions, transaction IDs, vacuum, and autovacuum. One slide on why people tune it and the trap in doing so. One slide on the protection that stopped Sentry. Then the incident itself, two queries you can run to see whether your own database is anywhere near this, and the writing prompt. You will read the original incident report and write a short reflection in Brightspace. No SQL today, just thinking clearly about availability versus correctness.
 
-Why is this in the permissions week? Because the engineers who recovered Sentry used the most powerful credentials in the system to drop a table under pressure. That is exactly the power this week's labs keep away from application roles, and exactly the kind of call a database administrator has to be ready to make and explain.
+Why is this in the permissions week? Because Sentry’s recovery included truncating a table under pressure. TRUNCATE requires its own privilege and removes all rows from the table. Our application roles do not need that power; the incident shows why an operator must also understand the data consequences.
 
 [Sources]
+
 https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 
 ## Slide 25
 
-Last week's MVCC slide said PostgreSQL does not overwrite a row when you update it. Here is what that looks like if you ask for it. Every table has two hidden columns you can select by name: xmin, the ID of the transaction that created this version, and xmax, the ID of the transaction that expired it. Zero means nobody has.
+PostgreSQL keeps row versions so a reader can continue using its snapshot while another transaction updates the same ticket. The table illustrates two versions of ticket 1004 from the separate lock_lab.tickets fixture, which starts medium and open. Transaction 733 created the medium-priority version, and transaction 735 created the high-priority replacement. These IDs illustrate the mechanism; your runtime will assign different numbers.
 
-I ran this on a fresh PostgreSQL 16 this afternoon. Before the update, ticket 1004's row version had been created by transaction 733 and had xmax zero. I updated the priority to high in transaction 735. Now the visible version says xmin 735, xmax 0. The old version is still physically in the table file with its xmax set to 735. Any snapshot taken before 735 committed can still read it, which is the whole reason it has to stay.
+The system column xmin identifies the transaction that inserted a version. xmax carries information about a transaction that deleted or superseded it, and it can also reflect a row lock. A nonzero xmax alone does not prove a row is invisible. PostgreSQL also checks transaction outcomes and the reader's snapshot.
 
-Once no snapshot can see that old version any more, it is dead. Not deleted. Dead. It takes up space in the table and in every index that points at it, and nothing in an ordinary UPDATE or DELETE ever removes it. Something else has to come along and do that. That something is vacuum, and it is the next three slides.
+A snapshot that can still see the earlier state may need the old version. Once that version is no longer needed, PostgreSQL can reclaim its space. VACUUM does this cleanup, and some old versions can also be removed by page pruning during ordinary operations. PostgreSQL's HOT optimization can avoid creating new index entries for certain updates.
 
-Both versions describe the same ticket. It is one logical row with two physical versions. Your count query says twelve either way.
+Both versions describe one logical ticket. Keeping an older version for a reader does not mean the reader counts the ticket twice. The query result follows its snapshot's visibility rules.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/ddl-system-columns.html
+
 https://www.postgresql.org/docs/16/mvcc-intro.html
 
 ## Slide 26
 
-Here is the number at the center of the incident. A transaction ID is a 32-bit integer. PostgreSQL compares about four billion transaction ID values in circular order. From wherever the counter currently is, about two billion IDs count as the past and about two billion count as the future. Visibility is a comparison: a row version created by a past transaction that committed is visible; one created by a future transaction is not.
+PostgreSQL's ordinary transaction IDs use a 32-bit range. The values eventually wrap around, so PostgreSQL compares them in a circular order. Roughly half the range represents the past and half the future. A row's inserting transaction must not become so old that this comparison becomes ambiguous.
 
-Now imagine the counter keeps going and laps itself. A row that was created two billion transactions ago now has an ID that looks like it is in the future. From PostgreSQL's point of view that row has not been created yet, so it disappears. A delete from two billion transactions ago looks like it has not happened yet, so the deleted row comes back. Nothing on disk changed. The arithmetic just stopped meaning what it meant. The documentation calls this catastrophic data loss, and that is fair.
+The protection is freezing. PostgreSQL marks sufficiently old, committed inserting transactions as being in the distant past. That removes the need to compare their original IDs with each new transaction. It does not make the row visible forever: a later update or deletion still changes which version a reader can see.
 
-The defense is called freezing. Vacuum looks at rows whose creating transaction is older than vacuum_freeze_min_age, fifty million by default, and marks them frozen: visible to every transaction, forever, no comparison needed. Once every old row in a table is frozen, that table does not care how far the counter has moved. PostgreSQL records the oldest unfrozen ID for each table and for each database. The age of that ID is the number you watch. On a quiet server it is tiny; mine this afternoon read 14.
+In PostgreSQL 16, vacuum_freeze_min_age defaults to fifty million transactions. That makes a row eligible for freezing when VACUUM examines it. It is not a promise that every row is frozen the instant its age reaches that number. Page skipping and the kind of vacuum affect what is examined.
+
+The table field relfrozenxid and database field datfrozenxid track conservative lower bounds on the unfrozen transaction IDs that remain. Their age tells an operator how much transaction history still needs maintenance. The next slides connect that age to vacuum scheduling and the safeguards that prevent wraparound data loss.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND
 
 ## Slide 27
 
-So what is vacuum? It is the routine maintenance that keeps MVCC honest, and it has three jobs. First, it finds dead row versions, the ones no snapshot can see any more, and marks their space reusable, in the table and in the indexes that point at them. Second, it freezes old transaction IDs, which is the wraparound defense from the previous slide. Third, it maintains the visibility map, which lets later vacuums skip clean pages and lets index-only scans avoid the table, and when it runs with ANALYZE it refreshes the row counts and value distributions the planner uses.
+VACUUM reclaims space from row versions that no transaction still needs. PostgreSQL can then reuse that space for later writes. VACUUM also freezes old transaction IDs and maintains the visibility map. The visibility map helps later maintenance skip pages and helps index-only scans determine when they can avoid fetching a table row. ANALYZE is a separate operation that gathers planner statistics; VACUUM ANALYZE requests both.
 
-Two things people get wrong. Plain VACUUM does not give space back to the operating system; it makes the space available for reuse inside the table. It runs alongside ordinary SELECT, INSERT, UPDATE, and DELETE. VACUUM FULL is a different command: it rewrites the whole table into a new file with no dead space, needs that much extra disk, and takes an ACCESS EXCLUSIVE lock, so nothing else can touch the table while it runs. You almost never want FULL on a production table during the day.
+Plain VACUUM normally makes space reusable inside the existing files. It usually leaves the file size unchanged, although it can return empty pages at the end of a table to the operating system. Ordinary reads and writes can continue during most of its work.
 
-And the point Chapter 5 makes bears repeating: seeing vacuum in your logs is normal. It is the system doing its job. The case examines what happens when vacuum falls behind.
+VACUUM FULL rewrites the table into a compact file. It needs extra disk space and an exclusive table lock, so plan its use around the workload and available downtime. It is not the routine response to every dead-row count.
 
-I ran it on my twelve-ticket table after seven updates. Before: seven dead rows in pg_stat_user_tables. After VACUUM VERBOSE: seven removed, twelve remain, zero dead. That is the whole operation at small scale.
+For a practice check, compare the statistics before and after VACUUM and read its verbose output. The n_dead_tup value is an estimate, so treat it as a monitoring signal. The useful question is whether cleanup can keep up with the work the application produces.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/routine-vacuuming.html
+
 https://www.postgresql.org/docs/16/sql-vacuum.html
 
 ## Slide 28
 
-Nobody runs VACUUM by hand on a busy system. A background process called autovacuum wakes up once a minute, looks at the statistics for each table, and starts a worker when a table crosses a threshold. The formula is on the slide. Fifty dead rows, plus twenty percent of the table's row count. That default is tuned for ordinary tables. Look at what it does at the extremes. Our twelve-row tickets table needs fifty-three dead rows, so it is vacuumed rarely, which is fine. A billion-row table needs two hundred million dead rows before anything happens, which is a lot of bloat to carry and a very long vacuum when it finally starts. That is why operators lower the scale factor on their biggest tables, and you will see Sentry's numbers in a moment.
+Autovacuum schedules maintenance from table statistics and transaction age. This table shows one PostgreSQL 16 trigger: the estimated number of obsolete rows exceeds fifty plus twenty percent of the estimated table size. A twelve-row table has a threshold of fifty-two point four. A thousand-row table has a threshold of two hundred fifty. A billion-row table has a threshold of two hundred million and fifty.
 
-There is a second trigger that has nothing to do with dead rows. Every table has an oldest unfrozen transaction ID. When its age passes autovacuum_freeze_max_age, two hundred million by default, autovacuum vacuums that table to freeze it whether or not anything else is due. This happens even if you have turned autovacuum off. It is the system's own insurance against wraparound, and when people say a vacuum started on its own in the middle of the day on a huge table, this is usually the trigger that fired.
+Crossing that threshold makes a table eligible for vacuum. It does not guarantee a worker starts at that exact moment. Worker availability, scheduling and other tables also matter. The launcher normally tries to start work for each database about once a minute, and PostgreSQL 16 allows three workers by default.
 
-Three workers at a time by default, and they share one I/O budget. Hold on to that, because it is where the tuning story starts.
+There are other triggers. Insert activity can make a table eligible even without dead rows. Transaction age can force an anti-wraparound vacuum when a table passes autovacuum_freeze_max_age, which defaults to two hundred million. PostgreSQL can run that protective vacuum even when routine autovacuum is disabled.
+
+These defaults explain why large or heavily updated tables often need settings chosen for their workload. Check whether maintenance finishes in time, rather than relying on the existence of a background process.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/routine-vacuuming.html#AUTOVACUUM
+
 https://www.postgresql.org/docs/16/runtime-config-autovacuum.html
 
 ## Slide 29
 
-Here is why a sensible team ends up in trouble. Every one of these settings exists for a good reason. Vacuum reads and writes a lot of disk. On a write-heavy system, the easiest way to make the daytime faster is to slow vacuum down: raise the cost delay so each worker pauses more often. Three workers is not many when you have hundreds of tables, so people raise that. The twenty percent scale factor is far too lazy for a billion-row table, so people lower it per table. And when a forced anti-wraparound vacuum lands on a huge table in the middle of the day, the tempting fix is to raise autovacuum_freeze_max_age so it happens less often.
+The settings in this table control when vacuum starts and how much work it can do. They solve different problems, so changing one setting does not have the same effect as changing another.
 
-Now look at the direction of each change. Slowing vacuum down to protect today's traffic means dead rows and unfrozen IDs pile up for tomorrow. Raising the freeze age means the table gets closer to the wraparound horizon before anyone is forced to deal with it. That is the trap. Autovacuum tuning looks like a performance decision, and most of the time it is. But vacuum is also the only thing standing between your data and the counter from two slides ago, and the counter does not negotiate.
+Increasing cost delay makes workers pause longer and can reduce their competition with application traffic. Increasing the worker limit may help when many tables need attention. Lowering a large table's scale factor makes it eligible after fewer changes. More maintenance memory can reduce repeated passes over indexes, within the limits of the PostgreSQL version and the memory available to all workers.
 
-Sentry's own account: before the outage they ran with too high a value for autovacuum_freeze_max_age, the default three workers, and far too much cost delay. Each of those is a defensible choice on its own. Together they meant the maintenance on their biggest tables was always a little behind, until one day it was two billion transactions behind.
+The freeze-age setting needs particular care. Raising it postpones forced freezing and leaves less time before the safety limit. Whether a value is appropriate depends on how quickly IDs are consumed and how long maintenance takes. Measure that margin and the progress of the oldest tables.
+
+Sentry's postmortem identifies a high freeze-age setting, too much vacuum cost delay and insufficient maintenance capacity as factors in its incident. The lesson is to check the combined effect on progress. A setting that reduces today's I/O pressure can be harmful if freezing can no longer finish within the available time.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/runtime-config-autovacuum.html
+
 https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 
 ## Slide 30
 
-This is the protection that stopped Sentry. PostgreSQL will not let the counter lap your oldest unfrozen row, because the alternative is the data loss from the horizon slide. So it watches the distance between the oldest unfrozen ID in each database and the wraparound point, and it escalates.
+PostgreSQL has safeguards to prevent old transaction IDs from wrapping into an ambiguous range. The thresholds shown here are for PostgreSQL 16. It warns when the oldest unfrozen database ID is within forty million transactions of the limit. Within three million, it refuses transactions that need a new transaction ID.
 
-With more than forty million transactions to spare, nothing special happens; forced freezing vacuums keep starting at age two hundred million, as we saw. At forty million left, every command starts logging the warning on the slide: database must be vacuumed within so many transactions. At three million left, PostgreSQL stops assigning new transaction IDs. Reads still work, because a read-only transaction does not need a new ID. Every INSERT, UPDATE, DELETE, and TRUNCATE fails with the error on the slide. In 2015 that last line was drawn at one million; version 14 moved it to three million. The shape is the same.
+Read-only work can continue because it normally does not need a new ID. Transactions that already have an ID may also continue. New work that needs an ID fails, including ordinary writes that modify rows. This is more precise than saying every possible INSERT or UPDATE statement fails regardless of what it does.
 
-Read the message again: not accepting commands to avoid wraparound data loss. PostgreSQL is choosing to be unavailable rather than wrong. That is a design decision, and I think it is the right one, but it means the outage is now yours to resolve, and the only way out is a vacuum that freezes the old rows. On a table with billions of rows that vacuum takes hours, and you cannot speed it up by panicking.
+Sentry encountered the older safeguard in 2015, when the final margin was one million transactions. Keep that historical behavior separate from the version in this table.
 
-One practical note, since the error's hint text is older than the advice. The hint says to stop the server and vacuum in single-user mode. The current documentation says not to do that. End any very old transactions and prepared transactions, drop stale replication slots, then run VACUUM in that database normally. Keep that in mind when you read Sentry considering the single-user route.
+Recovery requires identifying what prevents freezing from advancing. Current guidance includes checking very old transactions, prepared transactions and replication slots, then running VACUUM in the affected database. Resolve those dependencies with their owners: dropping a needed replication slot can disrupt replication. Follow the documentation for the installed version. The old error hint mentions single-user mode, but current guidance normally calls for VACUUM while the server is running.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND
 
 ## Slide 31
 
-Now the incident itself, in the order it happened. Monday morning, writes stop. The protection from the previous slide has fired on Sentry's main database. Sentry's job is to receive error events from other people's applications, so within minutes the queue of unwritten events is growing and the buffers in front of the database are, in their words, getting out of control.
+On July 20, 2015, Sentry's main PostgreSQL database reached the transaction-age safeguard and stopped accepting new writes. Incoming error events accumulated in its queues. The team let running vacuums continue because it feared losing time by restarting them, and it moved the primary to more capable hardware.
 
-The team's first decision is to let the running vacuums finish rather than restart them, because interrupting a vacuum throws away its progress. They move the primary to new hardware with more memory and CPU so the vacuums run faster. Nearly three hours pass. Then they query PostgreSQL's own statistics and find that every table has finished except one: a very large table that maps each event to its rollup group, one row per event ever received.
+After several hours, one very large event-to-rollup mapping table remained the obstacle. The report says its vacuum had not completed, and the available logging did not explain why. During recovery the team also flushed its event backlog, which is part of the incident's data-loss cost.
 
-Here is the decision I want you to think hard about. They have no way to know whether that last vacuum needs one more hour or ten. They decide they are willing to lose everything in that table if it means recovering immediately. Their reasoning: it served features that were not critical, and replicas held a copy. They truncate it. Five minutes later the service is fully restored.
+The team decided to truncate the mapping table. That removed its rows while retaining the table definition. They judged the affected features less important than restoring service, and their report says replicas held a copy. Service was fully restored about five minutes after the truncation. A replica is not automatically a retained backup, so that part of their situation should not become a general recovery assumption.
 
-Afterward they changed the numbers from two slides ago: six workers instead of three, a fifteen-second naptime, zero cost delay, much more maintenance memory, and a lower freeze minimum age so rows freeze sooner. The bigger plan was architectural: split the data across several databases so no single table could grow to that size again.
+Afterward, Sentry changed vacuum scheduling and resource settings and considered distributing data across databases. Read the correction at the end of the article: the relevant maintenance code capped memory use at one gigabyte, so the larger configured value did not provide all the memory they expected.
 
-Notice who did this. The people who ran TRUNCATE were using the most powerful credentials in the system, under pressure, with the whole company waiting. That is what this week has been about.
+TRUNCATE required the relevant privilege. The report does not establish which administrative identity they used. Our security question is who should be authorized to make a recovery decision with those consequences.
 
 [Sources]
+
 https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 
 ## Slide 32
 
-You do not have to wait for the warning. Two queries tell you where you stand, and both run in any practice project, including yours.
+These queries provide two starting points for maintenance monitoring. The first orders databases by the age of datfrozenxid. Watch how that age changes over time and compare it with the configured maintenance thresholds, the rate of ID consumption and the time a vacuum needs to finish. One fixed number is not a complete health test.
 
-The first asks every database for the age of its oldest unfrozen transaction ID. That number should sit comfortably under two hundred million, because forced vacuums start there. If you see it climbing steadily toward two billion, something is preventing freezing: a vacuum that cannot keep up, a transaction that has been open for days, or a replication slot nobody cleaned up. On my practice server this afternoon the answer was fourteen for every database. That is what a healthy, nearly idle server looks like.
+The second query lists tables with the largest estimated dead-row counts and the last recorded autovacuum time. n_dead_tup is an estimate. An old or empty last_autovacuum field can mean a quiet table, a manual vacuum, or a maintenance problem. Check last_vacuum, current activity and logs before deciding which explanation fits.
 
-The second asks the statistics view for the tables with the most dead rows and when autovacuum last touched them. Dead rows should rise and then fall back after each vacuum. If a big table's count only ever rises and last_autovacuum is empty or days old, that is the Sentry pattern forming. Before vacuuming my tickets table I saw seven dead rows; after, zero.
+The combination matters. Rising dead-row estimates without effective cleanup suggest one problem. Increasing transaction age without enough freezing progress suggests another, even if the dead-row count is small. A long transaction or a retained replication dependency may prevent progress, so investigate those as well.
 
-These are the two numbers I would put on a dashboard with an alert. Sentry's own write-up says they found the one unfinished table by querying these statistics. They could have run the same query a month earlier. In your reflection, specify what to measure and when to act. For example, set an alert when transaction ID age crosses a threshold you choose.
+For the reflection, propose a signal, a threshold or trend that would trigger investigation, and the next check an operator should make. Explain how that monitoring would give the team time to act before the protective refusal of new writes.
 
 [Sources]
+
 https://www.postgresql.org/docs/16/monitoring-stats.html#MONITORING-PG-STAT-ALL-TABLES-VIEW
+
 https://www.postgresql.org/docs/16/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND
 
 ## Slide 33
 
-Here is the writing task. First, read the original incident report by David Cramer at Sentry. The link is on the week page. It is short, it is honest, and it was written three days after the outage by the people who lived it. Give it ten minutes and read it properly, including the update at the end where they correct their own memory numbers.
+Read David Cramer's incident report on the Week 6 page, including the update about maintenance memory. Then write two hundred fifty to three hundred fifty words in the Brightspace assignment.
 
-Then write two hundred fifty to three hundred fifty words in the Brightspace assignment. Four things it must cover. One: what PostgreSQL was protecting when it stopped accepting writes, and why stopping was the right thing for the database to do. Two: what let the maintenance fall behind at Sentry, and why vacuuming is a correctness problem and not only a performance problem. Three: the recovery decision. They deleted an entire table to get back in minutes instead of hours. What made that an acceptable risk for them, and would you have made the same call? Say why. Four: two concrete things a team should do so this never happens to them, and which one matters most.
+Explain what PostgreSQL's wraparound safeguard protected and what availability tradeoff it imposed. Describe the conditions that let maintenance fall behind and why freezing affects data correctness. Then evaluate Sentry's decision to truncate the mapping table. Which consequences did the team accept, what evidence supported its decision, and would you have made the same choice?
 
-Use at least three of the four terms on the slide, and use them correctly. Write an argument in paragraphs. And keep two words apart the whole way through: availability, is the service up, and correctness, is the data right. The entire incident is PostgreSQL trading the first for the second, and then Sentry trading the other way.
+Finish with two concrete prevention steps and explain which you would prioritize. Ground your reasoning in the article and distinguish those recommendations from actions the team actually reported.
 
-It is submitted as text in Brightspace. No SQL, no screenshots. If you finish early, go back to Lab 2.
+Use at least three of these terms accurately: transaction ID, MVCC, vacuum or autovacuum, and wraparound protection. Write in paragraphs. Distinguish the database's protective refusal of writes from the team's later decision to accept data loss to restore service.
+
+Submit text in Brightspace, without SQL files or screenshots. If you finish early, continue Lab 2.
 
 [Sources]
+
 https://blog.sentry.io/transaction-id-wraparound-in-postgres/
+
 Course page: week_06/in_class_writing_mvcc_wraparound.md
 
 ## Slide 34
@@ -406,7 +444,7 @@ Run your cleanup before you leave. Keep the SQL and your observations in your fi
 
 ## Slide 35
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Least privilege: roles and grants (1:24); Row-level security: USING and WITH CHECK (1:30); Who is asking? Gates, roles, and tokens (1:33). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 6 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 6 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 36
 

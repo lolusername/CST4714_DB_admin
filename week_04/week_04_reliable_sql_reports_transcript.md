@@ -20,7 +20,7 @@ Before we write any reporting code, let's agree on the data, because every numbe
 
 The users are residents, agents, a supervisor, and an analyst. Every ticket has a required requester and an optional assignee. Every event points back at the ticket whose history it describes.
 
-Open the Week 4 notebook and run the introduction and setup before the Day 1 examples. It starts PostgreSQL and builds a disposable copy of the data, so you cannot hurt anything. You can run the same setup in your personal Supabase project or in PGlite instead. Start with a fresh copy of the Metro Support fixture. And if you already have a working copy with your own work in it, do not reset it just because the week changed.
+Open the Week 4 notebook and run the introduction and setup before the Day 1 examples. It starts PostgreSQL and builds a disposable copy of the course data in that runtime. You can run the same setup in your personal Supabase project or in PGlite instead. Start with a fresh copy of the Metro Support fixture. And if you already have a working copy with your own work in it, do not reset it just because the week changed.
 
 Now look at the line at the bottom. Seven tickets are active, and two of them, 1004 and 1009, have nobody assigned. Also peek at ticket 1003, which has three events, and 1004, which has one event and no assignee. Why bother? Because these few tickets teach us the difference between a request and a history row, and between a missing relationship and a missing request.
 
@@ -28,7 +28,7 @@ Now look at the line at the bottom. Seven tickets are active, and two of them, 1
 
 Here is ticket 1003, a report of low water pressure. Look at the three rows. Event 5005, created, status open. Event 5006, status changed to in_progress. Event 5007, status changed to resolved. Three rows, in the order they happened.
 
-How many requests is that? One. The resident submitted one ticket. The three history rows describe things that happened to it. So the real question is: what is your report counting? An event report might legitimately count all three. But a report of how many residents asked for help with water must not count this ticket three times.
+How many requests is that? One. The resident submitted one ticket. The three history rows describe things that happened to it. So the real question is: what is your report counting? An event report might legitimately count all three. But a report of how many water requests were submitted must not count this ticket three times.
 
 Notice the second column. ticket_id repeats: 1003, 1003, 1003. Is that a duplicate problem? No. That is a foreign key doing its job, linking all three events to the same request. The event_id is what makes each row unique. So before anyone reaches for DELETE or DISTINCT to make the repetition go away, ask the question at the bottom of the slide: which fact does each row represent?
 
@@ -40,7 +40,7 @@ Let's watch the join do its work on that one ticket. Read the query with me. FRO
 
 Now run it. Three rows. Look at which columns repeat. ticket_id, subject, and status are the same in every row, because they belong to the request, and the request matched three events. The event_id changes: 5005, 5006, 5007. All three rows refer to the same ticket. We produced three ticket-event pairs, which is exactly what the line under the code says.
 
-Why spend a whole slide on three rows? Because if you can explain every row of this small result, you are ready to reason about an aggregate built on top of it. If you can't, stay here. Do not hide a result you don't understand behind GROUP BY.
+Check the three event IDs before adding an aggregate. That establishes that each input row represents a ticket-event pair, which determines what a count will mean.
 
 The prefixes t and e identify the source tables. Both tables have a ticket_id column, and the prefix tells PostgreSQL which one you mean. On the next slide we remove the WHERE filter and count these pairs across every ticket, and you will see a number that looks right and isn't.
 
@@ -88,7 +88,7 @@ Now a different question, one that genuinely does need history. Suppose a ticket
 
 Look at the query. WITH event_counts AS, and inside the parentheses, a plain GROUP BY on ticket_events that counts rows per ticket_id. WITH gives that inner result a name. Below it, we select from event_counts as if it were a table.
 
-But it isn't a table. Nothing is stored. The WITH clause and the SELECT under it are one statement. If you run only the bottom line by itself later, PostgreSQL won't know what event_counts is.
+The CTE does not create a persistent table. PostgreSQL may compute an intermediate result while executing it. The WITH clause and the SELECT under it are one statement. If you run only the bottom line by itself later, PostgreSQL won't know what event_counts is.
 
 Run it and look at the result. Ticket 1003 has 3 events. Ticket 1004 has 1. In this data every ticket has at least one event, so we get twelve rows. But think about a ticket with no events yet. This summary starts with the events that have been recorded. Hold on to that; it matters on the next slide.
 
@@ -222,7 +222,7 @@ Our ordering rule settles it: ORDER BY event_at DESC, event_id DESC. When the ti
 
 But be careful about what that proves. Read the second line: the rule selects the same row when the timestamps tie. A larger ID does not mean the event happened later. IDs can be handed out before a transaction commits, and imported records can arrive in a different order from the events they describe. When two events have the same timestamp, our report chooses the one with the larger ID.
 
-In some applications the right answer is different. Maybe you show both tied events, or you use a trusted sequence number from the source system. The repair desk defines which status qualifies.
+In some applications the right answer is different. Maybe you show both tied events, or you use a trusted sequence number from the source system. The report needs an ordering rule that fits the meaning of its events.
 
 The notebook has a small equal-timestamp demonstration: two invented rows in a temporary table, inside a block that rolls back, so the real twenty-one events never change. Run it and watch the higher ID take position 1. That checks determinism. The timestamp remains tied in the source records.
 
@@ -236,7 +236,7 @@ Those NULLs are honest. They say we found no matching history row. Don't manufac
 
 Compare this with the event count from Day 1. There, zero was a true count of recorded events. Here we are asking for an actual event record, and there is no record to pick, so its fields stay NULL. What the column claims to be decides the answer.
 
-To explore that case, add a test ticket with no events. It explains this case in words, because the starting data has none. If you want to try it yourself, use a disposable copy or a transaction that you roll back. Never delete real history in a shared or valuable database just to see what happens. Afterward the data should still have twelve tickets and twenty-one events.
+The starting fixture has no ticket without events. To test this boundary, add such a ticket in a disposable copy or in a transaction that you roll back. Never delete real history in a shared or valuable database just to see what happens. Afterward the data should still have twelve tickets and twenty-one events.
 
 ## Slide 21
 
@@ -244,7 +244,7 @@ Once the SELECT returns what we want, we can give it a name with a view. This is
 
 Look at the example. CREATE OR REPLACE VIEW metro_support.ranked_ticket_events saves the ranking query: every event, with its rn. Then a separate SELECT reads from the view and keeps rn equal to 1.
 
-Now the line at the bottom, because people get this wrong. A view stores the query definition. Each read evaluates the view against current data. Every time someone reads it, PostgreSQL computes it again from the current data. So if a new event is committed for a ticket, the next read can number that event 1. That is exactly what you want from a live report.
+Now read the line at the bottom. A view stores the query definition. Each read evaluates the view against current data. Every time someone reads it, PostgreSQL computes it again from the current data. So if a new event is committed for a ticket, the next read can number that event 1. That is exactly what you want from a live report.
 
 Your lab view goes one step further. It is called active_ticket_latest_event, and it holds the active ticket population and the selected event together. It needs the five columns named in the assignment: ticket_id, status, event_id, event_type, and event_at. Read the ticket's current status from the tickets table.
 
@@ -252,7 +252,7 @@ Two practical habits. Create the view only after you can run and explain the SEL
 
 ## Slide 22
 
-How do we know the latest-event report is right? Here is a trap. Suppose it has exactly twelve distinct ticket IDs. That shows the population and the uniqueness are right. Now check which event each ticket received. A query that always picked the oldest event would pass both of those checks.
+How do we know the latest-event report is right? Here is a trap. Suppose it contains each of the twelve expected ticket IDs exactly once. That establishes the population and uniqueness for this fixture. Now check which event each ticket received. A query that always picked the oldest event would pass both of those checks.
 
 So check selected rows against tickets you know. For 1003, the latest event is 5007. For 1004, the only event is 5008. Read their original rows in time order first, so you have your own reason for the expected answer.
 
@@ -284,7 +284,7 @@ For today, be honest about what you proved. Your report was tested against this 
 
 ## Slide 25
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Count each request once (1:30); Conditional counts without losing tickets (1:19); One latest event per ticket (1:41). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 4 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 4 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 26
 
@@ -299,6 +299,7 @@ Editable static Manim source is provided in illustrations/teaching_stills.py. Us
 Cloudflare’s HTTP analytics article explains a pipeline from request logs into analytical tables and reports. Those tables are useful because they summarize the data at a chosen level, but the level still matters: a summary row is not automatically one request, and different measures do not all combine in the same way. Our direct join produced ticket-event pairs. We had to name that meaning before correcting the count. That is an analytics-engineering skill, even though we use PostgreSQL and the case uses ClickHouse. The company measured its own workload at this scale.
 
 Source: Cloudflare engineering · March 6, 2018
+
 https://blog.cloudflare.com/http-analytics-for-6m-requests-per-second-using-clickhouse/
 
 The career connection is a teaching interpretation. Apply the case's diagnostic method to the course dataset.

@@ -44,7 +44,7 @@ The second row is your personal Supabase project. Use the SQL Editor. The third 
 
 In Supabase or PGlite you load the data with postgres_setup.sql. That is a reset script. Its very first command drops the old practice schema, so never run it over work you want to keep.
 
-After setup, run the query on the slide, SELECT current_database, current_user. It tells you which database and role actually answered. And read the yellow line: load once, and keep your Day 1 view for Day 2. The second lab changes the view and table you build in the first, so a reset between them throws away the thing you are about to change.
+After setup, run the query on the slide, SELECT current_database, current_user. It tells you which database and role actually answered. And read the yellow line: keep your Day 1 view for Day 2. If Colab starts a new runtime, run setup there and rerun your saved Day 1 SQL to recreate the view. The second lab changes the view and table you build in the first, so a reset between them throws away the thing you are about to change.
 
 ## Slide 5
 
@@ -113,7 +113,7 @@ The textbook's example uses a separate name, chapter4_active_queue, so reading a
 
 Before we change anything, let's ask where our commands are actually running. This small query answers that.
 
-current_database tells you which PostgreSQL database you are connected to. current_user tells you which role you are acting as right now. current_schema is the first schema in your search path, and SHOW search_path prints the whole path PostgreSQL uses to find a table when you do not write a schema name.
+current_database tells you which PostgreSQL database you are connected to. current_user tells you which role you are acting as right now. current_schema is the first existing, usable schema in your effective search path, and SHOW search_path prints the whole path PostgreSQL uses to find a table when you do not write a schema name.
 
 Look at the first box on the right. current_user is a database role, an actor that gets privileges. It has nothing to do with the identity column we build on the next slide. That one is a generated number that tells one row from another. Same everyday word, "identity," two completely different mechanisms. I want you to keep them apart.
 
@@ -153,7 +153,7 @@ Run the whole batch together. Do not leave it paused halfway inside a transactio
 
 This table separates two things: getting a number, and keeping a row. Look at the first column. Every insert got a number: one, two, three. Now the last column. Only the first and third transactions kept a row. So when we run the SELECT at the bottom, we get note 1, Initial view, and note 3, Approved revision. Two rows.
 
-Where did two go? Nowhere mysterious. We know exactly why it is missing: we rolled back that insert. The row was undone, but the sequence did not take its number back. Sequences work that way on purpose. If they had to wait to see whether each transaction commits before handing out the next number, every insert would have to wait in line behind every other one.
+The missing ID is explained by our experiment: we rolled back that insert. The row was undone, but the sequence did not take its number back. Sequences work that way on purpose. If they had to wait to see whether each transaction commits before handing out the next number, every insert would have to wait in line behind every other one.
 
 Now read the line at the bottom. Final row count, two. Largest ID, three. Count the stored rows with COUNT(*). Deletes make the difference even bigger. If you need to count, use count. If you need to identify a record, use its key.
 
@@ -333,7 +333,7 @@ Next week, Week 4, is Reliable SQL Reports. We count the right records, pick the
 
 ## Slide 26
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: How a view stores a query (1:14); Why identity values have gaps (1:24); Adding a required field without inventing history (1:27). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 3 README. The diagrams illustrate the steps.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 3 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 27
 
@@ -348,6 +348,7 @@ Editable static Manim source is provided in illustrations/teaching_stills.py. Us
 A database in use keeps receiving writes while its structure needs to change. GitHub built gh-ost for that production problem in MySQL. Their article explains copying into a changed table, following ongoing changes, and giving operators controls over progress and cutover. GitHub used gh-ost for MySQL. Our migration uses PostgreSQL. What transfers is the engineering question: how do I know the change is safe, and where can I stop if the evidence is wrong? Our rehearsal and verification queries are a small, explicit answer to that question.
 
 Source: GitHub engineering · August 1, 2016
+
 https://github.blog/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/
 
 The career connection is a teaching interpretation. Apply the case's diagnostic method to the course dataset.

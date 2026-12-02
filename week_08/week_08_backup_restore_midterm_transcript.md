@@ -75,7 +75,7 @@ The data gap runs from fourteen hundred to fourteen seventeen. That is seventeen
 
 Now the bottom of the slide. An RPO of five minutes: seventeen is more than five, missed. An RTO of ten minutes: twelve is more than ten, missed again. We did recover. We did not keep the promise. Those are different outcomes.
 
-Two limits. Check the activity log to estimate how many rows changed in those seventeen minutes. An export represents the data visible at the snapshot moment. For a large, slow export those can differ a lot, so record which state your artifact represents.
+Two limits. Check the activity log to estimate how many rows changed in those seventeen minutes. An export represents the data visible when its snapshot began. A large export may finish much later, so record the snapshot time separately from the completion time.
 
 [Sources]
 - Course textbook, Chapter 8, Work Through the Clock Times. All times are an authored illustrative scenario.
@@ -124,7 +124,7 @@ Look at the three boxes. In users, user_id is the primary key. In tickets, ticke
 
 Why do the foreign keys matter for recovery? The database enforces these rules. If a restore copied the rows but lost the rules, later writes could create states the original database would have rejected. Test the restored data and its behavior. There is also a named status check on tickets. It allows values like open and in_progress and rejects a value like almost_done. We will use that in a controlled failure test.
 
-Now the note at the bottom, which trips people up. The notebook fixture is three, three, and five. The full Metro Support dataset from earlier weeks is eight users, twelve tickets, and twenty-one events, and some ticket details differ between the two. Neither is right for everything. Always compare against the actual source that produced your archive.
+Now compare the two baselines at the bottom. The notebook fixture is three, three, and five. The full Metro Support dataset from earlier weeks is eight users, twelve tickets, and twenty-one events, and some ticket details differ between the two. Neither is right for everything. Always compare against the actual source that produced your archive.
 
 [Sources]
 - Course recovery notebook, setup_sql and expected_baseline.
@@ -255,7 +255,7 @@ In the section called Your Check: Compare One Known Ticket, first run the suppli
 
 Then write your short recovery account right in the notebook, using the results already there. Say where you restored, what the checks showed, one thing still untested, and which connection would change if the source were Supabase.
 
-Keep the output, then run the final cleanup cell. It removes the practice databases and artifact folder and stops the Colab service. Submit your saved Colab sharing link individually through Brightspace. Keep the dump for the restore.
+Keep the output, then run the final cleanup cell. It removes the practice databases and artifact folder and stops the Colab service. Submit your saved Colab sharing link individually through Brightspace. Finish the restore and preserve the notebook results before cleanup.
 
 [Sources]
 - Week 8 lab_01_backup_restore.md.
@@ -398,17 +398,13 @@ The next few slides explain the one new idea in this lab: how Colab reaches your
 
 ## Slide 25
 
-Every computer on the internet is reached through an address, and there are two kinds. Look at the two panels.
+A network address identifies an endpoint that a client is trying to reach. IPv4 uses thirty-two-bit addresses, often written as four decimal numbers. IPv6 uses one hundred twenty-eight bits, written in hexadecimal groups. The examples on the slide are reserved documentation addresses.
 
-On the left, IPv4. An IPv4 address is thirty-two bits, written as four numbers like the one on the slide. Thirty-two bits gives about four point three billion addresses, and the world ran out of new ones years ago.
+A network that supports only IPv4 cannot directly reach an endpoint that offers only IPv6. The diagram shows that situation. Supabase's direct endpoint normally uses IPv6 unless the project has its IPv4 add-on. The shared session pooler provides an IPv4-compatible route to the same PostgreSQL database.
 
-On the right, IPv6. An IPv6 address is one hundred twenty-eight bits, written in groups of hexadecimal, like the second example. That is enough addresses for every device anyone will ever build.
+For this Colab lab, use the session pooler string shown in your project's Connect dialog. This avoids depending on IPv6 support in the runtime or your other network environments. Colab environments and network routes can change, so inspect the actual endpoint if a connection fails.
 
-Here is the catch. They are two different protocols. A machine that can only speak IPv4 cannot open a connection to an address that exists only in IPv6. It simply has no route there.
-
-Now read the diagram at the bottom. A Colab runtime reaches only IPv4 addresses, and so do many home and campus networks. On the Free plan, Supabase's direct connection uses IPv6. So the top path fails, and the error usually says network is unreachable. The bottom path works: the session pooler accepts IPv4 and passes your connection on to your database.
-
-When you see network is unreachable today, it almost always means you copied the direct connection instead of the session pooler.
+Network is unreachable can indicate this IPv4/IPv6 mismatch, but it can also indicate another routing problem. Check the selected endpoint first. A routing failure occurs before PostgreSQL can evaluate your password or SQL.
 
 [Sources]
 - https://supabase.com/docs/guides/database/connecting-to-postgres (checked October 22, 2026).
@@ -420,11 +416,11 @@ So what is a pooler? Read the definition at the top. A connection pooler sits be
 
 The question is how long you get to keep the connection you borrowed, and that is the difference between the two panels.
 
-On the left, session mode, on port fifty-four thirty-two. You keep one database connection from the moment you connect until you disconnect. Everything you know from a direct connection still works. BEGIN, then several statements, then COMMIT or ROLLBACK. SET commands. Temporary tables. And pg_dump, which needs one consistent session for the whole backup.
+On the left, session mode, on port fifty-four thirty-two. You keep one database connection from the moment you connect until you disconnect. The session stays assigned to your client, so session settings can persist. BEGIN, then several statements, then COMMIT or ROLLBACK. SET commands. Temporary tables. And pg_dump, which needs one consistent session for the whole backup.
 
 On the right, transaction mode, on port sixty-five forty-three. You get a connection for one transaction only, and then it goes back to the pool for someone else. That lets thousands of short-lived clients, like serverless functions, share a few connections. But anything you set up for your session can disappear between transactions, and prepared statements are not supported.
 
-The line at the bottom is today's choice. Your transaction tests and your backup need one connection for the whole session, so you use session mode.
+The line at the bottom is today's choice. The notebook uses session settings and a continuous backup connection, so we choose session mode. Transaction mode still supports a transaction containing several statements; it does not preserve the same server session between separate transactions.
 
 [Sources]
 - https://supabase.com/docs/guides/database/connecting-to-postgres (checked October 22, 2026).
@@ -451,9 +447,9 @@ Here is the session pooler string from your project, taken apart. Read it left t
 
 You replace only the placeholder, square brackets included, with your database password. If your password has special characters, they have to be encoded, because characters like the at sign already mean something in this string. The slide shows the three most common ones.
 
-Now the rules on the right. You paste the whole string at the notebook's hidden prompt. Never type it into a code cell, never put it in your README, and never show it in a screenshot. Anyone who has that string can change your database.
+Now the rules on the right. You paste the whole string at the notebook's hidden prompt. Never type it into a code cell, never put it in your README, and never show it in a screenshot. Someone with that string can attempt to connect with its database user’s privileges.
 
-The notebook adds sslmode equals require. That encrypts the connection, so nobody on the network can read your password or your data. Be precise about what it does not do: require does not check that the server is really Supabase. A stronger setting, verify-full with Supabase's root certificate, also checks the server's identity.
+The notebook adds sslmode equals require. That encrypts traffic against passive eavesdropping. It does not verify the server hostname, so it does not provide the same protection against impersonation as verify-full with a trusted certificate authority. libpq can also check a configured root certificate in require mode; request verification explicitly when you need it.
 
 And if you forgot your password, you can reset it in your project's database settings. Anything else that used the old password stops working.
 
@@ -465,13 +461,13 @@ And if you forgot your password, you can reset it in your project's database set
 
 Step 4 is Part 5 of your midterm, done for real. Follow the three boxes from left to right.
 
-On the left is your Supabase project with the midterm_metro schema. pg_dump connects through the session pooler and writes a custom-format backup file into Colab. That is the first arrow. In the middle is the backup file. Then pg_restore loads it into a new, empty database on a separate PostgreSQL server inside Colab. That is the box on the right. The source and the destination are different machines, so the restore can never overwrite your project.
+On the left is your Supabase project with the midterm_metro schema. pg_dump connects through the session pooler and writes a custom-format backup file into Colab. That is the first arrow. In the middle is the backup file. Then pg_restore loads it into a new, empty database on a separate PostgreSQL server inside Colab. That is the box on the right. The restore command targets the separate Colab database. Check that destination before running it so the Supabase source remains unchanged.
 
 Read the version line. pg_dump must be the same major version as your server, or newer. The notebook checks your server's version and installs matching tools for you.
 
 Then the notebook runs the same checks on both sides: counts, join rows, ticket 1004, and the index. Every line should say MATCH. Write your own checks and expected results before you run them.
 
-Now the box at the bottom, because honesty matters here. If your midterm database is this Supabase project, this is an executed restore, and you may report it as observed. Also name the limits: roles and grants were left out, and the Colab copy disappears when the runtime ends. A real backup is stored somewhere that outlives the machine that made it.
+Now record exactly which recovery checks ran. If your midterm database is this Supabase project, this is an executed restore, and you may report it as observed. Also name the limits: roles and grants were left out, and the Colab copy disappears when the runtime ends. A real backup is stored somewhere that outlives the machine that made it.
 
 [Sources]
 - https://www.postgresql.org/docs/current/app-pgdump.html
@@ -496,7 +492,7 @@ Next week we start NoSQL models and JSON. We will compare them with the relation
 
 ## Slide 31
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: RPO and RTO on the clock (1:29); Dump, restore, verify (1:35); Point-in-time recovery with WAL (1:20). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 8 README. The diagrams illustrate the design.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 8 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 32
 

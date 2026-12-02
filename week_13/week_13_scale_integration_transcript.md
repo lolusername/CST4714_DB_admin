@@ -34,7 +34,7 @@ The second line builds the list. Twenty times eighteen means eighteen requests a
 
 Now the ninety-fifth percentile, using nearest rank. Twenty times zero point nine five is nineteen, and the ceiling keeps it at rank nineteen. Python counts from zero, so the code subtracts one and reads position eighteen of the sorted list. Five hundred milliseconds.
 
-Run it, and it prints ninety-three point zero and five hundred. Same data, two very different stories. The average says everything is quick. The p95 says one request in twenty waits half a second. And the slowest request took a full second. That slow tail is what people actually complain about, and the mean smoothed it away.
+Run it, and it prints ninety-three point zero and five hundred. Same data, two very different stories. The mean alone hides the spread. Nineteen of the twenty requests finish in five hundred milliseconds or less; the remaining request takes a full second. The percentile helps describe the slow tail that the mean does not show.
 
 Two cautions. Percentile conventions differ, especially with small samples, so always say which one you used. These twenty example requests show how a few long waits affect the 95th percentile.
 
@@ -46,7 +46,7 @@ Tuning a query or an index removes work the database never needed to do. If a qu
 
 Scaling up gives one node more CPU or memory. That is often the sensible move, but it costs money and it has a ceiling.
 
-A cache or read replicas take repeated reads off the main server. The decision there is staleness. An old product description is harmless. An old account balance is not.
+A cache or read replicas take repeated reads off the main server. The decision there is staleness. A slightly older product description may be acceptable for one application, while another needs a current balance before authorizing a payment. Define the requirement for the operation.
 
 Partitioning inside one database splits a table by a rule, so queries can skip irrelevant parts, or old data can be retired easily. It does not, by itself, spread work across machines.
 
@@ -69,13 +69,14 @@ Now read the warning under the table. The example shows an even split. Real plac
 The mistake this slide prevents is counting replicas as extra write capacity for the same data. Three replicas hold copies of the same records to support availability.
 
 Sources:
+
 https://www.mongodb.com/docs/manual/sharding/
 
 ## Slide 6
 
 Here is what is actually inside a sharded MongoDB cluster. Follow the boxes from the top.
 
- It connects to mongos, the query router. The router figures that out, sends the work where it needs to go, and merges the answers.
+The application connects to mongos, the query router. The router identifies the relevant shards, sends them the work and combines their results.
 
 How does it figure it out? The config servers. They hold the cluster metadata, including how the data is currently distributed. Because placement is described there, it can change without anybody rewriting application code. That is a different job from the shards, which store the application's data.
 
@@ -86,7 +87,9 @@ Read the line at the bottom, because it ties this to the rest of the day. The sh
 In Cell 07, Python models how each key distributes our sample across four buckets.
 
 Sources:
+
 https://www.mongodb.com/docs/manual/sharding/
+
 https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
 
 ## Slide 7
@@ -97,10 +100,12 @@ Look at the record on the left. The cveID, CVE-2026-56291, is a stable identifie
 
 The cwes field is a list, in square brackets. One vulnerability can carry more than one weakness identifier, and a list holds that without inventing a comma convention inside a string. We will keep it a list in every database.
 
-Read the note at the bottom. Seventy-five records are enough to check every calculation by hand. The snapshot preserves the first 75 entries in catalog order. A vendor count in this subset says nothing about a vendor's overall security or how many computers are affected.
+Read the note at the bottom. Seventy-five records keep the fixture small enough to inspect and independently recompute its results. The snapshot preserves the first 75 entries in catalog order. A vendor count in this subset says nothing about a vendor's overall security or how many computers are affected.
 
 Sources:
+
 https://github.com/cisagov/kev-data
+
 course/datasets/cisa_kev_sample/kev_sample.json
 
 ## Slide 8
@@ -121,7 +126,7 @@ Last row. One vendor label is SimpleHelp with a trailing space. The notebook sho
 
 Before we measure the real dataset, here is a tiny made-up one, because two ideas get confused all the time. Cardinality counts how many distinct values a field has. Frequency counts how often each value repeats.
 
-Look at the first row. Eight tickets, six open and two resolved. The status field has cardinality two. Its most common value, open, covers six of eight records, seventy-five percent. Now imagine we place records by status. All six open tickets have the same key, so they land together. Adding machines cannot help, because you cannot split identical values.
+Look at the first row. Eight tickets, six open and two resolved. The status field has cardinality two. Its most common value, open, covers six of eight records, seventy-five percent. Now imagine we place records by status. All six open tickets have the same key, so they land together. With status alone as this shard key, those equal key values cannot be split across ranges. More shards do not divide that group’s writes.
 
 Second row. Give each ticket its own ID. Cardinality eight, and each value appears once, so the largest share is one in eight, twelve point five percent. That is a much finer way to spread records.
 
@@ -146,7 +151,9 @@ One practical note for the lab. Your notebook prints the distinct count, a ratio
 And read the note at the bottom. These numbers describe this selected dataset.
 
 Sources:
+
 course/datasets/cisa_kev_sample/kev_sample.json
+
 course/notebooks/06_public_data_capacity_integration.ipynb
 
 ## Slide 11
@@ -176,6 +183,7 @@ Run Cell 07a for one ID, then Cell 07 for the 15 arrivals. One bucket received s
 Read the scope note above the chart. This is our own SHA-256 with four teaching buckets. Python assigns the example buckets. MongoDB uses its own hashing and range management. Read the chart as a count of the records each bucket receives under the two rules.
 
 Sources:
+
 course/notebooks/06_public_data_capacity_integration.ipynb
 
 ## Slide 13
@@ -202,12 +210,14 @@ Only vendorProject equals Microsoft. The filter does not contain the shard key, 
 
 Count every record by vendor. This query needs data from every shard.
 
-Read the first line under the table, because it trips people up. A local index on vendor can reduce the work inside each shard. The router uses the shard key to choose which shards to contact. Indexing and targeting solve related but different problems.
+Routing and local indexing affect different parts of the query. A local index on vendor can reduce the work inside each shard. The router uses the shard key to choose which shards to contact. Indexing and targeting solve related but different problems.
 
 Choose a key that suits the queries people run most often. A key that is excellent for exact-ID lookups can be weak for date ranges. In your lab recommendation, name that tradeoff.
 
 Sources:
+
 https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/
+
 https://www.mongodb.com/docs/manual/core/hashed-sharding/
 
 ## Slide 15
@@ -304,7 +314,7 @@ If you pick postgres with Supabase, this is where you get the connection details
 
 Why the session pooler? A notebook network like Colab may not be able to reach the direct IPv6 endpoint. The shared session pooler supports IPv4, so it works from the notebook. Copy the exact pooler username shown for your project. Do not guess it from an example.
 
-The middle box is the one people confuse. You need the database password. Use the database user's password. Those are different credentials for different jobs.
+Use the database user’s password, rather than the Atlas or Supabase website login or an API key. Those credentials serve different purposes.
 
 Now the SSL box. sslmode equals require gives you encryption. verify-full also checks that the server is who it claims to be, when you configure it with the provider's certificate authority. Those are different layers. If the IPv6 address is unreachable, turning off encryption does not help, because encryption was never the problem.
 
@@ -313,7 +323,9 @@ The screenshot is a redacted overview from August 25, 2026. The image marks the 
 The code makes a uniquely named practice schema, so your table does not collide with a real one, and it clears the connection URL after the attempt. If it fails, check network reachability, credentials, project availability, the SSL settings, and permission to create the schema. SQLite is available for later practice.
 
 Sources:
+
 https://supabase.com/docs/guides/database/connecting-to-postgres
+
 https://www.postgresql.org/docs/current/libpq-ssl.html
 
 ## Slide 24
@@ -335,7 +347,9 @@ fetchone returns the row, or None if nothing matched. The full verification chec
 Two rules to take away. Never paste input straight into a SQL string. And never try to use percent s for a schema or column name. Names and values sit in different places in SQL, and the driver gives you a different tool for each.
 
 Sources:
+
 https://www.psycopg.org/psycopg3/docs/api/sql.html
+
 https://www.psycopg.org/psycopg3/docs/basic/params.html
 
 ## Slide 25
@@ -354,9 +368,9 @@ For our unchanged source, idempotent means running it again leaves the same logi
 
 ## Slide 26
 
-This retained diagram shows the evidence we want: zero records, then seventy-five after the first import, then seventy-five after the second import. For today's Atlas path, run Cell 08 once, connect in Cell 10, and run Cell 11 twice in the same collection. The stable source field is cveID. The small SQL cve_id label in the diagram is only the optional SQL paths' name for that same identifier; Atlas keeps cveID.
+This retained diagram shows the evidence we want: zero records, then seventy-five after the first import, then seventy-five after the second import. For today's Atlas path, run Cell 08 once, connect in Cell 10, and run Cell 11 twice in the same collection. The stable source field is cveID. The diagram uses cveID as the unique Atlas match key.
 
-The first import inserts seventy-five documents. The repeated import inserts zero and matches seventy-five existing identifiers. Read the modified counter from your own output. In our real local MongoDB test it reported seventy-five on the repeat even though the complete selected values and types matched. Idempotency here means rerunning the import preserves the same logical records and values. Preserve both count pairs in the printed history.
+The first import inserts seventy-five documents. The repeated import inserts zero and matches seventy-five existing identifiers. Read the modified counter from your own output. In one checked Atlas run, the repeat reported zero inserts, seventy-five matches and seventy-five modifications, while a full comparison still matched the selected values and types. Use the read-back check alongside those counters. Idempotency here means rerunning the import preserves the same logical records and values. Preserve both count pairs in the printed history.
 
 Then Cell 14 compares every selected value and type of all seventy-five stored documents with the checked source. Cell 15 checks the grouping against a separate Python count.
 
@@ -373,6 +387,7 @@ Replacing the whole document is a deliberate choice here. This is a disposable i
 Read the line at the bottom. This loop only touches IDs that are in the source.
 
 Sources:
+
 https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/replace/
 
 ## Slide 28
@@ -390,7 +405,9 @@ Is that a disaster? Look at the third row. Rerun the unchanged source, and the s
 And to be fair, MongoDB does support transactions in suitable deployments. Trace the code on the previous slide. Always find the real unit of success in the program you actually run.
 
 Sources:
+
 https://www.psycopg.org/psycopg3/docs/basic/transactions.html
+
 https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
 ## Slide 29
@@ -416,6 +433,7 @@ The quotation marks around the vendor SimpleHelp are there to show you the trail
 In the lab, run the vendor grouping first, change GROUP_FIELD to product, rerun, and explain one row in terms of products. The question changes along with the code.
 
 Sources:
+
 course/datasets/cisa_kev_sample/kev_sample.json
 
 ## Slide 31
@@ -435,6 +453,7 @@ This is also good interface design. You get one small decision you can change wi
 On the Atlas path, the same choice becomes a field expression, dollar product, in the aggregation pipeline. Different syntax, same question. After the change, the notebook computes the expected grouping directly from the source and compares it with the database output, tie order included.
 
 Sources:
+
 https://www.psycopg.org/psycopg3/docs/api/sql.html
 
 ## Slide 32
@@ -471,7 +490,7 @@ The next week examines applications with more than one data store. Stable identi
 
 ## Slide 35
 
-These short animations go with this week's reading. Students can watch them before class to preview the mechanisms, or afterwards to review: Capacity: measure before you scale (1:17); Shard keys: distribution and targeting (1:37); A repeatable Python import (1:28). Each video is silent with on-screen captions and a subtitle file, and is linked from the Week 13 README. The diagrams illustrate the design.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 13 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## License
 

@@ -8,7 +8,7 @@ MongoDB stores data as documents. A document brings related fields together, and
 
 We will use a small support-ticket example. A ticket is a request such as fixing a streetlight. Its status describes the workflow, and its priority describes importance. The numbers on the slides identify the example records. Every worked example includes the information needed to understand its result.
 
-The first part of the week covers reading and changing documents in Python. The second part introduces creation in the MongoDB shell and then asks which related facts belong in one document. The lab follows the explanation and supplies its own setup instructions.
+The first part of the week covers reading and changing documents in Python. The second part introduces creation in the MongoDB shell. We also discuss which related facts belong together. The required Day 2 lab practices an insert, a read-back and a changed filter; the modeling reading response is optional.
 
 ## Slide 2
 
@@ -104,7 +104,7 @@ The four source rows include the opening dates, so we can explain the order with
 
 The minus one sorts opened_at in descending order, placing the newer date first. The ascending ticket number supplies a stable tie-break when opening times are equal. Limit two keeps at most two results. That gives 1006 followed by 1002. Ticket 1001 qualifies but falls beyond the two-result limit.
 
-Find returns a cursor, an object the program reads to obtain the matching documents. A loop or a conversion to a list can consume it. Repeating a consumed query normally means asking for a new cursor.
+Find returns a cursor, an object the program reads to obtain the matching documents. The list call here consumes it and displays the documents. A loop can also consume a cursor one document at a time. Repeating a consumed query normally means asking for a new cursor.
 
 The opening values here are stored dates, abbreviated on the slide for readability. Sorting and limiting affect the result, while all four source documents remain stored.
 
@@ -342,13 +342,7 @@ Submit that record as one Brightspace text entry. The Chapter 10 response in Par
 
 ## Slide 36
 
-These three short videos review the week's examples. The first follows the array query and shows why conditions can match different events. The second compares write results and shows how a status change and an event can happen in one atomic update. The third compares embedding and referencing for a ticket page.
-
-Each video is silent, with captions on screen. The diagrams are illustrations of the operations we've discussed. They illustrate the number of operations in this design.
-
-You can use the videos to review a point that still feels unclear. Download the PowerPoint and open it in desktop PowerPoint to play the embedded videos from this slide. The weekly folder also has the individual MP4 files and subtitles. The PDF contains still thumbnails.
-
-As you watch, follow one ticket through the example. Ask which document qualifies, what changes, and what evidence shows that the result is the one we intended.
+These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 10 page to open the individual videos and subtitles for review. The PDF contains still images.
 
 ## Slide 37
 
@@ -380,7 +374,7 @@ Teaching placement (not spoken): Day 2: before slide 34; leave the original cust
 
 ## Slide 41
 
-Now return to the Day 1 update example. The first update finds the disposable ticket and changes its status and assignee. The second update uses the same filter and asks for the same values, without resetting the ticket in between. It still matches one document, but modifies zero because the desired values are already there. Matched and modified answer different questions. Read the saved document to connect the counts with actual state. Do not turn every zero into an error, and do not remove the narrow ticket filter to make the count larger.
+Now return to the Day 1 update example. The first update finds the disposable ticket and changes its status and assignee. The second update uses the same filter and asks for the same values, without resetting the ticket in between. It still matches one document, but modifies zero because the desired values are already there. Matched and modified answer different questions. Read the saved document to connect the counts with actual state. Interpret zero together with the matched count and read-back. Keep the filter restricted to the intended ticket.
 
 Teaching placement (not spoken): Day 1: after the repeated-update example, before slide 24 and the notebook.
 
