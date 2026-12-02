@@ -29,7 +29,7 @@ Run code cells in order. Before continuing to the experiment, confirm:
 - Section 2 prints `Starting row: (1004, 'medium', 'open')`.
 
 If a connection fails, stop before Section 2 and use the notebook's setup checks.
-Today uses the disposable `lock_lab` table and does not require Day 1's event IDs.
+Today uses the disposable `lock_lab.tickets` table and does not require Day 1's event IDs.
 
 ## 1. Follow the Rollback Example
 

@@ -110,7 +110,7 @@ Use your Week 5 results, or run the controlled example again in the [Week 5 bloc
 - **Blocked and blocking session IDs:** the blocked session waits with `wait_event_type` Lock, and its `blocking_pids` value lists the session it is waiting for.
 - **The row involved, the action that released the block, and the final row values.**
 
-The notebook uses a table called **lock_lab**. Read ticket 1004 from the supplied data. It starts at medium priority with status open. Include the notebook only if you changed its code. Screenshots are optional.
+The notebook uses `lock_lab.tickets`, a separate one-row practice table. Read ticket 1004 from the supplied data. It starts at medium priority with status open. Include the notebook only if you changed its code. Screenshots are optional.
 
 ## Part 4: Test one improvement
 
