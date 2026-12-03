@@ -24,6 +24,12 @@ Bring one point you want clarified. Reading supports the in-class work; it does
 not add a separate reading report. Textbook practice is optional unless the
 weekly lab assigns it.
 
+## Today: 50 minutes of lecture, then practice
+
+The instructor demonstrates the connection and incident investigation during the first half of Day 2. During the second half, complete [Lab 2: Connect Colab to MongoDB Atlas Free](lab_02_atlas_connection.md), then the incident experiment. Lab 2 asks for the actual connection-success output and **three short sentences** explaining the setup. Its supplied code makes the connection check a small, focused task.
+
+[Open the connection notebook in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08b_atlas_connection_check.ipynb). It reuses your Free cluster and checks server/database access without changing records. When you later open the incident notebook, run its Setup A–C too: a separate notebook may use a different runtime and IP address.
+
 ## Atlas Setup: Reuse Your Week 13 Free Cluster
 
 Use the Free cluster and database user from Week 13. If you did not finish
@@ -31,11 +37,12 @@ Week 13, follow the Atlas preparation in
 [Week 13](../week_13/README.md#before-the-single-class) (a Free cluster and a
 database user with `readWrite` on `cst4714_week13`) before class. The notebook
 defaults to `DATABASE_NAME = "cst4714_week13"`; change that value if your
-existing user has `readWrite` permission on a different practice database. Do
-not create a paid cluster or change the final-project requirements.
+existing user has `readWrite` permission on a different practice database. Use
+the Free tier for this practice.
 
 Run these four steps at the start of the Day 1 notebook block, in the same Colab
-runtime you use in class, and again at the start of Day 2.
+runtime you use in class. Repeat them before the Day 2 incident exercise if you
+are using a new runtime.
 
 1. Save your own Colab copy, or reopen the copy you saved. Run Setup A to install PyMongo and load the supplied helpers.
 2. Run Setup B. Add its **runtime IPv4 address with `/32`** to your Atlas project's IP access list, preferably as a temporary entry. The laptop's current IP is not the Colab runtime's IP.
@@ -51,7 +58,7 @@ until the connection is repaired. There is no automatic local substitute for
 the required Atlas work.
 
 A new Colab runtime can have a different IP address and receives new collection names. At the
-start of Day 2, or after any runtime restart, run Setup A, run Setup B and add
+start of the Day 2 incident exercise, or after any runtime restart, run Setup A, run Setup B and add
 its current runtime IPv4 address with `/32` in Atlas, wait until the rule is Active,
 run Setup C, then rerun Cells 01–04 before Cell 05. Cells 01–04 rebuild the
 same starting documents. The earlier run's collections stay in Atlas under their
@@ -107,15 +114,18 @@ sends the transactions and queries from Colab to Atlas. This exercise uses one
 Atlas cluster; it does not establish a live PostgreSQL-to-MongoDB integration.
 Local Jupyter can run the same Atlas connection.
 
-## Day 2: Delivery, Incident Lab, and Project Clinic
+## Day 2: Lecture and Demonstration, Then Two Short Labs
 
 | Minutes | Work | Slides |
 |---|---|---|
-| 0–10 | Reconnect in the new runtime: new runtime IP, Setup A–C, Cells 01–04 | 24 |
-| 10–40 | Duplicate and delayed events, the version guard, incident evidence, and reconciliation; guided Cells 05–07 | 24–35 |
-| 40–60 | Individual [incident lab](lab_01_polyglot_incident.md): change the delivery order, compare the broken and repaired runs, and write the response | 36–37 |
-| 60–95 | Final-project operations clinic in the existing project package | 38–44 |
-| 95–100 | One verified result, one remaining risk, and the next action | 45 |
+| 0–15 | Instructor explanation and demonstration: Colab, PyMongo, Atlas, and the connection check | 24–26 |
+| 15–50 | Instructor demonstration: source and events, delayed delivery, the version guard, and reconciliation; incident Setup A–C and Cells 01–07 | 27–38 (review 20–23 for the transaction) |
+| 50–70 | Individual [connection Lab 2](lab_02_atlas_connection.md): run the three supplied cells, submit success output and three sentences | Return to 24–26 |
+| 70–85 | Individual [incident Lab 1](lab_01_polyglot_incident.md): reorder the deliveries, compare broken/repaired results, and write the incident update | 39–40 |
+| 85–95 | Final-project operations clinic in the existing project package | 41–47 |
+| 95–100 | One verified result, one remaining risk, and the next action | 48 |
+
+For **Lab 2**, submit the safe success output (screenshot or pasted lines) plus three sentences about where the code/database run, why the runtime IP matters, and what the checks establish. The lab page contains the exact prompts. Keep credentials out of the submission.
 
 For the incident lab, submit **one Brightspace text update** that includes the
 broken and repaired results. The notebook is working material; no notebook
@@ -130,7 +140,7 @@ project submission.
 
 ## When to Show the Videos
 
-All three videos are embedded on **slide 46**. In desktop PowerPoint, jump to
+All three videos are embedded on **slide 49**. In desktop PowerPoint, jump to
 that slide, play the relevant thumbnail, then return to the next lesson slide.
 The PDF and GitHub previews show still images. The MP4 links above also open the
 videos separately.
@@ -139,7 +149,7 @@ videos separately.
 |---|---|---|
 | Day 1, after slide 15: who owns the status? | One owner per fact, 1:30 | Slide 16 |
 | Day 1, after slide 19: what commits together? | Outbox and version guard, 1:42; the version guard previews Day 2 | Slide 20 |
-| Day 2, after slide 31: where did progress stop? | Triage a cross-database incident, 1:24 | Slide 32 |
+| Day 2, after slide 34: where did progress stop? | Triage a cross-database incident, 1:24 | Slide 35 |
 
 Use these clips within the explanation blocks above. If discussion runs long,
 keep the worked example and offer the corresponding clip for review.

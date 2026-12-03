@@ -60,14 +60,14 @@ runtime, for example on Day 2, rerun Setup A–C with the current runtime IP (ad
 `/32` rule and wait until it is Active), then rerun Cells 01–04 before Cell 05.
 Cells 01–04 rebuild the same starting documents.
 
-In **Section 2: Duplicate and delayed deliveries**, predict which deliveries apply
+In **Cell 05 — can a late event reopen a closed ticket?**, predict which deliveries apply
 before running. Move version 16 to the **end** of `deliveries` and rerun that
 cell. The final state should remain `closed`, version 18. Set
 `ENFORCE_VERSION = False`, rerun, and observe the incorrect regression. Restore
 `True` and rerun. Each run starts with the same version-16 projection.
 
 Version 18 represents a later accepted update in the experiment, after the
-version-17 observation in the incident above. In Section 3, use the reconciliation
+version-17 observation in the incident above. In **Cell 06**, use the reconciliation
 example to identify a broader check before closing the incident. It demonstrates
 why three source rows and three projection records can still disagree.
 

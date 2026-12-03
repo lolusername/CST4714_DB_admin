@@ -1,502 +1,488 @@
 # Week 14: Final Project and Polyglot Incident Response
 
-Word-for-word spoken script. Each slide section contains only words to say aloud. Slides 1–13 support the first 50 minutes of Day 1 explaining the final project; slides 14–23 cover incident foundations and source transactions. Day 2 uses slides 24–35 for the lesson, 36–37 for the individual lab, 38–44 for the project clinic, and 45 for the exit. Optional videos are on slide 46. Sources are in week_14_sources.md; preparation and pacing guidance are private.
+Spoken explanations synchronized with the PowerPoint speaker notes. Day 1 uses slides 1–23. Day 2 begins with lecture and instructor demonstrations on slides 24–38, followed by student work: the connection check from slides 24–26 and the incident lab on slides 39–40. Slides 41–47 support the short project clinic, slide 48 closes class, and slide 49 contains the three optional videos. Sources are in week_14_sources.md. Instructor preparation and pacing are separate from this transcript.
 
 ## Slide 1
 
-We will spend the first fifty minutes making the final project clear. By the end of that conversation, you should know what a complete project contains, what you can leave small, and how another person will check your work.
+Keep the final-project assignment open beside these slides. We are going to work through what you will build and how someone else will check it. The project is due Tuesday, December twenty-second. Brightspace has the submission link and your individual presentation slot.
 
-For the second half of today, we will use a two-database incident to examine ownership and transactions. Day two begins with forty minutes on delivery, versions, and reconciliation. Then you have twenty minutes for the individual incident lab, thirty-five for your own project, and five to wrap up.
+I will use an equipment-loan tracker as a running example. A staff member wants to see who has each item and which loans are overdue. You can use a different scenario. The point of the example is to make the requirements concrete enough that you can recognize them in your own project.
 
-Keep the final-project assignment open while we talk. That is the requirements source. Brightspace has the exact due dates and your assigned presentation slot. As we go, tell me where a requirement is unclear so we can resolve it before you spend time building the wrong thing.
+After that walkthrough, we will examine a support ticket that shows different statuses on two screens. We will trace how that disagreement happened and try the relevant database operations in Atlas. On Day 2, the first half of class is lecture and instructor demonstration. We will explain the connection and incident examples together. Then you will complete the connection check and incident experiment yourselves, followed by a short clinic for your existing project package.
 
 ## Slide 2
 
-The project is one small cloud database system that you can explain. It is individual work. I want to see a coherent model, useful queries, and sensible operational decisions supported by your own data and results.
+Imagine handing your project to a person who has never seen it. They open the files, create the sample records, and run a query. What should they learn from the result? That is a useful starting point for deciding what belongs in the system.
 
-You do not need a polished website. A well-organized notebook or script can show the database work very clearly. You also do not need two database products. PostgreSQL alone or MongoDB alone is a complete project path.
+For the equipment example, an open loan connects a borrower to an item and a due date. A query can show the loans that need staff attention today. The model gives that query reliable information to work with. Your explanation then tells the reviewer why you stored those facts together or separately.
 
-Think about what a reviewer should understand after seeing your work: what problem the data serves, why you arranged it that way, what your queries answer, and how you would operate or recover it. Which of those can you already explain for your project? Take a moment to identify one that is solid and one that still needs work.
+This is an individual project worth forty percent of the course grade. A notebook or script is enough to demonstrate the work. You may build a website if it helps your scenario, but the grading focuses on the database model, queries, and operational decisions. You can complete the whole project using either Supabase PostgreSQL or MongoDB Atlas. Choose a scope you can finish, test, and explain comfortably.
 
 ## Slide 3
 
-Choose the database for the work it needs to do. PostgreSQL with Supabase is a natural choice for related entities, integrity rules, and SQL reporting. MongoDB with Atlas can be a good fit when the data and access patterns work well as documents, including nested or flexible details.
+Suppose our equipment tracker has members, items, and loans. In PostgreSQL, a loan can hold foreign keys pointing to its member and item. A foreign key can prevent a loan from referring to a member who does not exist. A join can bring their names into the staff report. Those are useful reasons to choose a relational model.
 
-Both platforms are allowed, but the split needs a reason. Tell me which platform owns each fact, how a shared identifier crosses the boundary, and what useful problem the second platform solves. More technology does not automatically earn more credit.
+In MongoDB, we could make a loan document that includes details staff usually read together. We would still decide which details to embed and which to reference. For example, a historical description captured when an item was borrowed may serve a different purpose from the item's current description. The choice depends on what the application needs to preserve and update.
 
-Suppose your project tracks members, equipment items, and loans. What question would make relationships especially useful? What details might sensibly live inside a loan document? There can be more than one defensible answer. The explanation should connect the structure to the workload, rather than saying one product is always better.
+Using both platforms adds another question: who owns each fact? If two copies contain a loan's status, we need a rule for keeping them consistent and repairing disagreement. Choose both only when you can explain the useful job each platform performs. A well-explained choice of one platform satisfies the assignment.
 
 ## Slide 4
 
-Start with a person and an action. Who needs to do what with which records? The example here is a staff member who checks current equipment loans, finds overdue items, and contacts the borrower. That gives us useful questions before we choose the table or document layout.
+Before drawing tables or collections, describe a task someone needs to complete. Our staff member needs to find overdue equipment and contact the borrower. That sentence already tells us several things. We need a way to identify the borrower, an item to identify, and a due date to compare with the date of the report. We also need to know whether the loan is still open.
 
-Try one sentence for your own project. It can be a support queue, a lending tracker, appointments, inventory, or another small approved scenario. Give yourself a moment to say the sentence plainly.
+Now try the same exercise with your scenario. Who uses it, and what decision are they trying to make? An inventory manager might need to find products below a reorder threshold. A club organizer might need to count registrations for an upcoming event.
 
-Now name one result that would help that person make a decision. If the answer is only show all the records, keep going. What do they need to find, compare, count, or follow up on? That result will help you choose meaningful queries.
+Write one sentence you could use to explain your system to a classmate. Then name one result that would help that person act. We will use that result to evaluate the model and queries. You can revise the wording as the project develops.
 
 ## Slide 5
 
-These are the scope limits and record minimums from the assignment. PostgreSQL uses three to five related tables. MongoDB uses two to four collections. A single-platform project needs at least twenty realistic records in total. That does not mean twenty records in every table or collection. A two-platform project needs at least ten in each platform and the smallest split you can justify.
+The scope here is deliberately manageable. The PostgreSQL path uses three to five related tables. The MongoDB path uses two to four collections. For either single-platform path, you need at least twenty realistic records across the whole dataset. A project using both platforms needs at least ten records in each.
 
-You may create realistic sample records yourself, or use a small public dataset. Label your own records as synthetic sample data. If you use public data, cite its source in your project guide. The same record minimum applies either way.
+Think about how the data supports your questions. In our loan tracker, some loans should still be open, some should have been returned, and some open loans should be overdue on the report date. If every loan has the same status and due date, an incorrect filter may accidentally return the same answer as a correct one.
 
-Choose data that lets your queries show something useful: different statuses, categories, dates, and relationships. Twenty almost identical records might satisfy a count but make every result uninformative. What variation will your main query need in order to demonstrate a meaningful answer?
+You may write synthetic sample records yourself. Label them as synthetic. You may instead use a small public dataset and cite its source in the guide. Either way, inspect the values and understand what each record represents. The record count is a minimum. The variation is what lets you demonstrate that your queries distinguish the cases they are supposed to distinguish.
 
 ## Slide 6
 
-The model needs to be understandable from the files you submit. For PostgreSQL, show the tables, columns and types, keys, and integrity constraints. Explain how the relationships fit the workload. For MongoDB, show the collections and representative documents, and explain an embedding or referencing choice. Validation is optional where it is useful.
+Let's follow one loan through the model. It needs an identity of its own because a member may borrow the same item more than once. If we used only the member's ID as the loan's primary key, the second loan would collide with the first. A separate loan ID lets us distinguish those borrowing events.
 
-Every path needs at least one justified index. We will connect that choice to an actual query in a moment. If you use both platforms, explain what each owns and how the identifiers connect them.
+For PostgreSQL, show the actual tables and column types, including primary keys, foreign keys, and integrity constraints. Explain a constraint in terms of the mistake it prevents. For MongoDB, show representative complete documents and explain a particular embedding or referencing decision. Optional validation can enforce rules you choose to require.
 
-Let's use a member, an equipment item, and a loan as an example. If they are separate records, how will we know which member borrowed which item? If some details are embedded, what will be read or changed together? Take one relationship or document boundary in your project and explain why it exists. The purpose of this discussion is to test the reasoning behind your current model, not to add more entities.
+Every path also needs at least one justified index. We will discuss that in terms of a query shortly. If you use two platforms, show how the shared identifiers connect them and which system owns each fact.
+
+Pick one relationship or document boundary from your own model. Can you explain what it allows someone to read or change, and what would become awkward if you arranged it differently?
 
 ## Slide 7
 
-You need at least four meaningful queries. At least one must summarize or aggregate data, and at least one must answer an operational or administrative question. The examples on this slide belong to an equipment-loan tracker; they are not four commands everyone must copy.
+The assignment requires at least four meaningful queries. One must summarize or aggregate data, and one must answer an operational or administrative question. The equipment example gives us a way to see those differences.
 
-For each query, explain the question, what a returned row or document means, and what the result says about your sample data. Our four examples list current loans, identify current loans overdue as of December first, twenty twenty-six, count open loans per member, and join loans to member and item names. The count is the aggregate; finding overdue loans is the administrative question. The fixed date makes our sample result reproducible. Your project can use different questions that are meaningful for its workload.
+Listing current loans returns one result for each qualifying loan. Finding overdue open loans narrows that set to the records staff should follow up on. For this example, we use December first, twenty twenty-six, as a fixed report date so that running the same seed data later still gives the same answer.
 
-Take a couple of minutes to name your four questions. Which one is the summary? Which one helps someone administer or operate the system? Pick one and predict its answer from a few of your records before looking at the output. That is a useful way to catch a query that runs successfully but answers the wrong question.
+Counting open loans per member changes what a result represents. Now each result describes a member and a count. Joining loans to member and item names produces a report someone can read without looking up those IDs manually.
+
+For your project, write the question above each query. After running it, explain what one returned row or document means. Check a few records by hand. A query can run without an error and still count the wrong thing, especially after a join. Your sample data should make that kind of mistake visible.
 
 ## Slide 8
 
-The operations section asks for decisions tied to your own project. Start with an index and the query or workload it supports. Explain the fields and why that access pattern benefits. On a small dataset, the database may still choose a scan; report what you observe.
+An operational decision should connect to something your system actually does. Suppose staff frequently look up open loans for one member. An index explanation can name that filter and describe which indexed fields help the database find those loans. When you inspect the plan, report what the database chose for your dataset.
 
-For access, name a real concern and your response. Who is the intended reader or writer? What should that identity be allowed to do? An administrator's successful query does not establish that a less privileged user has the right access. A constraint that rejects an invalid value also does not establish who is allowed to write.
+For access, identify who performs the action. Perhaps staff may update returns while a student account may only read its permitted information. Describe the concern and how your design responds. An administrator successfully reading the data tells us about that administrator's access. To check the student path, we would use the intended student identity and operation.
 
-Then explain one reliability limitation or tradeoff. It might concern delayed derived data, an external service, a recovery step, or another specific dependency. What could the user experience if it failed?
+The reliability item asks you to explain a limitation with a consequence. A delayed reminder service, for example, might leave overdue loans unreported for a while even though the database contains the correct due dates. Explain what could happen in your system and how someone would notice.
 
-Choose one of those areas in your project. What evidence do you already have, and what is still a plan? Let's hear a few examples. Keep the distinction clear in your guide. You do not need to claim a production test you have not run.
+Use your own results wherever you have them. When a check is still planned, say what you would run and what outcome you would expect.
 
 ## Slide 9
 
-You need a logical backup and restore plan that works with your platform's free tier, plus a restore verification checklist. Use an appropriate route that does not require paid backup features. The assignment gives examples such as pg_dump, mongodump and mongorestore, or mongoexport and mongoimport. The route should fit the artifact you are keeping.
+A recovery plan begins with the artifact you can actually produce. If you export a collection as JSON, you have a file of selected document data. You still need a way to recreate indexes and other required database behavior. If you choose a database dump tool, explain the scope of that tool and which configuration needs separate handling.
 
-Explain what that artifact actually contains. A JSON or CSV export preserves selected records. It is not a complete deployment backup. Keep the model and index definitions separately so the recovery procedure can recreate what the export does not contain. Other objects, permissions, or configuration may also need separate steps.
+The assignment accepts a logical backup and restore route that works with your platform's free tier. Examples include PostgreSQL's pg_dump, MongoDB's mongodump and mongorestore, or a suitable export and import workflow. Choose a route you understand well enough to describe both directions.
 
-A verification checklist should ask more than whether a command finished. Which IDs and values should be present? Which familiar query should produce an expected answer? Which indexes, constraints, or access rules must exist afterward?
+Then write a verification checklist for the restored target. In the loan tracker, I would check some known loan IDs, compare their due dates and statuses, and rerun the overdue-loan query with the same report date. I would also inspect the indexes and any constraints or access rules that the application depends on.
 
-Take one query from your project and say what answer you would expect after a restore. Then name one thing a records-only export would not recreate. Write an honest plan, and label any steps you have actually tested. We will return to recovery during the project clinic.
+Those checks give meaning to a successful restore command. If you test the procedure, record the result. The assignment requires the plan and checklist, so distinguish the tested steps from those you have yet to run.
 
 ## Slide 10
 
-The submission is one organized package. It contains runnable code or a notebook with the model and setup, the four required queries, and the small seed dataset, either embedded or in a file.
+The reviewer should be able to find one clear starting point in your submission. Your package contains runnable code or a notebook with the model and setup, the seed data, and at least four queries. The seed records can be embedded in that code or supplied in a separate file.
 
-It also contains one concise project guide, normally four hundred to six hundred words, excluding code and output. That guide can be a README or Markdown cells in the notebook. It explains the purpose, platform choice, model, useful results, operational decisions, recovery procedure, and one tradeoff. The same guide serves as the runbook. You do not need two overlapping reports.
+Your project guide is normally four hundred to six hundred words, excluding code and output. A README or notebook Markdown cells can serve that purpose. Use it to explain the system and the decisions behind it. Include the recovery procedure there so the same guide also serves as the runbook.
 
-You also do not need separate schema, seed, query, explanation, and runbook documents when your notebook or script already organizes those clearly. Imagine opening your package on another computer. Where would the reviewer begin, how would they create the sample data, and where would they find the queries and recovery instructions? Walk through that path now and notice any missing step.
+Think through the order a new reader will follow. They need to know what the system does before they interpret the model. They need setup instructions before they can run the queries. Beside a result, tell them what it means. Put the recovery steps where someone can find them later.
+
+You can keep all of that in a well-organized notebook. Separate overlapping reports add work without helping the reader navigate the project.
 
 ## Slide 11
 
-Prepare one five-to-seven-minute demonstration. Show the purpose, the model, one query, one operational decision, and one lesson learned. You may present directly from your notebook or code and results. A separate slide deck is optional.
+You will give one demonstration lasting five to seven minutes in your assigned slot. Choose a query that makes the purpose of the system easy to see. For the equipment tracker, overdue loans would let us explain the user, the relevant fields, and the result in one continuous example.
 
-Keep a saved-output fallback in case the connection fails, and identify it as a prior run if you use it. Never show live credentials or privileged keys. The goal is a focused explanation someone else can follow.
+Show enough of the model for that query to make sense. Then explain one operational decision and one lesson you learned while building or checking the system. Your notebook or code and results can be the presentation. Slides are optional.
 
-For review, submit reproducible files by default. A public GitHub repository is optional. Instructor access is an alternative only when specifically arranged. Do not invite someone to Atlas unless that method was requested and an account was provided. For Supabase Free, use the reproducible-files path; a paid read-only Dashboard invitation is not required.
+Keep a saved result available in case the cloud connection fails. If you use it, identify it as output from a previous run. Before presenting, check that the screen and saved files contain no credentials.
 
-Brightspace gives you the exact date, review instructions, and your individual presentation slot. Only one demonstration is required. What is the one query you would choose to show, and what makes it useful to your audience?
+Submit reproducible files as the default review path. A public GitHub repository is optional. Instructor access to a cloud project requires a specific arrangement. Supabase Free users can use the reproducible-files path. Brightspace will tell you when to present and where to submit your package.
 
 ## Slide 12
 
-Here is where the hundred points are allocated. The data model is twenty-five, meaningful queries twenty, and operations and reliability twenty. Seed data and reproducibility are fifteen. The written explanation and presentation are ten each.
+The rubric gives the data model twenty-five points. Queries account for twenty, and operations and reliability account for another twenty. Seed data and reproducibility are fifteen. The written explanation and the presentation are ten each, for a total of one hundred.
 
-Notice that the rubric rewards a coherent, verifiable database project. Adding another product or a polished interface does not repair an incorrect query, an unexplained model, or missing recovery reasoning.
+Use those categories to decide what to fix next. Suppose your model and queries already work, but your recovery guide ends at the export command. You have a specific gap in the operations section. Writing the restore steps and expected checks would make that part of the package more complete.
 
-Look at your current work beside these six areas. Which unfinished item is most likely to prevent someone from understanding or verifying your system? Choose one concrete gap, such as a query with the wrong result, an index without a workload explanation, or a guide that stops after exporting data. Let's hear how you would check that the gap has been resolved.
+Suppose instead that your query counts every joined row as a separate loan and produces an inflated total. Correcting that result would improve the query evidence and the explanation built on it. Dependencies matter when you choose the next task.
+
+Look at your current package and identify the unfinished item that most affects someone's ability to understand or reproduce it. What would you need to see to know that item is complete?
 
 ## Slide 13
 
-Before we move into the incident lesson, make your next step specific. What can someone verify in your project today? What is the highest-risk unfinished item, and what action would move it forward?
+Take a moment to write down your next project task. Make it an action you can check. For example, you might rerun the overdue-loan query against three known records, add the exact query to an index explanation, or finish the restore verification checklist.
 
-Week fourteen focuses on the index, access, recovery, and reliability work. Continue in the same project package. The checkpoints are practice toward this assignment, not extra deliverables with different requirements.
+Week fourteen's project work focuses on the index, access, recovery, and reliability requirements. Continue in the same package you have already started. The checkpoints help you finish the final assignment and create no additional project deliverables.
 
-If anything about the scope, submission, or demonstration is still unclear, this is a good moment to settle it. Then we will use an incident to examine a reliability problem that gives those operational choices a concrete setting.
+We are about to examine a case where a valid source update exists but the user still sees an old value. That gives the reliability discussion a specific problem to work with. As we follow it, consider whether your own project keeps copies of data and how you would decide which record to trust if those copies disagreed.
 
 ## Slide 14
 
-Now we move from the project walkthrough to a reliability incident. In the supplied case, PostgreSQL owns ticket status and MongoDB serves a resident view. The staff dashboard says resolved, while the resident page still says open. That is the architecture we will reason about.
+Here is the situation. A staff member resolves a support ticket. The staff dashboard shows the new status, but the resident's page continues to show open. Both screens can be working correctly at the level of reading their own database. The problem lies in how the update travels between those databases.
 
-Our executable lab uses your existing Atlas Free cluster. We give separate MongoDB collections the roles of source tickets, outgoing events, resident view, and rebuild candidate. Colab sends real commands through PyMongo. We are not connecting to PostgreSQL in this lab, and we are not running two live database engines.
+In the written case, PostgreSQL accepts changes to ticket status. MongoDB holds a copy arranged for the resident page. We will trace a particular accepted update from the source to that copy.
 
-That distinction lets us test real transactions and real atomic document updates without pretending that one Atlas transaction spans the two systems in the paper case. Today we connect and record source changes with their events. Next class we deliver events to the resident collection, check the version rule, and reconcile the stored documents.
+For the executable exercise, we use four real collections in your existing Atlas Free cluster. They take the roles of source tickets, an outbox of recorded events, the resident view, and a separate rebuild candidate. PyMongo sends the commands from Colab to Atlas.
+
+That classroom arrangement lets us inspect transactions and document updates directly. All four collections live in one cluster. The separate PostgreSQL system and messaging service belong to the written architecture case. Keep those two settings in mind as we compare the incident evidence with the operations we run ourselves.
 
 ## Slide 15
 
-Three terms on this table, and the whole week leans on them.
+When two records disagree, we need to know which system has the authority to accept the fact. In this application, the staff action changes the authoritative ticket in PostgreSQL. If that accepted update says resolved, a stale resident page should be brought forward to match it.
 
-The authoritative ticket is the record whose accepted update establishes the fact. When staff resolve a ticket, that update lands in PostgreSQL, so the PostgreSQL row is the authority for status. Now read the box at the bottom. This is a design choice. Choose a model that fits the access pattern. We decided it, and we wrote it down.
+The resident projection is a derived document arranged for the page's read. Keeping a convenient copy can make that read straightforward, but every accepted source change then creates work for the process maintaining the copy. If that process stops, the old document can remain readable for a long time.
 
-The resident projection is a derived copy, shaped for one particular read. The resident page wants one compact document with the ticket details and the latest status. That makes the read simple. The price is that somebody has to keep the copy up to date. And here is why that matters: a copy that silently stops updating does not look broken. It looks current. That is exactly what our resident is seeing.
+We attach a source version to the copied status. For ticket one thousand eight, version seventeen follows version sixteen. That gives the consumer something concrete to compare when messages arrive in a surprising order. It also helps us describe how far the resident copy has progressed.
 
-The source version is the third row. It identifies the accepted order of updates for one ticket. Version 17 follows version 16. Use the ticket version because messages can arrive out of order.
+Ownership is a decision made for this application. PostgreSQL does not inherently own every fact, and MongoDB can hold authoritative data in another design. Here, naming the owner tells us which direction a repair should copy.
 
-Why name an owner for each fact? Because during a repair you need to know which way to copy. If you copy in the wrong direction, the stale display value quietly becomes the new truth.
-
-There is an optional ninety-second ownership video on slide forty-six. If we use it, we will return to slide sixteen to examine the two writes. You can also watch it later from the weekly materials.
+The ownership video on slide forty-nine illustrates this relationship. After it, we return to slide sixteen.
 
 ## Slide 16
 
-Let's look at the most obvious way to keep two stores in sync, and why it breaks. Read the table from top to bottom.
+Suppose the application handles the staff's request with two ordinary writes. First it commits resolved, version seventeen, in PostgreSQL. Then it sends the new status to MongoDB. There is a moment between those steps when only the source has changed.
 
-The application commits the staff update in PostgreSQL. The source now says resolved, version 17. Then it sends the update to MongoDB, and the connection fails or the client times out. So the application returns an error to the browser. But look at the third row. The committed PostgreSQL update still exists. An error message to the browser does not travel back in time and undo a commit.
+Now let the second request time out. The application may show an error, but the earlier PostgreSQL commit still exists. The source accepted the staff's change. Returning an error to the browser does not undo that committed transaction.
 
-Why can't one transaction cover both? Because a PostgreSQL transaction coordinates PostgreSQL statements. A network call to MongoDB does not join that transaction just because the two lines sit next to each other in your Python. And the box at the bottom says flipping the order does not help. Write MongoDB first, and now the copy can change while the source never does. Same problem, other side.
+Reversing the order creates a different partial result. If the MongoDB write succeeds and the PostgreSQL write fails, the resident copy can show a change the authoritative source never accepted. Putting the two calls next to each other in Python does not give them a shared transaction.
 
-There are several real answers to this: distributed transactions, compensating operations, or simply accepting an asynchronous copy. Each one has costs. We are going to use a transactional outbox, because it builds on a local transaction you already understand.
-
-Before we get there, hold on to the failure model. The source committed. The second write is uncertain. Blindly retrying both writes could repeat an effect.
+We need to account for that gap in the design. In this lesson, we will commit the source update together with a record of the work that still needs delivery. That record gives a later process something durable to retry. Before we examine it, we need to be precise about what a timeout actually tells the client.
 
 ## Slide 17
 
-A timeout describes what the client observed, rather than the final stored state.
+A timeout means the client reached its deadline without receiving the expected reply. Two different remote outcomes can produce that observation.
 
-A timeout is something the client observed. It means the client did not get a reply before its deadline. That is all it means. Look at the two rows. In the first, the request never reached the server, so nothing was written. In the second, the server applied the write and the reply got lost on the way back. Now look at the right-hand column. The client sees exactly the same thing in both cases: no reply before the timeout. Two different histories, one identical error.
+In one case, the request never reaches the database. Nothing changes. In another, the database applies the write, but the reply gets lost or delayed. The client sees a timeout in both cases, so the error alone cannot distinguish them.
 
-So a timeout cannot tell you the stored outcome. That is why the box at the bottom says read the relevant record and correlate the event ID. In our supplied incident, a later MongoDB read still shows version 16 while the source is at 17. That later read is what establishes that the projection is behind. The timeout alone was much weaker evidence.
+That uncertainty matters when we retry. If the first attempt already set the status to resolved, repeating the same assignment may leave the status unchanged. If the request added one to a counter, repeating it may add a second time. We have to understand the operation's effect before choosing a retry policy.
 
-The second line in the box is the design lesson. A retry has to be safe even if the first attempt already applied. Setting a field to a value can be safe to repeat, as long as there is an ordering rule. Adding one to a counter is not, because you get two increments. Keep that difference in mind, because it comes back on slide 24.
+In our supplied incident, we have stronger evidence than the timeout. A later read of the resident document still shows open at version sixteen while the source says resolved at seventeen. That read establishes the disagreement at the time of observation. We can also follow the event's identity through the consumer log to see which piece of work the retry refers to.
 
 ## Slide 18
 
-Three fields, three different questions. Look at the Example column.
+These fields let us follow the same work across several records. Ticket ID one thousand eight identifies the business ticket. We expect to find it in the source, in the event, and in the resident document. That lets us line the records up for comparison.
 
-ticket_id, 1008, answers the question: which business ticket? The same 1008 should appear in the source row, the event, the consumer log, and the resident document. That shared ID is what lets us line the records up. But matching IDs only tell you the records are about the same ticket. They do not tell you the records agree.
+The event ID identifies a particular accepted change. In this example, event one thousand eight, seventeen describes the move to version seventeen. If a delivery attempt fails and the system tries again, it should keep that event identity. Otherwise, three attempts could look like three different accepted changes.
 
-event_id, evt-1008-17, answers: which recorded change? Preserve the event ID across retries. That is how we connect three delivery attempts to the one piece of work they represent.
+The source version tells us the accepted order within this ticket's history. Eighteen comes after seventeen for ticket one thousand eight. Ticket one thousand nine has its own sequence, so comparing those tickets' version numbers would not tell us which changed more recently in real time.
 
-source_version, 17, answers: where does this change sit in this ticket's order? Read the box at the bottom. Version 18 of ticket 1008 follows version 17 of that ticket. It says nothing about any other ticket, and nothing about wall-clock time.
-
-A quick note on the numbers. Tickets 1008, 1009, and 1010 in this week's notebook are synthetic. These examples use their own Metro Support fixture. Read the status in the example before predicting the outcome.
-
-We also assume one authoritative version sequence per ticket. Coordinate versions among writers so the consumer can compare them reliably.
+For our code, the ticket ID is an integer, the event ID is a string, and the version is an integer. The complete data reference shows the records and field names. The fixture uses synthetic tickets and a single authoritative version sequence for each ticket.
 
 ## Slide 19
 
-Here is the pattern we are going to use. Read the diagram from left to right.
+The outbox gives us a place to record the change that still needs to reach another system. In the written architecture, it is a table beside the authoritative tickets in PostgreSQL. One transaction changes the ticket and inserts its event into that table.
 
-On the left is PostgreSQL with two things in one transaction: the ticket update and a row in an outbox table. The outbox is just an ordinary table for outgoing work. Because both changes are in one transaction, they commit together or not at all. That closes the gap from slide 16. We can no longer end up with the status changed and no record that anybody needs to be told.
+If the transaction aborts, neither change becomes committed. If it commits, the accepted ticket update has a corresponding event ready for later delivery. That is the boundary we will test in Atlas using source and outbox collections.
 
-After the commit, the relay reads pending events and publishes them. The consumer receives them and makes a version-checked write to MongoDB, the read projection on the right. Relay and consumer are responsibilities. In a small system, one process might do both jobs.
+A relay then reads pending work and publishes it. A consumer receives the event and updates the resident projection. Those later actions can fail independently. For example, a relay might publish successfully and stop before recording that success. When it resumes, it may publish the same event again. The consumer therefore needs a safe way to handle repeated deliveries.
 
-The line at the bottom defines what this pattern guarantees. The outbox closes the gap between the source update and the event. Delivery, retries, lag, and reconciliation still remain. Every arrow after the first box crosses a failure boundary. A relay can publish an event and crash before it records that it did, so on restart it publishes again. A consumer can apply a change and lose its acknowledgment. Duplicates are normal.
-
-So the outbox gives us one atomic boundary followed by retryable delivery. It does not give us exactly-once behavior anywhere downstream.
-
-The optional one-minute-forty-two-second video on slide forty-six follows the outbox and previews the version guard we will study on day two. After it, we return to slide twenty for the Atlas transaction demonstration.
+The outbox preserves the connection between accepting the source change and recording its outgoing work. We still need to monitor delivery and deal with delays or duplicates afterward. The optional video on slide forty-nine follows that path and previews the version guard. Then we return to slide twenty for the transaction itself.
 
 ## Slide 20
 
-Open Notebook zero eight from the weekly page. Reuse the Atlas Free cluster you used in Week thirteen. Start with Setup A, then read Setup B before connecting. The database name must be one your database user can read and write. Keep the generated lab prefix: it gives this notebook its own four practice collections.
+Open Notebook zero eight from the weekly materials. We will use your existing Atlas Free cluster and a database your database user may read and write. Setup creates a random prefix for this run's four practice collections. Keep the collection names it prints so you can find the same data in Atlas Data Explorer.
 
-Setup B displays the current Colab runtime IP. That is the machine connecting to Atlas, which may differ from your laptop. Add the exact displayed address in Atlas Network Access and wait for the rule to become Active. A restarted runtime can have a different address. Then run Setup C and supply the driver URI through the hidden prompt or the configured Colab secret. The cell keeps TLS certificate checks enabled.
+Setup A prepares PyMongo in the notebook runtime. Setup B shows that runtime's public IP address. When Colab runs the code on Google's machine, that machine sends the database request. Add its displayed address as an exact slash-thirty-two rule in Atlas Network Access, and wait until the rule is Active. The address can change when the runtime changes.
 
-Wait for the connection and permission checks to succeed before running Cell zero one. A ping alone does not establish permission to write these collections. If setup fails, use its safe diagnostic category to fix the connection. Do not paste the URI into a response or screenshot.
+Setup C takes the driver URI through a hidden prompt or configured secret and checks the connection and database access. Keep the URI out of notebook text and screenshots. If the check fails, follow the safe diagnostic category before continuing.
 
-Cell zero one resets only the four collections named for this notebook. The source begins with tickets one thousand eight, nine, and ten. Read the complete data reference and the documents the cell returns. The source and outbox collections are where we will test the transaction. The resident and candidate collections are also real Atlas collections, not Python substitutes.
+Cell zero one creates the starting documents. Read them before running the transaction. We need ticket one thousand eight at open, version sixteen, and an empty outbox so that the next result has a clear starting point.
+
+The table shows all three starting source documents. In this fixture, underscore ID equals ticket ID. The status is a string, and the source version is an integer. The resident collection initially holds only ticket one thousand eight at open, sixteen. The outbox and candidate begin empty. Those are all the records needed for the first transaction.
 
 ## Slide 21
 
-Cell zero two starts a session and then a transaction. A session gives the driver a context for related operations. The transaction is the unit that commits or aborts together. Every operation that belongs to it must receive the same session argument.
+Follow the indentation in this cell. We start a session, then start a transaction within that session. The update receives the same session argument, which makes it part of that transaction.
 
-Read the update. The filter selects ticket one thousand eight at source version sixteen. Dollar set requests resolved at version seventeen. Then the cell deliberately raises an exception before inserting an event. The exception exits the transaction block, so the transaction aborts before the lesson catches that deliberate interruption. The full notebook distinguishes that fixed lesson error from other failures.
+The filter asks for ticket one thousand eight at version sixteen. The requested change would set its status to resolved and its version to seventeen. Then the code deliberately raises PlannedAbort before inserting an outbox event. As execution leaves the transaction block with that exception, the transaction aborts.
 
-Now inspect the fresh reads from Atlas. After a fresh Cell zero one, we expect open at version sixteen and zero outbox documents. Those reads tell us the stored outcome. If you get a network or permission failure, stop there and diagnose it. That is not evidence of a successful rollback.
+We catch that particular lesson exception outside the transaction block. That placement matters because the transaction must first see the failure. Afterward, fresh reads from Atlas show the stored outcome. Starting from Cell zero one, we should still find open, version sixteen, with zero outbox documents.
 
-This transaction runs on the single Atlas cluster. It demonstrates the same all-or-nothing source boundary used in an outbox design, while the paper incident uses PostgreSQL for that role.
+The update call ran, but its tentative change never became a committed source update. This is the behavior we need when accepting a ticket change and recording its event form one unit of work. A network or permission error is a different failure and needs diagnosis. Use the fresh reads to verify the planned rollback before moving on.
 
 ## Slide 22
 
-Cell zero three performs the successful version of that operation. The filter requires ticket one thousand eight at version sixteen. The update sets resolved and version seventeen. Matched count tells us whether that expected state actually matched a document.
+Now we allow the same transaction to finish. The callback first asks to update ticket one thousand eight from version sixteen to seventeen. Matched count tells us whether a document met that expected-state filter.
 
-When one document matches, the callback inserts the corresponding event into the outbox using the same session. That event contains its own identity, the ticket identity, the complete status, and source version seventeen. The event and source update belong to one Atlas transaction.
+If one document matched, we insert event one thousand eight, seventeen into the outbox using the same session. Its payload contains the ticket ID, resolved status, and source version seventeen. The event's own ID distinguishes this accepted change from later changes to the same ticket.
 
-The complete cell uses with transaction, which can retry the transaction callback after certain transient failures. Keep external effects out of that callback. Sending an email or printing a success claim inside it could happen more than once. The database operations are the work we want the transaction to retry together.
+The call to with_transaction manages the transaction and may retry its callback after certain transient failures. For that reason, the callback here performs the database work that belongs together. An external action such as sending an email would need its own handling because the callback could execute more than once.
 
-After the transaction returns, read the ticket and outbox from Atlas. We expect resolved at seventeen and one recorded event. Rerunning the cell after a successful commit finds no ticket at the expected older version. Read the existing state rather than forcing the version backward. An event-insert failure must not leave a committed source update on its own.
+After the transaction returns, read both collections. The expected pair is resolved at seventeen in the source and one event in the outbox. On a repeat run after success, the source no longer matches version sixteen, so this callback has no new change to accept. That expected-state condition keeps the rerun from creating another version-seventeen update.
 
 ## Slide 23
 
-Read this table as a set of predictions to check against Atlas. After Cell zero one, ticket one thousand eight is open at sixteen and the outbox is empty. Cell zero two aborts, leaving that state unchanged. Cell zero three commits resolved at seventeen and one event. Cell zero four accepts a later close operation at eighteen and records its event, so the outbox contains two documents.
+This table follows ticket one thousand eight through four stages. Cell zero one gives it the initial open status at version sixteen. Cell zero two interrupts the transaction, so the source and outbox stay in that initial state. Cell zero three accepts resolved at seventeen and records its event. Cell zero four accepts a later closed status at eighteen and records a second event.
 
-Keep the two stories separate. The supplied paper incident observes version seventeen. The Atlas exercise continues to a later accepted version eighteen. They do not conflict.
+The source is now at eighteen, but we have not delivered those events to the resident collection yet. The outbox contains work that a consumer still needs to apply. Our notebook makes that delivery explicit in Cell zero five, so we can choose the arrival order and inspect the stored document after each attempt.
 
-The source transaction records outgoing work. It does not by itself deliver that work to the resident collection. Our notebook has no background relay or message broker. In the next class, Cell zero five explicitly performs the delivery writes through PyMongo, and we will read the resident document after each attempt.
+The paper incident captures an earlier observation at version seventeen. The notebook continues the same kind of story to a later accepted version eighteen.
 
-Before we finish, explain what the transaction committed and what still needs to happen. Next class starts with delivery and version checks. Start the next class with a fresh notebook run. Its collection names will be new, and its runtime IP may have changed. Run Setup A and Setup B, ensure the displayed address is allowed in Atlas, and wait for that rule to become Active. Then you will run Setup C and run Cells zero one through zero four again. Those cells rebuild the same starting documents.
+If you return in a new runtime, rerun Setup A through C and Cells zero one through zero four. The new runtime uses new collection names and may have a different IP address. Those setup steps reproduce the starting state needed for the delivery experiment.
 
 ## Slide 24
 
-Welcome back. Day two begins with forty minutes of lesson time. The first ten minutes reconnect the notebook, and the next thirty cover delivery, version checks, and reconciliation. After that, you will have twenty minutes for the individual experiment and one Brightspace text response, thirty-five minutes to work on your own final project, and five minutes to wrap up.
+For the first half of today's class, I will explain and demonstrate the connections and incident operations. Then you will complete the two small labs yourselves. We will finish with a short project clinic and an exit check.
 
-Begin with a fresh notebook run and new collection names. The runtime IP may have changed, so check the address displayed by Setup B. Open your saved notebook and run Setup A. Run Setup B, then add the runtime IP address it shows, with slash thirty-two, in Atlas Network Access, and wait until the rule shows Active. Run Setup C, and then run Cells zero one through zero four again. They rebuild the same starting documents. Your day one collections stay in Atlas under their old names, so leave them alone. The optional cleanup removes only the four collections from today's run. Cell zero five uses this run's collection handles, so run Cells zero one through zero four first to populate those collections.
+Begin with the machines involved. Your browser displays the notebook. Colab's runtime executes the Python code on a Google computer. PyMongo is the library that sends database commands from that runtime. Atlas runs the MongoDB server that stores the documents.
 
-Last class we saw that the source change and its outbox event can commit together. That does not tell us that the resident copy has applied the event. Today we examine what happens when delivery repeats or arrives out of order.
+Installing PyMongo equips Python to communicate with MongoDB. It does not install a MongoDB server in the notebook. Similarly, Colab's Connect button starts or attaches the Python runtime. The database connection happens when our code contacts Atlas.
 
-The table separates repeat safety from ordering.
+A notebook on your laptop could contact the same Atlas cluster. In that case, Atlas would see requests from your laptop's network. In Colab, it needs to allow the runtime's address. Localhost always refers to the machine running the code, so localhost inside Colab would refer to Google's runtime.
 
-Idempotency means doing an operation twice has the same final effect as doing it once. First row: set status to resolved, twice. You still have resolved. That is idempotent. Second row: add one to a counter, twice. Delivering the same increment twice increases the counter twice. Not idempotent. That is why retries are dangerous for some operations and harmless for others.
-
-The third row introduces an older event arriving late. Set an older status after a newer one. Say the ticket is closed, and then an old event arrives that says set it to open. Setting open is perfectly repeat-safe. Do it ten times and you still have open. But it replaced a newer accepted state with an older one. The resident's ticket just went backwards. Check the final state as well as its stability on reruns.
-
-That is why the box says a retry-safe state assignment still needs an ordering rule. Our events are complete-state events. Each one carries the full status at a version assigned by the source, and the consumer only accepts a version newer than the one it holds. Duplicates and old events become no-ops.
-
-That rule rests on assumptions: one ticket, one authoritative version sequence, and payloads that carry the whole status. Report the evidence from this system.
+There are also two kinds of account here. Your Atlas website account manages the project. The database username and password let PyMongo authenticate to MongoDB. Keep that distinction in mind as we go through the setup.
 
 ## Slide 25
 
-This is the core of Cell zero five. The query begins with the document ID. When the guard is enabled, we add a source version condition: the stored version must be less than the incoming event's version. Then update one sends that filter and a dollar set update to Atlas.
+Keep Atlas and the connection notebook open in separate tabs. First, find your existing Free cluster and make sure it is available. Reuse the database user and authorized practice database from Week thirteen, normally cst4714_week13.
 
-Atlas evaluates the condition and changes the document atomically. We do not read a version into Python and then make a separate decision that another writer could invalidate before our write. Python dictionaries here describe the query and update. The database document itself lives in the resident collection on Atlas.
+In the notebook, Cell one prepares Python. Cell two displays the current runtime's public IP with slash thirty-two. Copy that address into the Atlas project's IP Access List and wait for Active. Slash thirty-two allows that single IPv4 address. The Add Current IP button on the Atlas webpage can identify your laptop's network, so use the address printed by the notebook for this Colab connection.
 
-The result object gives us matched count and modified count. The next command, find one, makes a fresh read so we can inspect the stored status and version. Read both pieces of evidence. A zero match needs interpretation, which we will return to shortly.
+Now choose Connect, then Drivers on the cluster, select Python, and copy the connection string beginning mongodb plus srv. Keep username or password placeholders in place. Cell three accepts the URI in a hidden prompt and asks privately for the missing database credentials. It handles special characters for those prompted values.
 
-Each run of Cell zero five resets this notebook's practice resident document to open at sixteen, then processes the delivery list in its written order. That gives us the same starting state for the guarded and unguarded comparisons. With the guard disabled, only the version condition disappears. The writes still go to real Atlas.
+Check DATABASE_NAME, then run the connection cell. The code authenticates, asks the server to respond, and lists collections in the selected database. The next slide shows exactly what successful output looks like. If a step fails, use the safe diagnostic label so we can work on the relevant part of the connection.
 
 ## Slide 26
 
-Let's predict the default list, then compare these rows with the fresh Atlas reads after each delivery. We start at open, version 16.
+A successful connection check prints these four lines. Server ping tells us that the server responded. The database check calls list_collection_names using the configured database user, so it checks access to that database. An empty collection list can still be a successful result. This notebook does not print collection names and does not change any records. It also does not test write permission.
 
-First delivery: version 17. It is newer than 16, so it applies. Stored state: resolved, 17. Second delivery: 17 again, the same event redelivered. 17 is not newer than 17, so the guard ignores the duplicate. Still resolved, 17. Third: version 16, arriving late. It carries the old open status, but 16 is older than 17, so it is ignored. Still resolved, 17. Fourth: version 18, closed. Newer, so it applies. Closed, 18.
+When it is your turn, submit a screenshot of this output or paste the four lines after your own successful run. Add three short sentences. Explain where Python runs and where MongoDB runs. Explain why Atlas needs the Colab runtime's IP rule. In the third sentence, explain what the ping and database checks establish and name one thing they have not tested. About sixty to one hundred words is enough for that explanation.
 
-Look at the right-hand column. Each row shows the stored state after one delivery. That is why a line about an old event is followed by the newer state. The handler decided to leave things alone.
-
-Now here is a subtle trap. Suppose the guard were off. With this order, the late 16 would knock the ticket back to open for a moment, and then 18 would arrive last and set it to closed. The final line would look perfect. The ending value hides the mistake in the middle. A resident who loaded the page at the wrong second would have seen open.
-
-That is why your experiment moves the old event to the very end. A correct final value under one lucky arrival order proves much less than testing what happens when the order changes.
+If your cell reports an error, share only its safe label, class, and code. Authentication points us toward the database credentials. Permission points us toward the selected database and role. Network or DNS labels lead to the current runtime rule, cluster, and hostname. Keep the URI and password out of the submission. We will complete this connection lab after the instructor demonstration.
 
 ## Slide 27
 
-Let's predict this sequence before we edit anything. Cell zero five updates a real Atlas resident document using complete-state events. Here the order is seventeen, seventeen again, eighteen, and sixteen late.
+We have seen how the connection check works. Now I will use Notebook zero eight for the incident demonstration. It has its own setup and practice collections. Setup A through C and Cells zero one through zero four prepare the source and recorded events. Watch the output first. You will make the small delivery edits during the individual lab.
 
-With the version guard enabled, what should happen to the second seventeen and the late sixteen? Neither is newer than the state already stored, so the stored document should end closed at version eighteen. With the guard disabled, the last delivery wins and should put it back to open at sixteen.
+Our first delivery question is what happens when an operation repeats. Setting status to resolved twice leaves the same status as setting it once. We call that effect idempotent. Adding one to a counter twice gives a larger result than adding it once, so a duplicate delivery would matter.
 
-This illustrates the stale-write bug. Each event contains a complete status, and each ticket has one source version sequence. A series of increments would need a different policy. Keep the notebook unchanged during this explanation; you will make and test the small edit in the individual lab on slide thirty-six.
+Now consider order. Suppose the resident document already says closed at version eighteen. An old event arrives carrying open at version sixteen. Setting open repeatedly would be stable, yet that assignment would replace a newer accepted status with an older one.
+
+That example explains why repeat safety alone is insufficient for our status copy. We also compare versions. Each event carries the complete status for its ticket at a source-assigned version. The consumer should apply it only when that version is newer than the version already stored.
 
 ## Slide 28
 
-This slide marks the edge of the technique, and it is worth understanding, because it is where the simple guard stops working.
+Start with the first dictionary. It identifies the resident document by its ID. When ENFORCE_VERSION is True, the next line adds a second condition: the stored source version must be less than the incoming event's version. Both conditions must match.
 
-Look at the first row. The event means: the current total is 3. That is a complete state. If version 18 arrives before 17, that is fine. 18 says the total is 3, it is authoritative and complete, so it can replace the older state, and ignoring 17 afterward loses nothing.
+Suppose the resident currently holds version sixteen and the incoming event carries seventeen. Sixteen is less than seventeen, so Atlas can apply the update. Dollar set assigns the incoming status and version together and records the event ID. If the same event arrives again, seventeen is no longer less than seventeen, so the filter matches nothing.
 
-Second row. The event means: add 2, after an earlier add 1. A delta describes a change to the current state. Now suppose 18, add 2, arrives first, and then we ignore 17, add 1, because it is older. We just lost the 1. The total is wrong, and no version number can bring back an effect we chose not to apply.
+These are Python dictionaries because we are writing Python code through PyMongo. They describe the filter and update sent to MongoDB. The resident document itself is stored in Atlas.
 
-So delta events need a different policy. You might replay a complete ordered history, or notice a missing version and wait for it, or rebuild from an authoritative total. Which one is right depends on the operation.
-
-Read the bottom box. The lab uses complete-state events. The delta case is an optional extension, and it is in the README if you want to try it. It is ungraded and adds no submission.
-
-This is good interview reasoning, by the way. You can say where your technique works and where it does not. The guard fits complete ticket status. An inventory stream of increments needs additional handling.
+After update_one, the code prints matched and modified counts, then calls find_one to read the stored document. That fresh read shows what a later reader can retrieve. Each run of this exercise resets the practice resident document to open at sixteen before delivering the list. That reset lets us compare different guard settings from the same starting state.
 
 ## Slide 29
 
-This is the same PyMongo operation from Cell zero five with the incoming version written explicitly as eighteen. The first dictionary is the filter. Underscore id selects ticket one thousand eight, and dollar lt means the stored source version must be less than eighteen.
+Let's follow every delivery in the default order. We begin at open, version sixteen. The first event carries resolved at seventeen. It is newer, so the stored document becomes resolved at seventeen.
 
-The second dictionary describes the update. Dollar set assigns closed, source version eighteen, and the identity of the event that supplied that state. This command changes the real Atlas resident collection. The printed matched and modified counts describe the write, and find one reads the document afterward.
+The second event is the same seventeen again. The current version already equals seventeen, so the guarded filter matches nothing. The following read still shows resolved at seventeen. Next, the old sixteen arrives. Its payload says open, but the stored seventeen is newer, so the document again stays unchanged. Finally, eighteen arrives and advances the resident to closed at eighteen.
 
-The condition and change form one atomic document operation. If a newer version has already landed, an older version's filter no longer matches. That prevents the late write from lowering the stored version under our event assumptions.
+Now imagine running that same order with the guard disabled. The old sixteen would temporarily set the resident back to open. The final eighteen would then set it to closed again. If we looked only at the final line, we could miss the incorrect intermediate state.
 
-The scope is one document. This command does not coordinate a PostgreSQL database or acknowledge a message broker. Notice that upsert is absent. The notebook initializes the practice resident document explicitly. The next slide explains why a version-filtered upsert would need more care.
+That is why the notebook prints a read after every delivery. A resident could load the page between those writes and see the regression. In the individual experiment, you will move sixteen to the end. That arrival order makes the stale write visible in the final result as well.
 
 ## Slide 30
 
-Suppose the command from the last slide comes back with a matched count of zero. What does that mean? Nothing matched the filter. Inspect the filter and the current stored document to find the cause. Look at the three rows.
+Here the order is seventeen, seventeen again, eighteen, then sixteen. The event payloads are unchanged. We are changing when the older event reaches the consumer.
 
-First row: the document is already at version 18 or newer. The less-than-18 filter fails. That is the normal, healthy case. A duplicate or stale event has nothing newer to apply, so ignoring it is correct.
+With the guard enabled, the first seventeen applies. The repeated seventeen has no newer state to offer. Eighteen then advances the resident to closed. When sixteen arrives last, its filter asks whether the stored eighteen is less than sixteen. That condition is false, so the resident remains closed at eighteen.
 
-Second row: the document is absent. There is nothing to update. If you treat that like the first row, the resident record just stays missing. You need an initialization policy, ideally built from a verified complete source state.
+Disable the guard, and every event can assign its status to this ticket. The final sixteen then leaves the resident at open, version sixteen, even though the source has accepted eighteen. That final read exposes the stale-write bug.
 
-Third row: version 18 with the wrong status. The document claims to be current, but the value is wrong. The filter fails because the version is not older, so resending the event will never fix it. Only reconciliation, comparing values as well as versions, will find it.
-
-Now read the warning box. The tempting fix is to add upsert, so that any zero match inserts a fresh document. But if a newer document with the same underscore id already exists, it fails the version filter, the upsert tries to insert, and that insert collides with the existing underscore id.
-
-So three different states need three different decisions. One retry option cannot stand in for all of them.
+Notice what decides recency here: the source version. We have not defined closed as a permanently higher status than open. If the source legitimately accepted a reopening at version nineteen, the same guard would allow it. We follow the accepted history for this ticket rather than ranking status words. When you make the edit in the lab, keep the payloads intact so that arrival order and the guard are the only experimental changes.
 
 ## Slide 31
 
-We now return to the supplied architecture incident. This timeline describes PostgreSQL and MongoDB as separate systems. It is evidence provided with the lab, not a log produced by our one-cluster Atlas exercise.
+The event's meaning determines whether we can safely skip an earlier version. Our ticket events carry complete projected status. Closed at eighteen gives the consumer the status it should store at eighteen, even if seventeen has not arrived.
 
-At fourteen oh three and twelve seconds UTC, PostgreSQL commits resolved at version seventeen and records the event. One second later, the relay marks it published and the consumer records receipt. The consumer then times out while writing the projection and queues a retry. At fourteen oh four, the retry worker pauses because its database credential has expired. Five seconds later, a read still shows open at sixteen.
+Consider a different kind of event that says add two. That instruction depends on the existing total. Starting at zero, an earlier event adds one and a later event adds two. Applying both should produce three. If the later event arrives first and we use the version guard to discard the earlier one, we keep only the addition of two. We have lost an effect required for the correct total.
 
-Where did progress stop? The consumer received the event, and the retry path is now blocked. A timeout alone would not prove whether a write happened. The later read establishes that the resident projection is behind. We should inspect other queued work before deciding the incident affects only this ticket.
+An event saying the complete total is three has different semantics. It gives the consumer a value that already includes the earlier accepted changes. That is why a newer complete state can replace an older complete state in our example.
 
-The optional one-minute-twenty-four-second triage video on slide forty-six follows those boundaries. After it, return to slide thirty-two to discuss the proposed repair.
+For increments, a design needs a way to handle duplicate effects and missing or reordered changes. It might require ordered replay or reconstruction from authoritative state. The optional extension explores that difference. The required lab uses complete ticket-status events, so keep that assumption attached to your explanation of the guard.
 
 ## Slide 32
 
-So how do we fix it? Read the steps on the slide in order.
+This command writes the incoming version as eighteen so we can examine it closely. The first dictionary selects ticket one thousand eight only while its stored version is less than eighteen. The second dictionary sets closed, version eighteen, and the event identity in the same document operation.
 
-First, restore the consumer's approved access. The thing that cannot make progress is the retry worker with the expired credential, so that is what we fix, through the proper operational process, with only the narrow access this consumer needs. Then resume the recorded work through the normal version-checked handler. Then compare the resulting projection with the current source.
+Putting the comparison inside update_one matters when writers overlap. Suppose one worker is handling seventeen while another handles eighteen. If eighteen applies first, the older worker's filter will no longer match. If seventeen applies first, eighteen can still advance it. Under our complete-state and per-ticket version assumptions, neither order permits seventeen to overwrite an already stored eighteen.
 
-The bottom box gives the direction of the repair. Keep PostgreSQL's accepted status. You could make both screens agree instantly by setting the PostgreSQL ticket back to open. Agreement achieved. And you would have thrown away a staff member's valid, committed update. Repair the projection from its authoritative source. The authority stays the authority.
+A separate Python read followed by an unconditional write would leave a gap between the check and the change. Another worker could update the document during that gap. Here, MongoDB evaluates the filter as part of the atomic document update.
 
-Also, when you compare after the repair, the correct answer might be newer than 17. If another accepted update came in while the worker was paused, version 17 is no longer the target. Do not force the record back to the number in the incident report.
-
-Then go wider: inspect other queued tickets or consumer lag. The same expired credential probably affected more than the first complaint.
-
-In your write-up, this credential repair is a proposal. You did not perform it. What you actually ran is the Atlas notebook experiment. Keep those two clearly separate.
+The result counts describe the write attempt, and find_one reads the resulting record. This operation coordinates the fields of one MongoDB document. The source transaction and any messaging acknowledgment are separate operations. We initialize the practice document beforehand, so this command does not request an upsert.
 
 ## Slide 33
 
-Cell zero six reads the source and resident collections from Atlas. Python compares the returned records, but these are fresh database results. Count the documents first, then compare the IDs and the source-owned field values.
+A matched count of zero means no document satisfied the whole filter. To understand why, inspect the current document and the conditions we sent.
 
-After the repaired delivery run, both collections have three documents. The expected comparison still finds three discrepancies. Ticket one thousand nine is absent from the resident view. Ticket one thousand ten has the same version seven but the wrong status. Ticket nine thousand nine hundred ninety-nine appears in the resident view without an authoritative source ticket.
+If ticket one thousand eight already holds version eighteen or newer, rejecting an incoming eighteen is expected. Repeating it cannot advance the resident. If the document is absent, however, the same zero leaves a resident with no record at all. That case needs an explicit initialization procedure using a complete verified source state.
 
-Those failures explain why matching counts cannot establish agreement. One missing ID and one unexpected ID cancel numerically. An equal version also cannot prove the value is correct. Compare the fields that the source actually owns.
+There is a third possibility: the document claims version eighteen but contains the wrong status. The less-than condition rejects eighteen again, so ordinary redelivery cannot correct that corrupted value. We need to compare the actual source-owned fields, which we will do in reconciliation.
 
-If you leave Cell zero five in its broken state, ticket one thousand eight adds another mismatch. That makes four findings. Use your actual output to explain your current database state rather than copying a number from this slide.
+Adding upsert to the version-filtered operation does not resolve all these cases. An existing newer document can fail the version condition while still occupying the same unique ID. The attempted insertion can then collide with that ID.
+
+Treat zero as an observation to interpret. Check whether the record exists and whether its values agree with the source before deciding to ignore an event, initialize a record, or repair a mismatch.
 
 ## Slide 34
 
-Cell zero seven writes a separate candidate collection on Atlas. It first reads the source tickets and the current resident documents. Then it clears only this notebook's candidate collection and inserts the four source-owned fields of each ticket there. Finally, it makes new reads of the candidate and the source and compares their IDs and values.
+Return now to the supplied incident timeline. This evidence describes PostgreSQL and MongoDB as separate systems. At fourteen oh three and twelve seconds UTC, the source accepts resolved at seventeen and records the event. A second later, the relay marks it published and the consumer logs receipt.
 
-The expected output prints true for same IDs, true for same owned field values, and an empty list of remaining mismatches. That is evidence that this candidate matches the source-owned fields read for the exercise. It is stronger than comparing two Python variables immediately after assigning one to the other, because the cell reads the written database collection again.
+That receipt matters. It places this event inside the consumer's work, so we can investigate what happened after delivery. The projection write times out, and the consumer queues a retry. At fourteen oh four, the retry worker pauses because its database credential has expired.
 
-Look at the boundary: the cell also checks that the source did not change during the run and that the resident collection is unchanged. We have created and checked a candidate, not switched the resident page to it. A production cutover would also need a policy for writes arriving during the rebuild, fields owned elsewhere, and switching readers safely. The classroom exercise does not run that cutover.
+Five seconds later, a resident read still shows open at sixteen. That later read confirms the stale projection at the observed time. The timeout by itself left the stored outcome uncertain.
 
-After you finish the database work, Cell zero eight closes the client connection. Closing a client does not delete Atlas data. The separate optional cleanup step names the practice collections and requires confirmation.
+Our immediate obstacle is the paused retry worker's access. We also need to find out how much work accumulated while it could not proceed. Other tickets may depend on the same consumer. The timeline gives us a reason to inspect that queue rather than assuming the first reported ticket is the whole incident.
+
+The triage video on slide forty-nine follows these boundaries. It runs for one minute and twenty-four seconds. Afterward, we return to slide thirty-five to discuss the repair.
 
 ## Slide 35
 
-Netflix's 2019 DBLog account explains propagating committed database changes and combining log processing with chunks of a table dump. Keeping downstream stores current requires controlling the interaction between past snapshot rows and newer changes. We use a small classroom model to explore transaction boundaries and version checks. A platform engineer should identify the authoritative source, replay behavior, and reconciliation evidence before calling a derived view repaired.
+The first repair addresses the blocked worker. Restore its approved database access through the appropriate operational process, then let it resume the recorded work through the version-checked handler. That gives pending events a path to the resident collection again.
 
-For this class, connect the case to the experiment already on the screen. Use this case to interpret your own measurements. Keep classroom results separate from the company’s production system.
+Afterward, compare the projection with the current authoritative ticket. The word current matters. Our report observed seventeen, but staff may have accepted another change during the interruption. If the source has advanced to eighteen, repairing the resident to seventeen alone would still leave it behind.
+
+We preserve the staff's accepted source update. Changing PostgreSQL back to open would remove a valid change just to match an old display. The source record gives us the direction for bringing the resident copy forward.
+
+Then inspect other pending tickets and how long work has been waiting. A recovered worker can resume while a backlog still leaves some users with stale pages. Recovery needs evidence about that remaining work as well as this ticket.
+
+For the assignment, describe this credential repair as a proposal based on the supplied incident. Your direct experiment is the Atlas delivery test. We will use its broken and repaired reads to explain the version rule we actually exercised.
 
 ## Slide 36
 
-Now it is your turn. There are four steps on the slide.
+Cell zero six prepares several known problems so we can test a comparison. Ticket one thousand eight keeps the result of your delivery experiment. The cell deliberately leaves one thousand nine out of the resident collection, gives one thousand ten the wrong status, and adds ticket nine thousand nine hundred ninety-nine without a corresponding source ticket.
 
-In Cell zero five, find the deliveries line and move event underscore sixteen to the end, so the list reads event seventeen, event seventeen, event eighteen, event sixteen. Leave the event records themselves unchanged. Run it with ENFORCE_VERSION equal to True. You should end at closed, version 18.
+Count the documents. The source has three and the resident has three. The missing record and the unexpected record cancel in that count, which explains why the totals agree despite the problems.
 
-Then change it to False and rerun. Same events, same payloads. The only thing that changed is whether the consumer refuses a stale version. Look at the final status and version. This is the broken run, and you are watching the late event win.
+Now compare identities and values. One thousand nine is missing. One thousand ten says open at version seven while its source says resolved at seven. Even the version matches in that case, so we must compare status too. Nine thousand nine hundred ninety-nine has no source counterpart.
 
-Then restore True and rerun. That is your repaired run. Because the cell resets the projection each time, these runs are comparable. Each run starts from the same sample.
-
-Now read the bottom box. Write down the final status and version from the broken run and from the repaired run. Those observed values go into your Brightspace incident update. Record what you observed.
-
-If Python gives you a syntax error after the move, check the commas between the names and the closing square bracket of the list. You do not need to touch the loop or write a new function. The small edit is enough to expose the ordering problem. When you are done, use the reconciliation observations to help choose your broader check, then write the one incident response described on the next slide.
-
-The final state must come from the resident collection's fresh read. If Atlas is disconnected, reconnect and finish the experiment before reporting an observed result. Keep credentials out of the response.
+After a repaired delivery run, those are the three discrepancies. If one thousand eight still holds the broken result, it adds a fourth. Python performs the comparison on documents read from Atlas. We compare the business fields the source owns, status and source version. The resident's last-event metadata serves a different purpose and is not part of that business-state comparison.
 
 ## Slide 37
 
-Here is what you hand in. One Brightspace text response, and it is short.
+Cell zero seven builds a separate candidate collection. It reads the source tickets, takes their ID, ticket ID, status, and source version, then writes those fields into the candidate. The current resident collection stays available while we inspect the proposed replacement.
 
-Read the first box. Explain the user impact: what does the resident see, and why does it matter? Say where progress stopped in the supplied incident. Propose a repair that respects which system owns ticket status. Then include the final status and version you observed in your broken run and your repaired run. Record the values from your own notebook.
+Next, the cell reads the candidate back from Atlas and compares it with a fresh source read. Same IDs checks which tickets exist. Same owned field values checks their statuses and versions. An empty remaining-mismatches list means those comparisons found no differences in the exercise.
 
-Then name one broader check before closing the incident, such as other queued tickets or the consumer's lag, and say why that check follows from a paused worker. Choose a metric that helps explain the decision.
+The cell also compares the before and after source reads and checks that the resident collection is unchanged. Those observations describe this run. They give us a verified candidate without switching any reader to it.
 
-Write it for a colleague who needs to know what is affected and what happens next. A list of product names does not help them. A sentence like "the source accepted a newer status, and the consumer cannot advance the resident copy" does.
+In a production rebuild, we would also need a plan for new source changes arriving during the copy. We would need to preserve any fields another system owns and coordinate the point when readers begin using the replacement. Our small exercise stops before that cutover.
 
-Be precise about what kind of claim each sentence makes. The supplied record supports your diagnosis. Your fresh Atlas reads supply the broken and repaired results. Describe the proposed credential repair. Label your observations and proposals separately.
-
-Read the bottom box. Work individually. Submit one Brightspace text incident update. The notebook is your working material; no notebook link, notebook attachment, or separate timeline is required.
+When you finish, Cell zero eight closes the client connection. The Atlas documents remain stored for inspection. The optional cleanup separately names the four practice collections and asks for confirmation before removing them.
 
 ## Slide 38
 
-Now we move into the thirty-five-minute final-project operations clinic. Read the line in the middle. A useful query runs. The next task is to make its operation understandable.
+Netflix's DBLog article gives us a larger example of the same ordering concern. It describes capturing committed database changes and processing chunks of a table dump while changes continue to flow. A downstream copy may therefore receive information taken at different points in the source's history.
 
-Getting a query to return an answer is a real milestone. But a working database has to answer other questions too. Who is allowed to use this data? How does an important operation behave? What happens if we have to restore it? Today you take one of those questions for your own project and close it.
+Imagine a rebuild reading an older snapshot of a ticket while a newer status change is already on its way to the destination. If the older snapshot arrives last and replaces the newer value, the rebuild can move the destination backward. That is the kind of interaction the article's design has to control.
 
-Read the bottom box. Use the model, queries, and project guide you already have. The final-project assignment and its rubric are the requirements source. I am not adding a new project or another submission list. And a one-platform project, PostgreSQL only or MongoDB only, is still a completely valid choice.
+Our notebook isolates a much smaller problem so we can inspect every document and delivery. DBLog has its own mechanisms for coordinating logs and dumps. The useful connection is the need to explain which state is authoritative and how old snapshot data interacts with newer changes.
 
-Here is the method, and it is the same one we used on the incident. Name the fact or operation that matters. Find its current state. Pick a specific check. Say what the result supports. A missing permission test is a different gap from a broken query. A backup file is different from a restore you have actually checked.
-
-We will walk through access, indexes, recovery, and demonstration choices, and then you will work individually. You do not need a second database or a polished interface. You need a small system you can explain, limits included.
+When you read an engineering case like this, follow one record through the design. Ask what happens if its source changes during a rebuild and what evidence would show that the destination has caught up. Those questions connect a published system to the behavior you can already observe in our experiment.
 
 ## Slide 39
 
-First, access. An access test means something only if you know which identity ran it. Look at the table.
+Now work individually on the incident lab. The connection check and its three-sentence explanation were the separate Lab 2 activity. Here, you will produce the observations for the Lab 1 incident response.
 
-First row: the administrator reads a record. That establishes access for the administrator. Repeat the relevant operation as the application's intended reader to establish that identity's access.
+Find deliveries in Cell zero five. Move event sixteen to the end so that the list contains seventeen, seventeen again, eighteen, then sixteen. Keep the event documents unchanged. Run once with ENFORCE_VERSION set to True and inspect the final Atlas read.
 
-Second row: the intended reader reads an allowed record. Now you have shown the read path works for the identity that actually uses it. Third row: the intended reader attempts a forbidden write, and it is denied for the expected permission reason. That is the other half. You need both, the allow and the deny, the same idea from Week 6.
+Then set it to False and rerun. Record the final status and version from this broken run. Restore True and rerun again, recording the repaired result. Each run resets the practice resident document to the same starting state, which makes the comparison meaningful.
 
-The fourth row is a different thing. An invalid value fails a constraint. That is an integrity rule rejecting bad data. It says nothing about who may access the table. Both protections matter, but do not describe one as the other.
-
-Two platform notes. Test row-level security using an authenticated application user. In Atlas, the account that manages the project is not automatically the database user in your connection string.
-
-Read the bottom box. Use disposable project data, and keep passwords, connection strings, and privileged service keys out of the demo. Name the role, the action, and the result. Never the secret.
+If the edit creates a Python syntax error, check the commas and the list's closing square bracket. The loop and event payloads can stay as supplied. Once both runs complete, use the reconciliation example to choose a broader incident check and write the single response described on the next slide.
 
 ## Slide 40
 
-Next, indexes. Read the top line: an index decision begins with one query. Our example workload is finding a resident's recent open tickets. The filter fields and the sort order tell you what the database has to find and how it has to order it. An index name alone does not explain why the index helps.
+Submit one Brightspace text response for the incident lab. Start with the user impact: explain the disagreement between the staff's accepted change and what the resident sees. Use the supplied timeline to identify where progress stopped, then propose the repair.
 
-Look at the two columns. On the left is what you keep fixed: the filter, the sort, the dataset, the returned rows, the exact parameters, and the environment and how you measured. Keep these conditions the same for both measurements.
+Include the final status and version you observed with the guard disabled and after you restored it. Those values should come from your own final Atlas reads. Explain how the late event caused the difference. Then name one broader check you would make before closing the incident, such as other queued tickets or the age of pending work, and explain why it matters here.
 
-On the right is what you compare: the selected plan, how much work was examined, which index fields support the filter and the order, and any timing, with its limits. In PostgreSQL, tell the planner's estimates apart from the actual execution numbers. In MongoDB, tell documents returned apart from documents and keys examined.
+Keep the proposal and the observed experiment clear. We diagnosed the expired credential from the provided evidence. We directly tested the delivery behavior in our own practice collections.
 
-Read the bottom box. A small collection can legitimately use a scan. It is an observation to explain, and it is better than inventing a speedup. A single faster run is weak evidence, because caching changes timings.
-
-Also record the cost. Indexes occupy storage and require maintenance when their entries need to change. In the clinic, an easy improvement is adding the exact query, the observed plan, and one limitation to an index explanation you already have.
+This is individual work with one text submission. Your notebook is the working material. You do not need to attach it or create a separate timeline. For the separate connection lab, submit the safe success evidence and its three-sentence explanation.
 
 ## Slide 41
 
-Recovery next. Read the title: a restore test answers more than a backup command. A backup command tells you a file was created. Your plan should explain how to restore into an isolated target and check its contents. If you test that plan, record the actual result.
+Open your existing final-project package. We have now used a connection check to establish access and an incident experiment to examine stored results. Use that same habit of checking a specific operation when you choose today's project work.
 
-Look at the table. Use these checks in an isolated restore target. First, expected IDs and selected field values. That checks the data survived in the expected form. Remember slide 33: matching counts alone can hide missing and wrong records. Second, a familiar query returns its expected answer. That checks the restored data actually supports something the application does.
+If your main query already returns the expected answer, look at the operational requirements around it. Perhaps the index explanation needs its actual query and plan. Perhaps the recovery instructions describe an export but stop before restoring and verifying it. Choose the unfinished item that most limits the package's usefulness to another reader.
 
-Third, inspect indexes, constraints, and access. Read the bottom box: a CSV or JSON export alone does not recreate every database object. You do not get the indexes, validators, roles, or policies. If something needs a separate step to recreate, write that step in your project guide.
-
-If you test a restore, recording the command and elapsed time can help explain the result. That describes one run under those conditions. It is not a promise about every future recovery.
-
-Keep the restore isolated so the original data stays available while you inspect it. Use the recovery approach that fits your platform and artifact. Distinguish the steps you ran from the steps still in the plan. Today is a good day to turn one recovery claim into a checked result.
+The following slides offer examples for access, index choices, recovery, and the demonstration. Work in your existing notebook, code, or project guide. The final-project assignment remains the requirements source, and a project using only one platform remains a complete option. Today's clinic helps you finish that package and creates no additional submission.
 
 ## Slide 42
 
-If you have two stores, recovery needs an order, and the order comes from ownership. Read the first box.
+For an access check, begin by naming the identity that makes the request. An administrator's successful read establishes that the administrator can read. To examine the application's reader role, use that role to perform the intended read.
 
-For a rebuildable resident projection, like our MongoDB copy of PostgreSQL-owned status, the order is: restore the authoritative source in isolation, reconstruct the source-owned projection fields from it, compare IDs and values, and only then coordinate access. That is the same direction as Day 1's repair. Authority first, copy second.
+Then consider the boundary you want to enforce. If that reader should have no write permission, a write attempt on disposable project data should fail for the expected permission reason. A connection timeout would tell us something different, so inspect the failure category before calling it an access-control success.
 
-Now, why not just restore both dumps? Read the second box. Two dumps from different times do not automatically represent one application-consistent point. If the PostgreSQL dump was taken before a status update and the MongoDB dump after it, each file is fine on its own, and together they disagree.
+An integrity rule also has a different job. Rejecting an invalid due date or missing required field protects the data's form. Access control determines which identity may perform the operation.
 
-The box also says a MongoDB collection with independent historical facts needs its own recovery source. If MongoDB holds history or annotations that PostgreSQL never owned, rebuilding from the ticket table loses them. You cannot reconstruct what the source never had.
-
-So, for your project: you do not need to turn a one-database project into a two-database project. If you chose one platform, explain its recovery boundary. If you chose both, explain what each owns and how your recovery respects that split.
-
-The skill here is knowing which data can be rebuilt, which must be preserved independently, and what you check before users come back. More backup files do not replace that reasoning.
+For Atlas, distinguish the account used to manage the project from the database user in the driver connection. For Supabase row-level rules, use the intended authenticated application user. Keep credentials off the screen. In your guide, describe the identity, operation, and observed result in enough detail that someone can understand the boundary you checked.
 
 ## Slide 43
 
-Now the demonstration. The question is whether another person can follow it. Look at the table, Show on the left, Explain on the right.
+Choose the query before choosing the index. If the workload finds a resident's recent open tickets, identify the equality filters and requested ordering. Those operations explain what the database needs to locate and arrange.
 
-First, show one query with its input and result, and explain the question, what a returned row or document means, and the expected answer for your data. Show the result and explain how you checked it.
+Keep the query parameters and dataset fixed when comparing plans. Otherwise, a different result size can explain a difference you might mistakenly attribute to the index. Check that the query still returns the same records.
 
-Second, one operational decision. That could be an index comparison, an expected permission denial, or a separate restore check. Explain what you tested and what changed.
+In MongoDB, inspect the selected plan and distinguish returned documents from documents and index keys examined. In PostgreSQL, distinguish planner estimates from actual execution results when those results are available. Timing can be useful, but a single faster run may reflect caching or other conditions.
 
-Third, a lesson learned, which might be a failure or limitation and how you detected it. State the limitation alongside the conclusion it affects.
-
-Fourth, a saved result in case the cloud connection fails. Label when and where it ran. If the live connection breaks during your demo, you can show that result and say plainly that it is a prior run. It does not become a live result just because it sits next to the command.
-
-Read the bottom box. The notebook or script can be the presentation. A second slide deck is optional in the final-project assignment. Keep credentials off the screen and out of saved output.
-
-Show how you checked the result. If something breaks and you can diagnose it, show a previous checked result, and say what you would test next, that shows real command of your system.
+With a small class dataset, the database may choose a scan. Record that observation and explain the intended access pattern. Also acknowledge that an index uses storage and adds maintenance when indexed values change. A useful clinic improvement is to put the exact query, its observed plan, and the reason for your index together in the existing guide.
 
 ## Slide 44
 
-Here is what you do for the rest of class. There are three steps on the slide.
+If you test your recovery plan, restore into a separate target so you can inspect the result while keeping the original available. Begin with records you understand. Check their IDs and selected values, then rerun a familiar query whose expected answer you can explain.
 
-Open the final-project assignment and your existing package. Choose the highest-risk unfinished item in the rubric. That means the item most likely to stop you from explaining or verifying your system. Make it specific enough to finish today.
+The reconciliation example showed why a matching record count is insufficient. A missing record and an unexpected record can leave the total unchanged. Comparing identities and values gives us stronger evidence about what survived.
 
-For example: a query that returns the wrong unit of analysis after a join. An index explanation without the query it supports. An access section that only shows an administrator's successful read. A recovery guide that stops right after making the backup file. Each of those needs a different next action, so do not treat today as a reason to add more features.
+Also inspect the database behavior your application needs. A records-only JSON or CSV export does not recreate indexes, validators, roles, or policies. Your recovery instructions should include separate steps for the objects your chosen artifact omits.
 
-Then complete and check that item in the same notebook, code, or guide. If you hit a dependency, say you need correct seed data before the query can be evaluated, fix the dependency first. Record the actual result and the remaining limitation in the guide you already have.
-
-Read the bottom box. Possible work includes a query correction, a permission test, an index comparison, or a separate restore check. A one-platform project remains a valid choice.
-
-This is individual work. Use this time to make one concrete improvement to your existing project. Be ready to state the next step when we wrap up; this clinic does not create another submission.
+Record the restore command and any observed duration as evidence of that particular run. If the procedure remains a plan, label it accordingly and explain the expected checks. The final project requires a logical backup and restore plan with a verification checklist. Today's work can make one part of that plan specific enough to follow or turn a planned check into an observed result.
 
 ## Slide 45
 
-For the exit, state one result you verified, one remaining risk, and your next action. If you completed the Atlas operations, you can explain that you tested a transaction, delivered duplicate and delayed events to a real collection, and compared stored IDs and values.
+Recovery across two stores begins with their ownership rules. In our incident architecture, PostgreSQL owns ticket status, so a rebuild of the resident status copy starts from the authoritative source. Restore that source in isolation, reconstruct the fields it owns, and compare the candidate's IDs and values before coordinating reader access.
 
-Keep the incident diagnosis and the exercise separate. The PostgreSQL-to-MongoDB timeline was supplied evidence. Your runnable exercise used one Atlas cluster. You did not repair the supplied incident's production credential or operate its message broker.
+Now suppose MongoDB also contains resident comments that PostgreSQL never stored. Rebuilding ticket status from PostgreSQL cannot recover those comments. They need their own recovery source. Identify that distinction field by field when necessary.
 
-If a connection failed or a step remains untested, say so. Explain the last operation that succeeded and what you would check next. That is more useful than claiming an output you did not observe.
+The timing of backups matters too. A PostgreSQL dump taken before an accepted update and a MongoDB dump taken afterward can each be valid files while representing different application states. Restoring both requires a plan for reconciling that difference.
 
-Use the same precision in your final project. Follow Brightspace for course review and your assigned demonstration slot.
+Apply this to the platform choice you actually made. For a one-platform project, explain its recovery boundary and verification steps. If you chose both, explain which facts each preserves and how the recovery order respects that responsibility. You can keep the system small while being clear about what its backups can reconstruct.
 
 ## Slide 46
 
-These videos revisit the mechanisms from this week's lesson. Choose a thumbnail in PowerPoint Slide Show to play it, then return to the example we are discussing. You can also use the Week 14 page to open the individual videos and subtitles for review. The PDF contains still images.
+Rehearse the demonstration as a sequence someone can follow. Begin with the purpose and enough of the model to understand one query. Before running it, say what question it answers and what one result represents. Afterward, point to a result you checked against the sample records.
+
+Next, explain one operational decision. You might show why you chose an index, how a permission boundary behaved, or what you checked after a separate restore. Connect the result to the claim it supports.
+
+Include one lesson learned. A query you corrected or a limitation you discovered can make this concrete. Explain how you noticed it and what you changed or would check next.
+
+Keep saved output available in case the connection fails. Identify when and where that result came from if you use it. You can present directly from the notebook or script, and slides remain optional. Practice the path once with credentials hidden so that the five-to-seven-minute demonstration stays focused on the database work.
+
+## Slide 47
+
+Choose one unfinished item you can make progress on during the remaining work time. Open the assignment beside your package so that the requirement and its evidence are easy to compare.
+
+If a query returns the wrong count, trace a few records through it and correct the cause. If the index section only names an index, add the workload it supports and inspect the plan. If recovery instructions end with a backup file, continue through the restore target and the verification checklist.
+
+Work on the earliest unresolved dependency. You may need to correct the sample data before a query result can be evaluated, for example. Write the result and any remaining limitation into the guide you already have.
+
+As I come around, be ready to show the specific item you chose and the check you are using to evaluate it. Continue individually in the existing project package. At the end, you should be able to explain what changed and what your next action will be.
+
+## Slide 48
+
+Before we finish, choose one result from today's work that you can explain. If you completed the incident experiment, describe how changing the event order and version guard affected the document you read from Atlas. If you worked on the project, show the check you completed and what it established.
+
+Keep the setting clear when you describe the incident later. The PostgreSQL-to-MongoDB timeline was supplied evidence. Our executable transaction and delivery experiment used separate collections in one Atlas cluster. We did not operate the case's production worker or messaging service.
+
+If a connection or operation remains unresolved, state the last step that succeeded and the next check you need. Then identify your next project action. Follow Brightspace for the final-project review instructions and your assigned presentation slot.
+
+## Slide 49
+
+The three videos are short, silent, captioned illustrations. The first follows ownership of a fact. The second follows the outbox and version guard. The third traces the incident evidence and repair direction.
+
+In the downloaded PowerPoint, start Slide Show and choose a thumbnail to play its embedded video. Use the return link below that video to continue the lesson. The weekly materials also provide the individual video files and subtitles. The PDF shows still images, so use the PowerPoint or video files for playback.
 
 ## License
 
