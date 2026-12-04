@@ -1,4 +1,4 @@
-# Week 14: Final Project and Polyglot Incident Response
+# Week 14: project decisions and incident response - Spoken Transcript
 
 Spoken explanations synchronized with the PowerPoint speaker notes. Day 1 uses slides 1–23. Day 2 begins with lecture and instructor demonstrations on slides 24–38, followed by student work: the connection check from slides 24–26 and the incident lab on slides 39–40. Slides 41–47 support the short project clinic, slide 48 closes class, and slide 49 contains the three optional videos. Sources are in week_14_sources.md. Instructor preparation and pacing are separate from this transcript.
 
