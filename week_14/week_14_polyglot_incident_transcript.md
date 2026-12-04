@@ -184,13 +184,13 @@ The outbox preserves the connection between accepting the source change and reco
 
 ## Slide 20
 
-Open Notebook zero eight from the weekly materials. We will use your existing Atlas Free cluster and a database your database user may read and write. Setup creates a random prefix for this run's four practice collections. Keep the collection names it prints so you can find the same data in Atlas Data Explorer.
+Open Notebook zero eight from the weekly materials. We will use your existing Atlas Free cluster and a database your database user may read and write. In Atlas Data Explorer, open w14_tickets to see the staff records. The other three collections are w14_outbox for events, w14_resident for the resident’s copy, and w14_candidate for the proposed repair. You’ll see those same names the next time you open the notebook.
 
 Setup A prepares PyMongo in the notebook runtime. Setup B shows that runtime's public IP address. When Colab runs the code on Google's machine, that machine sends the database request. Add its displayed address as an exact slash-thirty-two rule in Atlas Network Access, and wait until the rule is Active. The address can change when the runtime changes.
 
 Setup C takes the driver URI through a hidden prompt or configured secret and checks the connection and database access. Keep the URI out of notebook text and screenshots. If the check fails, follow the safe diagnostic category before continuing.
 
-Cell zero one creates the starting documents. Read them before running the transaction. We need ticket one thousand eight at open, version sixteen, and an empty outbox so that the next result has a clear starting point.
+When you want a fresh experiment, Cell zero one clears these four practice collections and loads the starting documents. Read them before running the transaction. We need ticket one thousand eight at open, version sixteen, and an empty outbox so that the next result has a clear starting point.
 
 The table shows all three starting source documents. In this fixture, underscore ID equals ticket ID. The status is a string, and the source version is an integer. The resident collection initially holds only ticket one thousand eight at open, sixteen. The outbox and candidate begin empty. Those are all the records needed for the first transaction.
 
@@ -222,7 +222,7 @@ The source is now at eighteen, but we have not delivered those events to the res
 
 The paper incident captures an earlier observation at version seventeen. The notebook continues the same kind of story to a later accepted version eighteen.
 
-If you return in a new runtime, rerun Setup A through C and Cells zero one through zero four. The new runtime uses new collection names and may have a different IP address. Those setup steps reproduce the starting state needed for the delivery experiment.
+When you return in a new runtime, run Setup A through C. Check the runtime’s current IP in Setup B, then reconnect to the same database. If w14_outbox already contains the two events we just recorded, you can go straight to Cell zero five. If either event is missing, run Cells zero one through zero four to reset the practice tickets and record both events.
 
 ## Slide 24
 
@@ -256,7 +256,7 @@ If your cell reports an error, share only its safe label, class, and code. Authe
 
 ## Slide 27
 
-We have seen how the connection check works. Now I will use Notebook zero eight for the incident demonstration. It has its own setup and practice collections. Setup A through C and Cells zero one through zero four prepare the source and recorded events. Watch the output first. You will make the small delivery edits during the individual lab.
+We have seen how the connection check works. Now I will use Notebook zero eight for the incident demonstration. Setup A through C reconnects to the same four Week 14 collections. If the two outbox events are there, I can begin with Cell zero five. On a first run, or when either event is missing, Cells zero one through zero four reset the tickets and record the events. Watch the output first. You will make the small delivery edits during the individual lab.
 
 Our first delivery question is what happens when an operation repeats. Setting status to resolved twice leaves the same status as setting it once. We call that effect idempotent. Adding one to a counter twice gives a larger result than adding it once, so a duplicate delivery would matter.
 
