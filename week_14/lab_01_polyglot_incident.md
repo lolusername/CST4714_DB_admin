@@ -48,17 +48,14 @@ No production credentials need to be changed for this paper incident.
 
 Click **Open in Colab** above. You can also
 [download the guided notebook](materials/notebooks/08_polyglot_incident.ipynb) for local Jupyter.
-Run Setup A–C and Cells 01–04 first, using your existing **Atlas Free** cluster.
+Use your existing **Atlas Free** cluster. On your first run, complete Setup A–C and Cells 01–04.
 The notebook executes real PyMongo transactions and writes real Atlas documents.
 Its four isolated collections hold the source tickets, outbox, resident projection,
 and rebuild candidate. The supplied incident above describes a two-engine
 architecture; the runnable exercise uses one Atlas cluster to practice the
 transaction and repair mechanisms. It does not connect to PostgreSQL.
 
-A new Colab runtime can have a different IP address and receives new collection names. In a new
-runtime, for example on Day 2, rerun Setup A–C with the current runtime IP (add its
-`/32` rule and wait until it is Active), then rerun Cells 01–04 before Cell 05.
-Cells 01–04 rebuild the same starting documents.
+When you reopen Colab, run Setup A–C and check the current runtime's IP rule. Setup reconnects to the four Week 14 collections. If events 17 and 18 are already in `w14_outbox`, continue at Cell 05. Run Cells 01–04 when starting fresh or when either event is missing.
 
 In **Cell 05 — can a late event reopen a closed ticket?**, predict which deliveries apply
 before running. Move version 16 to the **end** of `deliveries` and rerun that

@@ -49,21 +49,9 @@ are using a new runtime.
 3. Wait until that rule is Active. Run Setup C using your existing `MONGODB_URI` Colab secret or the hidden Drivers-URI prompt. A new Colab copy needs **Notebook access** turned on for the `MONGODB_URI` secret (key icon → Secrets); otherwise use the hidden prompt. Use the database user's login, not your Atlas website login.
 4. Require the success message and the four practice collection names before continuing. Setup checks the connection and database access; a ping alone does not establish write permission.
 
-The notebook creates a random `w14_...` prefix and uses only its four named
-collections. Week 13 data and final-project collections are separate. Within
-one runtime, setup retries keep the same prefix; do not rename it. The core
-queries remain visible; helper code is collapsed under its heading. If setup
-fails, follow the notebook's safe error label and stop the database exercises
-until the connection is repaired. There is no automatic local substitute for
-the required Atlas work.
+Open `w14_tickets`, `w14_outbox`, `w14_resident`, and `w14_candidate` in your practice database. Setup always uses these names. Cell 01 resets their sample data when you want to start over.
 
-A new Colab runtime can have a different IP address and receives new collection names. At the
-start of the Day 2 incident exercise, or after any runtime restart, run Setup A, run Setup B and add
-its current runtime IPv4 address with `/32` in Atlas, wait until the rule is Active,
-run Setup C, then rerun Cells 01–04 before Cell 05. Cells 01–04 rebuild the
-same starting documents. The earlier run's collections stay in Atlas under their
-old prefix; leave them for now (the optional cleanup only removes the current
-run's four collections).
+When you return in a new Colab runtime, run Setup A–C and check the new runtime's IP rule. If your outbox already contains events 17 and 18, continue at Cell 05. On your first visit, or if those events are missing, run Cells 01–04 first.
 
 ## Class Materials
 

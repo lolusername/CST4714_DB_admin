@@ -5,15 +5,14 @@
 The required notebook connects to **real MongoDB Atlas Free** through PyMongo.
 The default database is `cst4714_week13`, reusing the Week 13 authorized database;
 Setup B lets you choose a different practice database your user can access.
-A random prefix such as `w14_<12 hex characters>` isolates this notebook's four
-collections. Use the actual names printed by Setup C in Atlas Data Explorer.
+Setup uses the same four names each time you open the notebook. Find them in Atlas Data Explorer under your practice database.
 
 | Python handle | Actual collection name | One document represents |
 |---|---|---|
-| `tickets` | `<prefix>_tickets` | One authoritative ticket |
-| `outbox` | `<prefix>_outbox` | One recorded event for one accepted ticket version |
-| `resident` | `<prefix>_resident` | One resident-facing copy of a ticket |
-| `candidate` | `<prefix>_candidate` | One proposed rebuilt copy, kept separate from resident |
+| `tickets` | `w14_tickets` | One authoritative ticket |
+| `outbox` | `w14_outbox` | One recorded event for one accepted ticket version |
+| `resident` | `w14_resident` | One resident-facing copy of a ticket |
+| `candidate` | `w14_candidate` | One proposed rebuilt copy, kept separate from resident |
 
 All four collections are in the same Atlas cluster. The written incident uses
 PostgreSQL as the source and MongoDB as the projection; that is the architecture
