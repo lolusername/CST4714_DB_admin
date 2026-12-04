@@ -192,7 +192,7 @@ Submit the Colab link to your completed notebook in Brightspace. Make sure the i
 
 Validation is not needed for this lab. It remains optional reference. Keep the reference section collapsed and do not run it or include validation answers in this lab submission. The work for this lab ends with the aggregation explanation.
 
-Use the local practice mode for today’s aggregation. It computes the pipeline results from the four-ticket fixture. When your work and outputs are saved, cleanup removes only tickets from this run’s uniquely named practice database. Keep the saved Colab copy accessible to the instructor.
+Use the local practice mode for today’s aggregation. It computes the pipeline results from the four-ticket fixture. When your work and outputs are saved, cleanup removes the tickets collection from cst4714_pipeline. Keep the saved Colab copy accessible to the instructor.
 
 Sources: Week 11 Lab 1 and Notebook 07; instructor’s current submission and sequencing instructions.
 
@@ -212,7 +212,7 @@ Sources: Course implementation guide, Day 2 sort demonstration. Explain overview
 
 ## Slide 19
 
-Here is the dataset for my live demonstration. Look at the table. A collection called sort_tickets in a new practice database. Ten thousand synthetic tickets, each with a unique ID. Two thousand are open and eight thousand are resolved, because every fifth ticket is open. And the opening dates go up one minute at a time, starting February 1, 2026, in UTC.
+Here is the dataset for my live demonstration. Look at the table. Open the sort_tickets collection in cst4714_pipeline. Ten thousand synthetic tickets, each with a unique ID. Two thousand are open and eight thousand are resolved, because every fifth ticket is open. And the opening dates go up one minute at a time, starting February 1, 2026, in UTC.
 
 Why such regular data? Because it lets us check the answer independently. In my setup, ticket IDs increase as the dates advance. So I can tell you in advance that the newest open ticket is 39995, the next one is 39990, and the twentieth result is 39900. If the query returns anything else, something is wrong. The query still sorts explicitly by date and ID, though. We never rely on the order the documents happened to be inserted.
 

@@ -90,7 +90,7 @@ There are two different identities. Your Atlas website login lets you manage the
 
 ## Slide 10
 
-Open the complete data reference above Cell 04. It lists every application field and all five records. Ticket ID is our course identifier; MongoDB adds its own unique ID. Each opening time is a UTC date. Run supplied Cell 04a, then visible Cell 04. The collection names include a new random suffix, so the run has its own source and target. The output must show five acknowledged records and ticket 1004 with Broken bench slat. Open Atlas Browse Collections or Data Explorer, select cst4714_week12 and the printed source collection, and find the same ticket there. That is concrete write/read evidence beyond ping.
+Open the complete data reference above Cell 04. It lists every application field and all five records. Ticket ID is our course identifier; MongoDB adds its own unique ID. Each opening time is a UTC date. Run supplied Cell 04a, then visible Cell 04. Cell 04a selects source_tickets and restored_tickets in cst4714_week12. Cell 04 resets the source to the five sample records. The output must show five acknowledged records and ticket 1004 with Broken bench slat. Open Atlas Browse Collections or Data Explorer, select cst4714_week12 and open source_tickets, and find the same ticket there. That is concrete write/read evidence beyond ping.
 
 ## Slide 11
 

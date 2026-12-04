@@ -136,7 +136,7 @@ This code mixes three layers, so let's peel them apart. The three lines in the b
 
 The outer layer is Python. subprocess.run takes a list of arguments and launches a program. That program, PSQL, is the PostgreSQL command-line client. The text after the dash c option is SQL, and psql sends it to the database server. The server counts the rows in metro_support.tickets and sends the answer back through psql to Python. So Python waits, psql talks, and PostgreSQL answers.
 
-SOURCE_DB is just a variable holding the unique name of the practice database the notebook created earlier. It tells psql which database receives the SQL.
+SOURCE_DB is just a variable holding the name cst4714_recovery_source. It tells psql which database receives the SQL.
 
 Now the options at the bottom. With check set to True, an error from psql stops the cell. text equals True gives readable strings. capture_output equals True keeps the output, so a later cell can compare it with the restored result. Why care? Because launching a program successfully proves nothing about whether the query worked. We check the result.
 
@@ -184,7 +184,7 @@ And the warning at the bottom is serious. Restoring a dump can run SQL chosen by
 
 ## Slide 12
 
-Now the restore itself, two commands. createdb makes the destination, RESTORE_DB. It is a different name from SOURCE_DB, and the notebook gives both a unique suffix so your run never overwrites another run's database. The target starts empty.
+Now the restore itself, two commands. createdb makes the destination, RESTORE_DB. The source is cst4714_recovery_source. Each restore starts with an empty cst4714_recovery_restore database.
 
 Then pg_restore reads the archive into that target, and each option is there for a reason. exit-on-error stops at the first error. Without it, the restore keeps going and leaves you a confusing mix of successes and failures. single-transaction wraps this small restore in one transaction, so if anything fails, nothing half-restored is left behind. That is the first line in the box: stop on failure, keep it transactional.
 
@@ -247,7 +247,7 @@ Notice why these inputs were chosen. In this fixture, user 101 exists and ticket
 
 ## Slide 16
 
-Here is the Day 1 lab, and it all lives in one notebook. Click Open in Colab on the lab page, or the badge beside the backup and restore notebook on the Week 8 page. Save a copy in Drive first so your results are kept. If you prefer local Jupyter, you can download the notebook instead. No Supabase password is needed. The notebook starts PostgreSQL inside the runtime and creates uniquely named practice databases.
+Here is the Day 1 lab, and it all lives in one notebook. Click Open in Colab on the lab page, or the badge beside the backup and restore notebook on the Week 8 page. Save a copy in Drive first so your results are kept. If you prefer local Jupyter, you can download the notebook instead. No Supabase password is needed. The notebook starts PostgreSQL inside the runtime and uses the same source and restore database names each time.
 
 Run the cells in order and read the output as you go: source baseline, then dump, then the separate restore. Later cells use variables made by earlier cells, so if you jump straight to a restore or verification cell, names will be undefined.
 

@@ -2,7 +2,7 @@
 
 ## Complete Atlas review fixture
 
-A staff document represents one staff member; a ticket document represents one request. Setup B displays this run's names: `<prefix>_staff`, `<prefix>_tickets`, and `<prefix>_restored`, where the prefix starts `w15_`. All three are real Atlas collections. `restored` is a separate, disposable recovery target.
+A staff document represents one staff member; a ticket document represents one request. The collection names are `w15_staff`, `w15_tickets`, and `w15_restored`. All three are real Atlas collections. `restored` is a separate, disposable recovery target.
 
 | Staff `_id` = `agent_id` (integer) | `name` (string) |
 |---:|---|

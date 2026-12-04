@@ -4,7 +4,7 @@ Day 1 uses the small recovery fixture below. Day 2 uses the full Metro Support f
 
 ## Day 1 recovery fixture: 3 / 3 / 5
 
-This is a smaller, separate schema named `metro_support` in the notebook's uniquely named source and restore databases. The midterm uses the full fixture. Read every record below before comparing source and restore.
+This is a smaller, separate schema named `metro_support` in the practice databases `cst4714_recovery_source` and `cst4714_recovery_restore`. The midterm uses the full fixture. Read every record below before comparing source and restore.
 
 | Table / field | Type and rule | Meaning |
 |---|---|---|

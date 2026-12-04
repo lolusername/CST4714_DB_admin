@@ -13,8 +13,8 @@ Work individually in class. Submit your saved Colab copy’s sharing link, with 
 
 Click **Open in Colab** above and save a working copy in Drive. The
 [downloadable notebook](materials/notebooks/03_postgres_backup_restore.ipynb) also supports local Jupyter.
-Run it in order. In Colab it starts PostgreSQL and creates uniquely named
-practice databases inside the runtime. Local Jupyter uses an already-running,
+Run it in order. In Colab it starts PostgreSQL and uses two local databases,
+`cst4714_recovery_source` and `cst4714_recovery_restore`. Local Jupyter uses an already-running,
 disposable local PostgreSQL server. No Supabase password is needed.
 
 The notebook supplies a small three-table recovery fixture, creates a custom-format

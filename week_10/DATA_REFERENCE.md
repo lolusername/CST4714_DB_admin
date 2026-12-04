@@ -370,7 +370,7 @@ the data reference above stays visible. The cell also defines the small SQLite
 helper used in Section 2.
 
 Rerunning this cell replaces records marked `course_fixture: "cst4714"`,
-including the later disposable test record, in this run's randomly named practice
+including the later disposable test record, in the `cst4714_mql` practice
 database. Do not rerun it between the repeated-write steps. The final cleanup
 removes the entire practice `tickets` collection. Keep personal and project data
 out of this collection.

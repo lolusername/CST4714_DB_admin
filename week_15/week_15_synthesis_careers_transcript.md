@@ -28,11 +28,11 @@ Read the line at the bottom. One ticket report connects data meaning with operat
 
 Open Notebook zero nine from the Week 15 page. This review runs against your real MongoDB Atlas Free cluster through PyMongo. Complete Setup A, B and C first: install and import the driver, check the current runtime IP and Atlas access rule, then enter the driver URI privately and confirm the ping. The notebook prints safe diagnostic labels if the connection fails. Resolve that step before running the review cells.
 
-Each run creates uniquely named practice collections for staff, tickets and the restored copy. Cell zero one loads the three staff members and four tickets we will follow throughout the lesson. The reset and restore cells are restricted to these collections.
+Open w15_staff, w15_tickets and w15_restored in the practice database. Cell one resets the example and loads three staff members and four tickets. When you reconnect to Atlas, these collections keep their names.
 
 The table lists what we will execute: filters and projections, an aggregation report, transaction aborts, a validator rejection, grouping, and a typed document export with read-back. These are server operations on Atlas. Python supplies the dictionaries and displays the results.
 
-Run the nine core cells in order. Closing the client ends the connection, but keeps the records in Atlas. The separate optional cleanup removes only the collections named for this run. There is no notebook submission; use the review to prepare the individual concept guide.
+Run the nine core cells in order. Closing the client ends the connection, but keeps the records in Atlas. The separate optional cleanup removes the three Week 15 practice collections. There is no notebook submission; use the review to prepare the individual concept guide.
 
 [Sources]
 - Notebook 09, setup and execution boundaries.
@@ -176,7 +176,7 @@ Compare this with the earlier report. Starting from staff and using lookup prese
 
 ## Slide 15
 
-Cell zero eight exports the ordered source documents to a temporary Canonical Extended JSON file, reads that file back, and inserts the decoded documents into this run's separate restore collection. The first comparison checks that the restored documents equal the source documents.
+Cell zero eight exports the ordered source documents to a temporary Canonical Extended JSON file, reads that file back, and inserts the decoded documents into w15_restored. The first comparison checks that the restored documents equal the source documents.
 
 Then the cell deliberately changes only the restored copy: ticket one's status becomes resolved. Both collections still contain four tickets. Comparing IDs and values now detects the mismatch, while a fresh source read confirms ticket one remains open there.
 

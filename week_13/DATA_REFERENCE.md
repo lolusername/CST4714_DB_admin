@@ -19,7 +19,7 @@ The required path uses the retained 75-record CISA Known Exploited Vulnerabiliti
 
 The normalization uses `.get`: an absent field becomes Python None, so inspect source completeness before importing. Distinguish missing values, empty strings, and empty arrays when validating fields. The notebook validates the eight selected fields before writing.
 
-The required class writes these checked records to `cst4714_week13`, in a unique `kev_<run suffix>` collection. It compares all selected values and types after importing twice. SQLite and PostgreSQL are optional practice paths.
+The required class writes these checked records to `cst4714_week13`, in the `kev_sample` collection. It compares all selected values and types after importing twice. SQLite and PostgreSQL are optional practice paths.
 
 ## Retained metadata
 

@@ -40,8 +40,7 @@ collections. SQL examples are included as reference. Run Setup A–C before
 Cell 01: install the driver, allow the current runtime IPv4 `/32` in Atlas,
 wait for its rule to become Active, then connect with your permitted
 `MONGODB_URI` Colab Secret or the hidden URI prompt. The database user needs
-`readWrite` on the selected database. Setup displays three uniquely named
-practice collections; earlier labs and project collections are separate.
+`readWrite` on the selected database. Setup displays the three practice collections `w15_staff`, `w15_tickets` and `w15_restored`. A new runtime reconnects to the same collections. Cell 01 resets their practice data.
 
 <!-- videos:start -->
 ## Videos

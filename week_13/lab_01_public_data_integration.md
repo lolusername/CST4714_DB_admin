@@ -21,7 +21,7 @@ Keep `TARGET = "atlas"` in **Cell 08**. Use your Free cluster and a database use
 3. Click **Add IP Address**, paste into **Access List Entry**, select **Save as temporary access list**, choose **6 hours**, and click **Confirm**. Wait for **Active**.
 4. Return to **Cell 10**. Press **Enter** in its input box to use the saved `MONGODB_URI`, or type **P** and press **Enter** to paste your URI privately.
 
-After successful setup, run **Cell 11 twice into the same collection**. Expect **0 → 75 → 75** records. Do not rerun Cell 08 between imports. Run **Cell 14** to compare all records, fields and types with the source. The instructor first demonstrates **Cell 15** with vendor grouping. These steps happen before the individual lab timer starts.
+After successful setup, run **Cell 11 twice into the same collection**. An empty `kev_sample` collection grows from **0 to 75** and stays at **75** on the repeat. If these records are already present, both imports keep **75** records. Run **Cell 14** to compare all records, fields and types with the source. The instructor first demonstrates **Cell 15** with vendor grouping. These steps happen before the individual lab timer starts.
 
 ## 2. Your 20-minute task
 

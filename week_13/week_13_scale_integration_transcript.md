@@ -262,9 +262,9 @@ Our required path uses real Atlas. We will import twice into the same collection
 
 Cell 08 sets TARGET to atlas for today's required lesson. Python runs in Colab; MongoDB runs in Atlas; PyMongo is the driver that sends the requests between them. SQLite and PostgreSQL remain optional reference paths in this notebook.
 
-Run Cell 08 once. It chooses the database cst4714_week13 and a collection name beginning kev_ followed by twelve random hexadecimal characters. The database is fixed so your database user only needs readWrite on that teaching database. The collection name isolates your run.
+Cell 08 selects the kev_sample collection in cst4714_week13. Find that database in Atlas Data Explorer and open kev_sample to see the catalog records. The notebook will use this same collection when you return.
 
-Then run Cell 10 to connect. Run Cell 11 twice without rerunning Cell 08 or changing collection names. If every import starts with a fresh collection, the second import never meets the first import's records. Keep the same collection on the second import to test repeat behavior.
+Run Cell 10 to connect, then run Cell 11 twice. On the second pass, the importer looks up each CVE ID in kev_sample and finds the document it already wrote.
 
 Use an existing Free cluster and a database user prepared before class. Authenticate Python with a database user. If access is blocked, label the instructor's demonstrated evidence as observed and complete the same notebook when you can connect.
 
@@ -298,7 +298,7 @@ This is an excerpt of Cell 10, after the hidden URI input. MongoClient creates t
 
 The stable API setting requests version one. The two ten-thousand-millisecond settings bound server selection and client operations to about ten seconds each; the pause for your input and package setup take additional time.
 
-Ping sends a request to the server. After ping, the full cell selects the fixed teaching database and this run's collection, checks that it is empty, and creates a unique cveID index. Cell 11 writes the records.
+Ping asks the server to respond. The notebook opens kev_sample and prepares a unique index on cveID. Cell 11 uses that identifier to insert or update each record.
 
 The collection requests majority writes and majority reads from the primary. If a write times out, inspect and verify the collection before deciding what happened; the stable-key import can be retried.
 
@@ -320,7 +320,7 @@ Now the SSL box. sslmode equals require gives you encryption. verify-full also c
 
 The screenshot is a redacted overview from August 25, 2026. The image marks the Connect button.
 
-The code makes a uniquely named practice schema, so your table does not collide with a real one, and it clears the connection URL after the attempt. If it fails, check network reachability, credentials, project availability, the SSL settings, and permission to create the schema. SQLite is available for later practice.
+The optional PostgreSQL exercise uses the kev_sample table in the cst4714_week13 schema. When you reconnect, look for that same table.
 
 Sources:
 
@@ -356,11 +356,11 @@ https://www.psycopg.org/psycopg3/docs/basic/params.html
 
 This table is the repeat-run test, and only one row of it is the real test. Read all three.
 
-Row one, the first import. The practice table or collection starts at zero and ends at seventy-five. Good, but that only tells us the first load worked. It says nothing about the second.
+Row one shows an empty collection. Importing the snapshot inserts seventy-five records.
 
 Row two. Same source, same target, and we run only the import cell again. Seventy-five before, seventy-five after. The second import matched the seventy-five existing identifiers. That is the test.
 
-Row three is the trap. If you reset setup before every import, every run starts at zero and ends at seventy-five. That looks repeatable. But you never made the program collide with its own earlier output. You just tested a fresh database twice. That is why the box at the bottom says only the second row counts.
+Row three shows what happens if you reopen Colab after the collection is populated. Setup reconnects to kev_sample. With the same snapshot, the import begins and ends with seventy-five records. Compare their values with the source to see whether the import preserved them.
 
 Then read the last line. Equal counts can hide changes. A program could overwrite a title with the wrong text, replace the wrong record, or store a broken list, and the total would still be seventy-five. So the notebook also compares stored values with the source and checks the grouped query independently.
 
@@ -368,9 +368,9 @@ For our unchanged source, idempotent means running it again leaves the same logi
 
 ## Slide 26
 
-This retained diagram shows the evidence we want: zero records, then seventy-five after the first import, then seventy-five after the second import. For today's Atlas path, run Cell 08 once, connect in Cell 10, and run Cell 11 twice in the same collection. The stable source field is cveID. The diagram uses cveID as the unique Atlas match key.
+This diagram starts with an empty collection. The first import brings its count to seventy-five. Run the same import again and the count stays at seventy-five because the importer matches on cveID. If you already loaded the snapshot in an earlier session, your first count today is also seventy-five.
 
-The first import inserts seventy-five documents. The repeated import inserts zero and matches seventy-five existing identifiers. Read the modified counter from your own output. In one checked Atlas run, the repeat reported zero inserts, seventy-five matches and seventy-five modifications, while a full comparison still matched the selected values and types. Use the read-back check alongside those counters. Idempotency here means rerunning the import preserves the same logical records and values. Preserve both count pairs in the printed history.
+On an empty collection, the first import inserts seventy-five documents. Once the snapshot is loaded, the next import matches the seventy-five existing identifiers. Read the modified counter from your own output and compare the stored fields with the source. The counts tell you how many records exist. The field comparison tells you whether their values agree.
 
 Then Cell 14 compares every selected value and type of all seventy-five stored documents with the checked source. Cell 15 checks the grouping against a separate Python count.
 
@@ -472,7 +472,7 @@ Retain evidence before any optional cleanup. The final cleanup cell defaults to 
 
 Cleanup is optional after both grouped queries, verification, and the saved handoff. Cell 16 starts with RUN_CLEANUP False. Leaving it there keeps your practice collection for now. Do not run cleanup before completing the evidence.
 
-If you deliberately set it True, the Atlas branch removes only the named kev_ collection created by this run from cst4714_week13, then closes the client. The temporary runtime slash-thirty-two rule is separate; remove it in Atlas when no longer needed or let its intended expiration end it.
+When you enable cleanup, the Atlas branch removes kev_sample from cst4714_week13 and closes the client. The temporary runtime IP rule has its own expiration in Atlas.
 
 The other table rows describe optional SQLite and PostgreSQL paths. SQLite closes its in-memory database. PostgreSQL removes its practice table and only removes the schema if it is empty; no CASCADE is used.
 
