@@ -19,10 +19,10 @@ Run in order.
 The default practice path needs no database account. Colab requires a Google
 sign-in. For Atlas, follow the notebook's pause
 to add the Colab runtime's temporary `/32` IP rule before entering a hidden URI.
-Both paths use fresh source and restore names. The notebook never asks you to
-change an existing project collection or trigger a failover.
+Both paths use `cst4714_recovery_source.tickets` for the source and
+`cst4714_recovery_restore.tickets` for the restored copy. Repeating the exercise resets those two practice collections.
 
-Inspect the canonical Extended JSON file, then restore it to the new target.
+Inspect the canonical Extended JSON file, then restore it to `cst4714_recovery_restore.tickets`.
 Compare the date representation, expected IDs, and complete document values.
 Choose ticket 1001 or 1004 for the supplied incorrect-migration case. In **Your
 Repair**, select its saved document, run the replacement, and confirm that all
