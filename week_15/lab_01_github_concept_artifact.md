@@ -2,38 +2,30 @@
 
 [Open in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb)
 
-**One class, one lab, one submission.** Work individually. The instructor
-demonstrates Cells 01–08; you change one line, rerun that cell, and write a
-short explanation under it. You submit your saved Colab link, the same way as
-in Weeks 10–13.
+## What to turn in
 
-## Your one-line change
+In Brightspace, submit **one link** and **one sentence**:
 
-Work in the notebook you already have open; you do not need to reconnect. Pick
-**one** change and rerun that cell. Before you run it, predict what will happen.
+- **The link:** your Colab notebook link **or** your GitHub README link. Either one counts.
+- **The sentence:** what you changed and what happened.
 
-- **Cell 05:** change `TARGET_ASSIGNEE = 203` to `201` or `202`.
-- **Cell 07:** change `ACTIVE_STATUSES` inside `$match` to `ACTIVE_STATUSES + ["resolved"]`.
-- **Cell 08:** in `restored.update_one(...)`, change `"resolved"` to `"in_progress"`.
+That is the whole lab. If your notebook still says "This review adds no
+submission," ignore that line.
 
-## Explain what you found
+## How to do it · about 30 minutes
 
-Under the cell you changed, select **+ Text** and write 3–4 sentences, like
-the concept guide on slide 18:
+1. **Change one line and rerun that cell.** For example, in **Cell 05** change
+   `TARGET_ASSIGNEE = 203` to `201`. Other options: in **Cell 07** change
+   `ACTIVE_STATUSES` inside `$match` to `ACTIVE_STATUSES + ["resolved"]`, or in
+   **Cell 08** change `"resolved"` to `"in_progress"`.
+2. **Explain it in 3–4 sentences:** what you changed, what you predicted, what
+   happened, and why. Write them in a **+ Text** cell under the cell you
+   changed, **or** in a GitHub README (slides 18–20).
+3. **Get your link.**
+   - **Colab:** choose **File → Save a copy in Drive** (skip this if the notebook
+     is already in your Drive). Then choose **Share**, set **Anyone with the
+     link** to **Viewer**, and **Copy link**.
+   - **GitHub:** copy the address of your README page.
+4. **Submit** the link and your one sentence in Brightspace.
 
-- **What I changed:** the line before and after.
-- **What I predicted:** one sentence.
-- **What happened:** the part of the output that matters.
-- **Why:** one or two sentences explaining the result.
-
-## Submit your saved Colab link
-
-If this notebook is not in your Drive yet, choose **File → Save a copy in
-Drive** now; the copy keeps your output and explanation. In that copy, give the
-instructor viewer access through **Share**, then paste its URL into Brightspace
-with one sentence saying what you changed and what happened. Check that no
-password or connection string appears in the notebook.
-
-**Optional:** for your portfolio, put the same explanation in a GitHub README
-(slides 18–19). If you already made a GitHub README today, you may submit that
-link instead.
+Keep passwords and connection strings out of anything you share.

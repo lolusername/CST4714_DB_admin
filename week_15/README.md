@@ -67,8 +67,8 @@ Free cluster; no additional cloud platform is needed.
 
 Complete the [Week 15 Lab: Explain one change in the ticket reports](lab_01_github_concept_artifact.md).
 
-**Submit** your saved Colab link in Brightspace, the same way as Weeks 10–13, with one
-sentence saying what you changed and what happened. A GitHub README link also counts.
+**Turn in one link** in Brightspace — your Colab notebook link **or** your GitHub README link —
+and **one sentence** saying what you changed and what happened. Either link counts.
 
 ## Day 2: Show What Your Project Does
 
