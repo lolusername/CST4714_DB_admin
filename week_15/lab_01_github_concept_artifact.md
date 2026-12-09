@@ -4,68 +4,58 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb)
 
-## Purpose
+Individual work, done in class today. **Hand in:** one URL in Brightspace with
+one sentence naming the concept and result (slide 20).
 
-Teach one course concept through a small example another beginner can understand.
-One `README.md` containing code and explanation is enough. A separate script or
-notebook is optional, and you do not need to build an application.
+## 1. Choose one concept and a small example
 
-This is individual work completed in class. Submit one URL.
+Start from the review notebook you ran through Cells 07 and 08, or use another
+course exercise you completed. Pick one question:
 
-## 1. Develop One Example
+- Why is active ticket 3 missing from the staff report? (Cells 02–03)
+- Why do Cell 07's groups show `None: 1` and no Agent 203? (Cell 07)
+- What did the aborted transaction leave in ticket 3? (Cells 05–06)
+- Why do matching counts not prove a correct restore? (Cell 08)
 
-The review notebook uses your existing Atlas Free cluster, three isolated
-collections, and Setup A–C before its queries. Its SQL blocks are reference
-examples; its Python cells execute MongoDB operations.
+## 2. Change one input or query, then explain its result
 
-Use the [review notebook](materials/notebooks/09_synthesis_review.ipynb) for a starting
-example, or choose another concept from work you completed in the course. For
-example:
+Predict first, then run your change and compare. For example:
 
-- why a left join keeps a staff member with zero matching tickets;
-- what rollback does after a failed change;
-- why a document grouping and a staff report include different records; or
-- why matching row counts do not prove a correct restore.
+- In Cell 05, set `TARGET_ASSIGNEE` to 201 or 202 and rerun it.
+- In Cell 07, change the `$match` statuses to `ACTIVE_STATUSES + ["resolved"]`.
+- In Cell 08, change a different ticket in the restored copy instead of ticket 1.
 
-Make one small change to the example's records or query. Predict its result,
-run it if your example is executable, and explain what happened in your own
-words. Keep the example small enough that a reader can check it by following the
-data. A carefully reasoned static guide is also valid: label its result as
-predicted rather than claiming an execution you did not perform.
+Write down your prediction and the actual output. If you explain an example you
+did not run, label its result as predicted.
 
-## 2. Publish One Concept Guide
+## 3. Put the example and explanation in one README
 
-On GitHub, choose **New repository**, give the project a descriptive name, and
-add a README. You may keep the repository private and give the instructor access.
-Use **Add file > Create new file**, or the pencil icon on the README, to edit
-online. Put code inside a fenced block labeled `sql`, `python`, `javascript`, or
-`json` as appropriate, preview it, and commit the change with a meaningful message.
-No terminal or local Git installation is required.
+On GitHub, create a repository with a README, or open one you own. Select the
+pencil icon on `README.md`, put code in a fenced block labeled `python` or
+`sql`, use **Preview**, then **Commit changes** with a clear message (slide 19).
+Follow this outline (slide 18):
 
-You may instead use a clearly named folder in a repository you own. In the README,
-include the question, a code example with the few records it needs, the result,
-and an explanation of why that result follows. State the required tool or
-environment, safe run order and cleanup, and one limit of the example. These
-can be short paragraphs, not separate files or a long report.
+    # <The question your example answers>
+    One sentence naming the tool and the example.
 
-For this assignment, credit the course and external sources you adapt so a reader
-can trace your work. Credit is optional for general reuse of the author’s CC0
-materials. Follow third-party license notices and use synthetic or appropriately
-licensed data.
+    ## Example and result
+    The few records, the query, and its output.
 
-Another beginner should be able to understand what one output demonstrates. Do not
-publish an answer key, a copied vendor lesson, or a full final-project repository
-unless you independently choose to make your project public.
+    ## Explanation
+    What the result shows, the change you made, and one limit of the example.
 
-Before sharing, inspect the files and any saved output for credentials or real
-personal data. Check that any change or cleanup affects only the example's
-disposable data. For a public repository, open the URL while signed out. For a
-private repository, grant the instructor access. A local Markdown/code file is
-an equivalent private submission if an account or accessibility barrier prevents
-GitHub use; contact the instructor in class rather than create another assignment.
+## 4. Review the files before sharing
 
-## Submit One Thing
+- No connection string, password, or Colab secret anywhere in the README.
+- No real personal data. Keep the credit for any course material you adapt.
+- Public repository: open its URL while signed out to check that it works.
+  Private repository: give the instructor access.
 
-Submit the project URL in Brightspace. In the submission comment, write one
-sentence naming the concept and result. No group or partner submission is
-permitted.
+If an account or accessibility problem prevents GitHub use, ask in class; a
+Markdown file uploaded to Brightspace is an equivalent submission.
+
+## Hand in
+
+Submit **one public or instructor-accessible URL in Brightspace** with **one
+sentence naming the concept and result**, for example: "Ticket 3 is active but
+unassigned, so the staff report totals 2 while 3 tickets are active."
