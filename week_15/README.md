@@ -65,10 +65,10 @@ then shows why the right document count can conceal a wrong value. SQL reference
 examples connect these results to earlier relational work. Reuse one existing
 Free cluster; no additional cloud platform is needed.
 
-Complete [Final lab: Teach one database concept in GitHub](lab_01_github_concept_artifact.md).
+Complete the [Week 15 Lab: Explain one change in the ticket reports](lab_01_github_concept_artifact.md).
 
-**Turn in** two things in Brightspace: the link to your GitHub README and one
-sentence saying what you changed and what happened. The lab has a fill-in README template.
+**Submit** your saved Colab link in Brightspace, the same way as Weeks 10–13, with one
+sentence saying what you changed and what happened. A GitHub README link also counts.
 
 ## Day 2: Show What Your Project Does
 
