@@ -4,58 +4,58 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb)
 
-Individual work, done in class today. **Hand in:** one URL in Brightspace with
-one sentence naming the concept and result (slide 20).
+## What you turn in
 
-## 1. Choose one concept and a small example
+In **Brightspace**, in the Week 15 lab, submit two things:
 
-Start from the review notebook you ran through Cells 07 and 08, or use another
-course exercise you completed. Pick one question:
+1. **The link to your GitHub README**, for example `https://github.com/your-username/week15-concept`
+2. **One sentence** saying what you changed and what happened.
 
-- Why is active ticket 3 missing from the staff report? (Cells 02–03)
-- Why do Cell 07's groups show `None: 1` and no Agent 203? (Cell 07)
-- What did the aborted transaction leave in ticket 3? (Cells 05–06)
-- Why do matching counts not prove a correct restore? (Cell 08)
+No GitHub account, or stuck? Paste your finished README text into the
+Brightspace submission box instead. That counts.
 
-## 2. Change one input or query, then explain its result
+## Step 1. Change one thing in the notebook · 10 minutes
 
-Predict first, then run your change and compare. For example:
+In your notebook, pick **one** of these changes and rerun that cell:
 
-- In Cell 05, set `TARGET_ASSIGNEE` to 201 or 202 and rerun it.
-- In Cell 07, change the `$match` statuses to `ACTIVE_STATUSES + ["resolved"]`.
-- In Cell 08, change a different ticket in the restored copy instead of ticket 1.
+- **Cell 05:** change `TARGET_ASSIGNEE = 203` to `201` or `202`.
+- **Cell 07:** change `ACTIVE_STATUSES` inside `$match` to `ACTIVE_STATUSES + ["resolved"]`.
+- **Cell 08:** in `restored.update_one(...)`, change `{"ticket_id": 1}` to `{"ticket_id": 4}`.
 
-Write down your prediction and the actual output. If you explain an example you
-did not run, label its result as predicted.
+Before you run it, write down what you think will happen. After you run it,
+copy the output.
 
-## 3. Put the example and explanation in one README
+## Step 2. Make the README · 15 minutes
 
-On GitHub, create a repository with a README, or open one you own. Select the
-pencil icon on `README.md`, put code in a fenced block labeled `python` or
-`sql`, use **Preview**, then **Commit changes** with a clear message (slide 19).
-Follow this outline (slide 18):
+1. Go to <https://github.com/new>. Name the repository `week15-concept`, choose
+   **Public**, check **Add a README file**, and select **Create repository**.
+2. Select the pencil icon on `README.md`. Delete what is there, paste this
+   template, and fill in every bracket:
 
-    # <The question your example answers>
-    One sentence naming the tool and the example.
+````markdown
+# What happens when I change [the thing you changed]?
 
-    ## Example and result
-    The few records, the query, and its output.
+I used the Week 15 MongoDB Atlas notebook: four tickets and three staff members.
 
-    ## Explanation
-    What the result shows, the change you made, and one limit of the example.
+## What I changed
+[The line before and after your change.]
 
-## 4. Review the files before sharing
+## What I predicted
+[One sentence.]
 
-- No connection string, password, or Colab secret anywhere in the README.
-- No real personal data. Keep the credit for any course material you adapt.
-- Public repository: open its URL while signed out to check that it works.
-  Private repository: give the instructor access.
+## What happened
+```
+[Paste the output.]
+```
 
-If an account or accessibility problem prevents GitHub use, ask in class; a
-Markdown file uploaded to Brightspace is an equivalent submission.
+## Why
+[Two or three sentences explaining the result.]
+````
 
-## Hand in
+3. Select **Commit changes**.
+4. Copy the page link from your browser's address bar.
 
-Submit **one public or instructor-accessible URL in Brightspace** with **one
-sentence naming the concept and result**, for example: "Ticket 3 is active but
-unassigned, so the staff report totals 2 while 3 tickets are active."
+## Step 3. Turn it in · 5 minutes
+
+Check that the README has no password or connection string. Then submit the
+link and your one sentence in Brightspace.

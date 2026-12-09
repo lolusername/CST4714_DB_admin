@@ -67,9 +67,8 @@ Free cluster; no additional cloud platform is needed.
 
 Complete [Final lab: Teach one database concept in GitHub](lab_01_github_concept_artifact.md).
 
-Use one example from the review or another course concept. A single README with
-code examples is enough. Submit only its public or instructor-accessible URL and
-the lab's one-sentence description.
+**Turn in** two things in Brightspace: the link to your GitHub README and one
+sentence saying what you changed and what happened. The lab has a fill-in README template.
 
 ## Day 2: Show What Your Project Does
 
