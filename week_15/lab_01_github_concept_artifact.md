@@ -7,20 +7,14 @@ demonstrates Cells 01–08; you change one line, rerun that cell, and write a
 short explanation under it. You submit your saved Colab link, the same way as
 in Weeks 10–13.
 
-## Before you change anything
-
-Save a copy of the notebook in Drive (**File → Save a copy in Drive**) if you
-have not already. Keep your connection string in Colab Secrets or the hidden
-prompt.
-
 ## Your one-line change
 
-Pick **one** change and rerun that cell. Before you run it, predict what will
-happen.
+Work in the notebook you already have open; you do not need to reconnect. Pick
+**one** change and rerun that cell. Before you run it, predict what will happen.
 
 - **Cell 05:** change `TARGET_ASSIGNEE = 203` to `201` or `202`.
 - **Cell 07:** change `ACTIVE_STATUSES` inside `$match` to `ACTIVE_STATUSES + ["resolved"]`.
-- **Cell 08:** in `restored.update_one(...)`, change `{"ticket_id": 1}` to `{"ticket_id": 4}`.
+- **Cell 08:** in `restored.update_one(...)`, change `"resolved"` to `"in_progress"`.
 
 ## Explain what you found
 
@@ -34,10 +28,11 @@ the concept guide on slide 18:
 
 ## Submit your saved Colab link
 
-Save the notebook with its output and your explanation. Give the instructor
-viewer access through **Share**, then paste your saved Colab notebook URL into
-Brightspace with one sentence saying what you changed and what happened. Check
-that no password or connection string appears in the notebook.
+If this notebook is not in your Drive yet, choose **File → Save a copy in
+Drive** now; the copy keeps your output and explanation. In that copy, give the
+instructor viewer access through **Share**, then paste its URL into Brightspace
+with one sentence saying what you changed and what happened. Check that no
+password or connection string appears in the notebook.
 
 **Optional:** for your portfolio, put the same explanation in a GitHub README
 (slides 18–19). If you already made a GitHub README today, you may submit that
