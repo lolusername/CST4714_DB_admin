@@ -31,7 +31,7 @@ weekly lab assigns it.
 - [Week 15 PDF handout](week_15_synthesis_careers.pdf)
 - [Week 15 transcript](week_15_synthesis_careers_transcript.md)
 - [Review notebook: Four Tickets, Two Different Totals](materials/notebooks/09_synthesis_review.ipynb)
-- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb) for the review and optional final-lab example; save a working copy in Drive.
+- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb) for the review and today's lab; save a working copy in Drive.
 
 Click **Open in Colab** above, or download the notebook for local Jupyter.
 Use your existing **MongoDB Atlas Free cluster** from Weeks 13–14. Colab runs
@@ -55,7 +55,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 ## Day 1: Integrated Review and Portfolio Project
 
-Use **slides 1-20** alongside the review notebook and individual concept lab.
+Use **slides 1-20** alongside the review notebook and today's lab.
 
 We start with four tickets and a dashboard whose staff counts do not equal its
 backlog. In the review notebook, we compare an Atlas ticket query with a
