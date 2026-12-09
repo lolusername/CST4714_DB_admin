@@ -71,23 +71,15 @@ Use one example from the review or another course concept. A single README with
 code examples is enough. Submit only its public or instructor-accessible URL and
 the lab's one-sentence description.
 
-## Demonstration Slots and Career Translation
+## Day 2: Show What Your Project Does
 
-Use **slides 21-28** for demonstrations and translating project work into
-specific professional explanations. Follow the section's Brightspace schedule
-for your one demonstration slot. Demonstrations may span available Week 15 and
-final-examination meetings; the whole class is not expected to fit into one
-100-minute meeting.
+Use **slides 21–28**. On slide 22, practice explaining a result to the person who will act on it. Slides 23–26 show how to use a result in a short professional explanation and answer a follow-up question. Slide 29 contains the three captioned videos for both days.
 
-Present the final project according to the
-[canonical final-project requirements](../final_project/README.md). Use prepared,
-redacted project material and a non-live fallback.
+**[Lab 2 — Rehearse a six-minute database demonstration](lab_02_demo_rehearsal.md).** Bring your project, one query you can explain, and a saved result. Rehearse the demonstration, practice switching to that result if the connection fails, and write two sentences about a decision and its evidence. Keep the notes with your project.
 
-Then practice turning one project decision into a resume bullet and an interview
-story. Keep it in your own notes or the concept artifact if useful. There is no
-additional reflection submission.
+Check Brightspace for your assigned presentation slot. If you present today, give the [required 5–7 minute demonstration](../final_project/README.md) once at that slot. If your slot is later, today is rehearsal. Slots can span Week 15 and final-examination meetings. Day 2 adds no separate submission.
 
-For support with the lab's explanation, use [Writing About Database Decisions](materials/assessments/critical_writing.md). Use the example to develop the response in your lab.
+The [writing example](materials/assessments/critical_writing.md) shows how to explain what one result establishes and what you still need to test.
 
 ## Optional Industry Extension: Sixty-Second Interview Recording
 
