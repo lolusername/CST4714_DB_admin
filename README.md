@@ -11,13 +11,13 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
-- **This week — Week 14, December 1 and 3:** [Open the project walkthrough and incident lesson](week_14/README.md). The first 50 minutes of Day 1 explain the final project. Then execute transactions and event delivery checks on Atlas Free, complete one incident-text response, and work on your existing final-project package.
+- **This week — Week 15, December 8 and 10:** [Open the Week 15 review, lab, and final demonstrations](week_15/README.md). Day 1 reviews the four-ticket notebook; its lab asks for **one link** (your Colab notebook or GitHub README) and **one sentence**. Day 2 is final-project demonstrations and rehearsal; check Brightspace for your slot.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
 - Short animated videos: each week's README has a **Videos** section, and the week's `videos/` folder holds the videos with subtitle files.
 - **[Midterm project: the whole midterm on one page](week_08/materials/assignments/midterm_project.md)** — due **Tuesday, November 3, 2026**
-- [Final cloud database project](final_project/README.md) ([PDF with rubric](final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**
+- [Final cloud database project](final_project/README.md) ([PDF with rubric](final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**. Submit in any format: a Colab link, GitHub repo, .zip, script, or URL.
 
 **Brightspace has announcements, deadlines, grades, and submission links.**
 

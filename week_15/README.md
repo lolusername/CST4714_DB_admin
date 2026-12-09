@@ -9,7 +9,7 @@ project, and specific interview story?
 
 - review a system through its model, queries, access, performance, and recovery;
 - present a final project without exposing credentials;
-- turn one course concept into a useful GitHub project;
+- change one input in the review notebook and explain what happened;
 - write a resume bullet and STAR-R interview story from work completed in class; and
 - identify one next skill without overstating production experience.
 
@@ -17,7 +17,7 @@ project, and specific interview story?
 
 Use [Chapter 15: Professional Communication Makes Technical Skill Visible](../Operating_Cloud_Databases.pdf).
 
-- **Before Day 1:** read the system review, worked SQL explanation, and portfolio-concept sections. Use them to build the single in-class concept guide.
+- **Before Day 1:** read the system review, worked SQL explanation, and portfolio-concept sections. They prepare you for today's lab: change one line in the review notebook and explain the result.
 - **Before Day 2:** read the demonstration and interview sections. Choose an explanation that accurately describes your own completed work.
 
 Bring one point you want clarified. Reading supports the in-class work; it does
@@ -53,7 +53,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 <!-- videos:end -->
 
-## Day 1: Integrated Review and Portfolio Project
+## Day 1: Integrated Review and Lab
 
 Use **slides 1-20** alongside the review notebook and today's lab.
 
