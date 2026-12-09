@@ -2,7 +2,7 @@
 
 Your audience has never opened your project. By the end of six minutes, they should know who uses it, how you represented the data, what one query tells them, and why one operating decision matters. Use the project you are already building. Keep today's notes in your existing project guide or personal notes.
 
-Check your **Brightspace presentation slot**. If you present today, use your class slot for your one required 5–7 minute demonstration. If your slot is later, use this lab to rehearse today and present at that scheduled meeting. The final package and rubric are in the [final-project brief](../final_project/README.md).
+Check your **Brightspace presentation slot**. If you present today, use your class slot for your one required 5–7 minute demonstration. If your slot is later, use this lab to rehearse today and present at that scheduled meeting. What to submit (any format) and the rubric are in the [final-project brief](../final_project/README.md).
 
 ## 1. Choose a question you can show someone · 8 minutes
 
@@ -37,4 +37,4 @@ In the first sentence, name the decision you made and one precise result that su
 
 Take the minute that was hardest to follow. Choose one improvement. You might enlarge a result row, replace a term with an example, or open the fallback before you begin. Run that minute again. Save the revised display and notes for your slot.
 
-**Before you leave, check that you have** one timed run, a locally available saved result, and a two-sentence explanation you can use when someone asks about your decision. Day 2 is in-class practice. Keep those materials for your scheduled demonstration and the final package; the lab adds no separate Brightspace upload or public repository.
+**Before you leave, check that you have** one timed run, a locally available saved result, and a two-sentence explanation you can use when someone asks about your decision. Day 2 is in-class practice. Keep those materials for your scheduled demonstration and your final project submission; the lab adds no separate Brightspace upload or public repository.

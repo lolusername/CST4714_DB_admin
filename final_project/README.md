@@ -11,10 +11,11 @@
   [rubric](#rubric-100-points) at the end of this page.
 - **Platform:** Supabase PostgreSQL, MongoDB Atlas, or both only when each
   platform has one clear job. Free tiers only.
-- **What you submit:** one package in Brightspace containing runnable code or a
-  notebook (the model/setup and at least four queries), a small seed dataset,
-  and one project guide of normally 400-600 words, as `README.md` or notebook
-  Markdown.
+- **What you submit:** your project in Brightspace, in **any format the
+  instructor can open**: a Colab link, a GitHub repository link, a .zip file, a
+  script file, or another URL. **A ZIP is not required.** It needs runnable code
+  or a notebook (the model/setup and at least four queries), a small seed
+  dataset, and one project guide of normally 400-600 words.
 - **What you present:** one 5-7 minute demonstration in your assigned slot
   during the Week 15 or final-examination meetings.
 - **Due:** Tuesday, December 22, 2026, submitted in Brightspace.
@@ -142,12 +143,19 @@ Only one demonstration is required.
 
 ## Submission
 
-GitHub is encouraged for weekly practice and portfolio work, but a public
-GitHub repository is not required for the final project.
+Submit your project in Brightspace in **whichever format is easiest for you**.
+Any one of these works, and you may upload more than one file:
 
-Submit one package containing your runnable code/notebook, its small seed dataset
-(embedded or in a file), and the project guide as `README.md` or Markdown cells
-inside the notebook. The code must contain the model/setup and four required
+- a **Colab notebook link** (choose **Share** and give the instructor viewer access);
+- a **GitHub repository link** (public, or private with the instructor added);
+- a **.zip file**;
+- a **script file**, such as `.sql` or `.py`, with its seed data; or
+- **another URL** the instructor can open.
+
+A ZIP is not required, and a public GitHub repository is not required. Whatever
+you submit must contain your runnable code or notebook, its small seed dataset
+(embedded or in a file), and the project guide as a README, notebook text cells,
+or a separate document. The code must contain the model/setup and four required
 queries. The guide includes the operational decisions and recovery steps.
 
 You do not need separate schema, seed, query, explanation, and runbook documents
@@ -175,7 +183,7 @@ by the instructor. Follow the course-specific review instructions in Brightspace
 | 12 | choose a platform and scenario; write a one-paragraph workload statement |
 | 13 | create the model, load seed data, and run the first two queries |
 | 14 | add index, access, recovery, and reliability work; review the rubric and address the highest-risk unfinished area |
-| 15 | present in your assigned slot and finish the package, due Tuesday, December 22 |
+| 15 | present in your assigned slot and submit your project in any format, due Tuesday, December 22 |
 
 Checkpoints are practice toward this assignment, not additional deliverables with
 different requirements.
@@ -203,10 +211,12 @@ Every item below comes from the requirements on this page.
   covers purpose, platform choice, model, query results, administrative
   decisions, recovery procedure, and one tradeoff.
 - [ ] No passwords, connection strings, API keys, or service-role keys anywhere
-  in the package.
+  in what you submit.
 - [ ] Files that let the instructor rebuild and inspect the work, unless
   instructor access was specifically arranged.
 - [ ] A 5-7 minute demonstration with a saved-output fallback.
+- [ ] Submitted in Brightspace in any format the instructor can open: a Colab
+  link, GitHub link, .zip, script, or other URL.
 
 ## Rubric: 100 Points
 
@@ -221,7 +231,7 @@ Every item below comes from the requirements on this page.
 
 ### How Each Area Is Scored
 
-Each area is scored on the evidence in your package and your demonstration.
+Each area is scored on the evidence in your submission and your demonstration.
 
 **Data model (25 points).** Full credit: the structure fits your workload and
 records; every model element for your path is present; relationships or
@@ -246,7 +256,7 @@ or presents a plan as tested when it was not.
 varied records; the data source is identified; the instructor can rebuild and
 inspect the work from your files or specifically arranged access; no secrets
 appear. Credit is reduced when records are too few or unrealistic, the source is
-not identified, the work cannot be rebuilt, or the package exposes a password,
+not identified, the work cannot be rebuilt, or the submission exposes a password,
 connection string, or key.
 
 **Written explanation (10 points).** Full credit: one guide explains purpose,
