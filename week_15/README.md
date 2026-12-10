@@ -1,24 +1,22 @@
-# Week 15: Synthesis, Portfolio Writing, and Final Presentations
+# Week 15: Ticket Reports and Recovery Checks
 
 ## The Week's Question
 
-How do you explain database skill through a safe demonstration, reproducible
-project, and specific interview story?
+How can the same four tickets produce different reports, and how would you check a recovered queue before dispatch uses it?
 
 ## What You Will Be Able to Do
 
-- review a system through its model, queries, access, performance, and recovery;
-- present a final project without exposing credentials;
-- change one input in the review notebook and explain what happened;
-- write a resume bullet and STAR-R interview story from work completed in class; and
-- identify one next skill without overstating production experience.
+- identify the tickets included in the backlog and in each agent’s workload;
+- change one input in the review notebook and explain the result;
+- compare source and recovered documents by ticket ID and status; and
+- use the dispatch query to decide whether the recovered queue is ready.
 
 ## Before Class: Assigned Reading
 
 Use [Chapter 15: Professional Communication Makes Technical Skill Visible](../Operating_Cloud_Databases.pdf).
 
 - **Before Day 1:** read the system review, worked SQL explanation, and portfolio-concept sections. They prepare you for today's lab: change one line in the review notebook and explain the result.
-- **Before Day 2:** read the demonstration and interview sections. Choose an explanation that accurately describes your own completed work.
+- **Before Day 2:** review the four records in the [data reference](DATA_REFERENCE.md). Which tickets would a dispatcher still see if ticket 1 changed from open to resolved?
 
 Bring one point you want clarified. Reading supports the in-class work; it does
 not add a separate reading report. Textbook practice is optional unless the
@@ -70,15 +68,11 @@ Complete the [Week 15 Lab: Explain one change in the ticket reports](lab_01_gith
 **Turn in one link** in Brightspace — your Colab notebook link **or** your GitHub README link —
 and **one sentence** saying what you changed and what happened. Either link counts.
 
-## Day 2: Show What Your Project Does
+## Day 2: Can dispatch use the recovered ticket queue?
 
-Use **slides 21–28**. On slide 22, practice explaining a result to the person who will act on it. Slides 23–26 show how to use a result in a short professional explanation and answer a follow-up question. Slide 29 contains the three captioned videos for both days.
+Start on **slide 21**. The instructor will show how the four-ticket export becomes a second collection and what changes when a copied ticket gets the wrong status. Compare the source and recovered queues, then check which ticket IDs each one would show to dispatch.
 
-**[Lab 2 — Rehearse a six-minute database demonstration](lab_02_demo_rehearsal.md).** Bring your project, one query you can explain, and a saved result. Rehearse the demonstration, practice switching to that result if the connection fails, and write two sentences about a decision and its evidence. Keep the notes with your project.
-
-Check Brightspace for your assigned presentation slot. If you present today, give the [required 5–7 minute demonstration](../final_project/README.md) once at that slot. If your slot is later, today is rehearsal. Slots can span Week 15 and final-examination meetings. Day 2 adds no separate submission.
-
-The [writing example](materials/assessments/critical_writing.md) shows how to explain what one result establishes and what you still need to test.
+**[Lab 2 — Check a recovered ticket queue](lab_02_demo_rehearsal.md).** Work individually for 40 minutes. Use Cell 08 in the Atlas notebook or the records and results printed in the lab. Test two possible statuses for ticket 1 and write a two-sentence release decision. Keep it in your class notes. There is no separate upload.
 
 ## Optional Industry Extension: Sixty-Second Interview Recording
 

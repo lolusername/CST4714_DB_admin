@@ -11,7 +11,7 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
-- **This week — Week 15, December 8 and 10:** [Open the Week 15 review, lab, and final demonstrations](week_15/README.md). Day 1 reviews the four-ticket notebook; its lab asks for **one link** (your Colab notebook or GitHub README) and **one sentence**. Day 2 is final-project demonstrations and rehearsal; check Brightspace for your slot.
+- **This week — Week 15, December 8 and 10:** [Open the Week 15 review and both labs](week_15/README.md). Day 1 reviews the four-ticket notebook; its lab asks for **one link** (your Colab notebook or GitHub README) and **one sentence**. On Day 2, follow an instructor-led ticket recovery check and complete an individual lab using Atlas or the supplied records.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
@@ -40,7 +40,7 @@ notebook or sample data. Week 13 combines its required work into one Thanksgivin
 - [Week 12: Reliability and Logical Recovery in Atlas](week_12/README.md)
 - [Week 13: Capacity, Sharding, and Python Integration](week_13/README.md)
 - [Week 14: Polyglot Incident Response and Final Project Clinic](week_14/README.md)
-- [Week 15: Synthesis, Portfolio Writing, and Final Presentations](week_15/README.md)
+- [Week 15: Ticket Reports and Recovery Checks](week_15/README.md)
 
 All 15 weeks are available. Use Brightspace for assigned deadlines and submissions.
 

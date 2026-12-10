@@ -1,40 +1,54 @@
-# Day 2 lab — Rehearse a six-minute database demonstration
+# Day 2 lab: Can dispatch use the recovered ticket queue?
 
-Your audience has never opened your project. By the end of six minutes, they should know who uses it, how you represented the data, what one query tells them, and why one operating decision matters. Use the project you are already building. Keep today's notes in your existing project guide or personal notes.
+A dispatcher asks, “Can I switch to the recovered queue and keep working?” Two collections each contain four tickets. You have 40 minutes to check whether they would give the dispatcher the same worklist. Work individually. Keep two sentences with your class notes when you finish.
 
-Check your **Brightspace presentation slot**. If you present today, use your class slot for your one required 5–7 minute demonstration. If your slot is later, use this lab to rehearse today and present at that scheduled meeting. What to submit (any format) and the rubric are in the [final-project brief](../final_project/README.md).
+## 1. Predict the queue · 5 minutes
 
-## 1. Choose a question you can show someone · 8 minutes
+These are the four source documents in `w15_tickets`. One document represents one support ticket. The dispatcher’s queue includes every ticket with status `new`, `open`, or `in_progress`, even when nobody has claimed it yet. List the ticket IDs you expect the dispatcher to see, in ascending order.
 
-Open the notebook or code for your own project, whether it uses Atlas, Supabase, or both. Pick one question that a person using your system would actually ask. Find one seed record that helps explain your result. Put the query and its output next to each other. Keep the rest of your queries available in the project package.
+| `_id` | `ticket_id` | `assignee_id` | `status` |
+|---:|---:|---:|---|
+| 1 | 1 | 201 | open |
+| 2 | 2 | 201 | resolved |
+| 3 | 3 | null | new |
+| 4 | 4 | 202 | open |
 
-For example, in the Week 15 ticket system a shift lead might ask, “Who has room to take the next ticket?” The staff report includes Agent 203 with zero active assignments. A report starting only from active tickets leaves that agent out. One specific row lets the audience see why the choice matters.
+## 2. Compare the source with the recovered copy · 10 minutes
 
-## 2. Prepare the evidence and a fallback · 10 minutes
+**In Colab:** Open your Drive copy of the [Week 15 Atlas notebook](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb). If you have a fresh runtime, run Setup A, then choose your own practice database in Setup B. Add B’s runtime IPv4 address with `/32` to your Atlas project’s IP access list, wait for **Active**, then run Setup C using your database login. Cell 01 clears `w15_staff`, `w15_tickets`, and `w15_restored` and reloads the fixture above. Run it if you need the starting records.
 
-- Open a shareable view of the model. Pick the two fields, related tables, or embedded document that your query depends on. Identify what one record represents.
-- Run your chosen query on your project's seed data, or open output saved from a previous run. Copy a short, readable result or take a cropped screenshot with the query and result visible. Keep this fallback locally where you can open it even if Colab or the network drops. Check the frame for connection strings, passwords, keys, personal records and secret settings.
-- Choose one operational decision you can explain. For example, if you verified a restore, show an identifier and field you compared on both sides. If you designed an index, show the query it should support. Call a planned check **planned**. A measured speed claim needs an actual measurement.
-- **Simulate the interruption.** Switch away from the live notebook, open the saved result, point to the same row or value, and explain what it shows. If a live query fails during the demo, say when you captured the saved output and continue from it.
+Run **Cell 08** with the status in `restored.update_one` set to `"resolved"`. It exports the tickets, restores them into `w15_restored`, compares them with the file, then deliberately edits one ticket in the copy. Find the two times Cell 08 checks the values. What happened between them?
 
-## 3. Deliver one timed run · 12 minutes
+**Using the supplied evidence:** If you are working on paper or the connection is unavailable, use these results from the same exercise. They are enough for every step.
 
-Use a six-minute timer. Pair up if a classmate is available, taking one turn each. You can also rehearse aloud on your own. A prepared notebook, code file, or saved result is enough to present from.
-
-| Time in your demonstration | What to show and explain |
+| Check in Cell 08 | Result |
 |---|---|
-| 0:00–0:45 | Name the user, their decision, and the question your project answers. |
-| 0:45–1:45 | Show one record and the model choice that lets your query use it. |
-| 1:45–3:15 | Show one query and its result. Point to a row, value, or missing case the audience should notice. |
-| 3:15–4:45 | Explain one index, access, or recovery decision. Show what you tested or explain how you would test it. |
-| 4:45–6:00 | State one lesson you learned, the tradeoff you accepted, and a useful next check. |
+| Initial restore matches saved file | True |
+| Ticket counts after the edit (saved, restored) | 4, 4 |
+| Complete values match saved file after the edit | False |
+| Source ticket 1 | assignee_id = 201, status = open |
+| Restored ticket 1 | assignee_id = 201, status = resolved |
 
-If you're watching an assigned presentation, ask “Which record convinced you?” or “What would make that result change?” afterward. For a solo rehearsal, answer one of them aloud as soon as the timer stops.
+Tickets 2, 3, and 4 have the same fields and values in both collections. Which check could have passed even though a request was about to disappear from the dispatcher's queue?
 
-## 4. Write two sentences and retry the weakest minute · 10 minutes
+## 3. Check what the dispatcher would actually see · 15 minutes
 
-In the first sentence, name the decision you made and one precise result that supports it. In the second, name a limitation or a check you would try next. A listener can help by telling you which value they remember and where they lost the thread. If you're working alone, cover your notes and see whether you can point to your evidence in 30 seconds.
+Apply the queue's status rule to both collections. In Colab, add a code cell immediately below Cell 08 and run the query below. On paper, cross out each row that fails the rule and write the IDs that remain. For the recovered queue, use the edited status for ticket 1. The query reads both collections and prints their ticket IDs in order.
 
-Take the minute that was hardest to follow. Choose one improvement. You might enlarge a result row, replace a term with an example, or open the fallback before you begin. Run that minute again. Save the revised display and notes for your slot.
+```python
+active = {"status": {"$in": ["new", "open", "in_progress"]}}
+for collection in (tickets, restored):
+    matches = collection.find(active, {"ticket_id": 1, "_id": 0})
+    ordered = matches.sort("ticket_id", 1)
+    print(collection.name, [row["ticket_id"] for row in ordered])
+```
 
-**Before you leave, check that you have** one timed run, a locally available saved result, and a two-sentence explanation you can use when someone asks about your decision. Day 2 is in-class practice. Keep those materials for your scheduled demonstration and your final project submission; the lab adds no separate Brightspace upload or public repository.
+Write down both lists. Which ticket would a dispatcher miss, and which status value explains why? Mark the evidence in your notes as **my Atlas run** or **supplied records**.
+
+Now change the experiment. Predict both lists if the copy of ticket 1 became `in_progress` instead of `resolved`. In Colab, change only the status in Cell 08's `restored.update_one` line, rerun Cell 08, then rerun your queue query. On paper, replace that one value in the copied row and repeat the two checks. Can the queue IDs match while the full documents still differ? Point to the specific field that settles it.
+
+## 4. Make the release decision · 10 minutes
+
+Return to the **first run**, where copied ticket 1 was marked `resolved`. Write two sentences to the dispatcher. In the first, recommend whether to switch to that copy and cite one ticket ID and the two statuses you compared. In the second, name a check you would run after rebuilding the copy and the result you would expect before switching.
+
+Keep the two sentences in your notebook or class notes. This is individual in-class practice with no separate upload. When you finish live work, Cell 09 closes the client. The practice collections stay in your Atlas database.
