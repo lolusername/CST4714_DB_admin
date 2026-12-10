@@ -1,28 +1,18 @@
-# Week 15: Course Review, Demonstrations, and Career Communication - Spoken Transcript
+# Week 15: Ticket Reports and Database Recovery - Spoken Transcript
 
 The transcript follows the slide order and includes source references.
 
 ## Slide 1
 
-Welcome to Week 15, our last week together. I want to start with a report that looks wrong. Look at the three lines on the slide. Three active tickets. Two assigned active tickets. One report to explain. The support dashboard says three tickets are active, but when you add up every staff member's active count, you get two. So is the database losing a ticket? Before anyone touches the code, we have to decide whether those two numbers should even be equal. A staff workload report and a full backlog report can both be correct and still be counting different things.
-
-We will work this out with just four tickets, so every record stays visible. On the way we will touch almost everything from the semester: filtering documents, lookup and array counts, a transaction we abort, grouping, and a restore whose document count matches even though a value is wrong.
-
-Here is the plan. Day 1 is this worked review, and then you build one individual GitHub concept guide, which is a single README. Day 2 is final demonstrations and interview practice. Your demonstration slot follows the schedule in Brightspace, and slots may continue into the final exam meeting. The final-project assignment is still the source of its requirements. Nothing today adds extra reports or asks you to build a new application.
+A dispatcher sees three active tickets. The staff workload screen accounts for two. Start with the four records and ask who owns the remaining ticket. On Thursday, open slide 21. We’ll use the same records to decide whether a recovered copy can go back into service.
 
 [Sources]
-- Course textbook, Chapter 15, and Notebook 09: Four Tickets, Two Different Totals.
+
+Week 15 review notebook, Cells 01–03 and 08.
 
 ## Slide 2
 
-Here is the frame for the whole review: six questions you can ask about any database system. They map onto the semester.
-
-Purpose comes first. Which user, and which decision, does this support? It comes first because the same stored facts can support different decisions. A manager assigning today’s work needs a different report from someone checking the unassigned backlog. Identify the records each person needs to see. Model: what does one record mean, and how do identities connect? In our example, staff and tickets are different populations. Protect: which bad states and which unauthorized actions are refused? Those are two different things. A constraint can reject a bogus status, but it does not decide who is allowed to close a ticket. Perform: which query shapes matter, and what measured work supports them? Compare the index against a specific query and workload. Recover: which failure do we tolerate, and how do we verify the restore? Reproduce: can someone else follow your setup without you handing them a password?
-
-Read the line at the bottom. One ticket report connects data meaning with operational decisions. You can use these six as a path through your final demonstration. You do not need equal time on each one. Pick the ones your project actually tests.
-
-[Sources]
-- Course textbook, Chapter 15, system-review framework.
+Start with the person who uses the data. A dispatcher needs to see every active ticket. A supervisor assigning work also needs to see who has no tickets. Which collection you start from changes the answer a report can give. Use the six questions on screen to connect that choice to a concrete check. For recovery, ask which ticket would disappear if its status in the restored copy were wrong.
 
 ## Slide 3
 
@@ -190,15 +180,7 @@ A document file does not recreate every collection setting. The source has its t
 
 ## Slide 16
 
-This Atlas notebook exercises queries, a transaction, validation and a document export. Other operational claims need their own tests.
-
-For access, run as the intended identity and check an allowed action and an expected denial. For performance, compare the same query, data and result before and after an index. For recovery, check the separate target's records and the rules the application needs. For multiple stores, compare the authoritative IDs and values with the derived copy.
-
-Use the relevant earlier lab when explaining Supabase row-level security or PostgreSQL lock diagnosis. This review does not reproduce either feature, and connecting to Atlas does not by itself test failover. In your demonstration, identify the environment and the exact operation that supports each claim.
-
-[Sources]
-- Course textbook, Chapters 6, 7, 8, 12, 14, and 15.
-- Canonical final-project assignment.
+The Week 15 fixture tests document validation, a transaction and a data-only restore. If you want to claim that access restrictions work, use the earlier lab that tested access under two roles. For an index claim, inspect a representative query plan. The four tickets give us enough information to check correctness. They give us very little information about performance under load.
 
 ## Slide 17
 
@@ -210,158 +192,71 @@ Source: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2
 
 ## Slide 18
 
-Now we shift to your Day 1 lab, the concept guide. This is what one looks like, and it all fits in a single README.
-
-Look at the title: "Why an active ticket is absent from a staff report." It is a question, and a concrete one. It tells the reader which question the example answers. Under it, one sentence saying the example uses a lookup and one unassigned ticket. Then a section called Example and result, with the small setup, the query, and the output. Then Explanation, where you explain the preserved population and the example you changed.
-
-Read the box at the bottom. Use this outline to document your own project. Your contribution is the explanation of a small change you understand. You could assign the unassigned ticket to someone else, add another staff member with no tickets, or compare the array-size and preserved-document counts. Or pick a different concept from the course entirely.
-
-The second line of the box lists what else a reader needs: the tool, the run order, cleanup, one limit, and source credit. If your example uses this notebook, say that it runs in Atlas through PyMongo in Colab. Each of those can be one sentence. You do not need separate files for setup, evidence, and reflection.
-
-[Sources]
-- Week 15 individual GitHub concept lab.
-- Course textbook, Chapter 15.
+Tuesday’s lab takes one line of code. Use Cell 05, 07 or 08 as described in the weekly handout. Before running it, write down your prediction. Then name the record or count that helped you check it. You can write the explanation directly in your Colab copy or use the README example on screen.
 
 ## Slide 19
 
-Here is how to build the guide entirely in the browser. No terminal, and no Git installed on your machine.
-
-Read the steps. Create a repository with a README, or open one you own. Open README.md and select the pencil icon. You need permission to change that repository. If you try to edit somebody else's, GitHub will offer to start a proposed contribution instead, and you do not need that.
-
-Third step: code goes inside fenced blocks. Look at the example on the right. Three backticks and the word python, then the query on its own line, then three backticks to close the block. The language label tells GitHub how to color the code. It does not run the code, and it does not check that it is right. Run the example in its stated environment to check the result.
-
-Then use Preview. Make sure the code stays inside its block, the expected result is clearly labeled, and your links work. Then Commit changes, with a message that says what you did. A commit records a version of the file. It does not turn a predicted result into an observed one.
-
-If the repository is public, open the link while signed out to make sure it works. If you keep it private, give me access, and if you are not sure which account to add, ask me in class. And never put a password or service key in the README to make an example easier to run. Use a clearly marked placeholder.
-
-[Sources]
-- https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files
-- Week 15 individual GitHub concept lab.
+For students choosing GitHub, the pencil opens the README editor. Preview the explanation and make sure the code is readable before committing. Check that the instructor can open your link. Students using Colab can share a viewer link to the notebook instead.
 
 ## Slide 20
 
-Here is the lab itself. It is individual work, and we do it in class.
-
-Read the four lines. Choose one concept and a small example. You can start from the review notebook, or use another course exercise you completed. Change one input or query, predict what will happen, then explain the result in your own words. Use the prediction to identify which part of the query controls the result, then compare it with the output. Put the example and the explanation in one README. Then review the files before you share them: no credentials, no real personal data, and any cleanup touches only your example's disposable data.
-
-If your guide is a worked explanation that you did not execute, label the result as predicted. That is a valid guide; a predicted result and an executed result should be labeled distinctly. And if you adapted course material, keep its credit and license notice.
-
-Now the submission box. Submit one public or instructor-accessible URL in Brightspace, with one sentence naming the concept and the result. That is the whole submission. And if an account or accessibility barrier keeps you off GitHub, the lab allows a local Markdown or code file instead. Talk to me in class.
-
-[Sources]
-- Week 15 individual GitHub concept lab.
+Use the Tuesday instructions on the Week 15 page. One accessible link and one sentence are the complete Brightspace turn-in. Thursday’s recovery exercise is individual practice with the same four tickets.
 
 ## Slide 21
 
-This starts the Day 2 material: final demonstrations. Use the canonical final-project assignment to check the requirements. Check Brightspace for your slot during Week 15 or the final exam meeting.
-
-Read the three lines. A user problem. A model and query you can explain. An operational decision you tested. That is the arc. Start with who needs what. For a support system, maybe staff need a current queue and a manager needs a workload summary. Show just enough of the model to explain one relationship or one document boundary. Then show a query whose result matters to that user, and say what one output row or document means.
-
-Then show one operational decision: an index comparison, an allowed and denied access test, or a restore and how you verified it. Tie the decision to the workload, and state the limitation that matters.
-
-Look at the second box. Present from your notebook, code, or prepared results. A new deck is optional. Keep a saved-output fallback in case the connection fails, and if you use it, say that it is a saved result. Never show a secrets page or paste a credential on the projector. A controlled result explained clearly beats improvising a risky account change in front of the room.
+Give the room the two counts and wait a moment before showing any records. A reasonable first answer is that nothing appears to be missing. Ask what the number four can tell us about ticket 1. It says nothing about whether that ticket is open. Today you will show the class how to test that distinction. Everyone will use the same records for individual practice.
 
 [Sources]
-- Canonical final-project assignment, Presentation and Submission sections.
-- Course textbook, Chapter 15.
+
+Week 15 notebook, Cell 08.
 
 ## Slide 22
 
-Here is one way to explain the review query: the support manager needs staff workload, including zero. I started from staff, matched tickets by assignee ID and filtered each array to active statuses. The result was one for Agent 201, one for Agent 202 and zero for Agent 203. Ticket three was active but unassigned, so I identified it separately in the backlog.
-
-That gives the listener the need, the query choices, the result and its implication. A follow-up can then change one fact: what if a staff member has two active tickets, or ticket three gets assigned? We can follow the same pipeline and check the prediction.
-
-Use your own project's records and observed output in the final demonstration. This paragraph is a worked explanation of the four-ticket review, rather than a script to copy unchanged.
+If you are connected to Atlas, point out the two handles in Cell 08: tickets and restored. The update_one call starts with restored. Ask which collection will change. Trace the three steps with your finger: the export captures the original state, the import recreates it, and the deliberate edit gives us a known recovery fault. The slide contains the setup if your connection is slow.
 
 [Sources]
-- Notebook 09, report and counterfactual results.
-- Course textbook, Chapter 15.
+
+Week 15 notebook, Cell 08.
 
 ## Slide 23
 
-The first resume bullet names a tool: used MongoDB in a database class. The second gives a reader something specific to discuss: diagnosed a zero-inclusive Atlas report using lookup and filtered arrays, then tested an assignment change to distinguish assigned work from the full backlog.
-
-The actions and result come from the review. The environment is MongoDB Atlas through PyMongo in Colab. If you use this example, explain how lookup preserves staff, why an empty array has size zero, and what the transaction experiment changed. Use wording that corresponds to the work you completed.
-
-You do not need an invented percentage to describe a useful technical result. Here, the result is a reproducible explanation of two different populations. If another lab provides a measured performance result, include the conditions and measurement from that lab.
+Read the output in the order Cell 08 produced it. True is from the moment the copy was first loaded. False is from the second comparison, after the edit. The records are sorted by ticket ID before the comparison, so a different return order does not explain the failure. We still need to identify which field differs and why it matters.
 
 [Sources]
-- Course textbook, Chapter 15, portfolio and resume writing.
-- Notebook 09, executed review example.
+
+Week 15 notebook, Cell 08.
 
 ## Slide 24
 
-STAR-R gives an investigation a clear order: situation, task, action, result and reflection. Here is the review in that form.
-
-The situation was a backlog count of three while staff counts summed to two. The task was to explain the difference while preserving the correct assignments. The action was to trace the lookup results and test an assignment inside a transaction. The result was that the unassigned ticket explained the difference, and aborting the transaction restored the starting state. The reflection was that a whole-backlog report needs an explicit unassigned category.
-
-The final part names a design implication, rather than repeating the result. Practice the outline using a piece of work you completed. Name the classroom setting, the observed values and the limit of the experiment, then prepare to explain the mechanism behind them.
+Cover the last row and give the class a minute to read the statuses. Ticket 2 is resolved in both places. Ticket 3 is new and unassigned, so the dispatcher must still see it. Ticket 4 remains open. The only changed value is ticket 1. Once the copy says resolved, unfinished work drops out of the dispatcher's queue.
 
 [Sources]
-- Course textbook, Chapter 15, STAR-R framework.
-- Notebook 09, assignment and rollback experiment.
+
+Week 15 data reference and Cell 08, default resolved trial.
 
 ## Slide 25
 
-Here is a typical follow-up: "What changes if ticket 3 is assigned to Agent 203?" Start with the changed assignment and follow its effect on each total.
-
-Ticket 3's assignee becomes 203. Its status stays new, so it is still active. Now read the answer on the slide. Agent 203's count changes from 0 to 1, because lookup now finds a qualifying ticket. The assigned active total changes from 2 to 3. The active total stays 3, because no ticket changed status, and nothing was inserted or removed. Agents 201 and 202 keep their count of one each. And rolling back restores the earlier assignment and report: Agent 203 back to zero, and the assigned total back to two.
-
-Look at the line at the bottom. Explain the mechanism, then identify the query or experiment that checks it. Here, that means running the report and the active-ticket query before, during, and after the transaction. Same queries, one deliberately changed fact.
-
-Why does this matter in an interview? Because you do not have to produce some unfamiliar command on the spot. State your assumption, follow the data through the operation, predict the result, and name the test. If the question changes something your experiment did not cover, say so. Name the next test that would resolve that uncertainty.
-
-[Sources]
-- Notebook 09, controlled assignment experiment.
-- Course textbook, Chapter 15, follow-up questions.
+This is an optional read-only cell to run immediately after the default Cell 08 trial. ACTIVE_STATUSES comes from Cell 01. find returns a cursor over matching tickets. The list expression pulls out just the ticket IDs, so we can see exactly which one has gone. The two iterations use the same filter and sort. Only the collection changes. If someone asks why the counts differ from slide 23, have them say what each count includes.
 
 ## Slide 26
 
-Another classic interview question: "Would you choose PostgreSQL or MongoDB?" The answer starts with the workload, and then you actually say what the workload is. Look at the table.
-
-First row: appointments share clients and time slots. Lots of shared facts, relationships, and rules about what is valid. So a reasonable starting design is relational tables, keys, constraints, and transactions. But be careful. Choosing PostgreSQL does not automatically stop overlapping appointments. You would still need an explicit scheduling rule, and you would test it.
-
-Second row: variable form snapshots that are read as complete records. That access pattern fits a document model, as long as you define clear identity and validation, and think about how large the documents can grow.
-
-Third row: both responsibilities exist. Then a second store might be justified, but only if its benefit pays for the synchronization and recovery work. You saw that cost last week in our incident, where a derived copy fell behind an accepted update in the source.
-
-Now read the bottom box. PostgreSQL can store JSON. MongoDB can reference documents. So "my data is JSON" does not decide anything. A format label alone does not decide which system fits. The decision comes from query shapes, relationships, transactions, access, growth, and recovery. State your assumptions and your tradeoffs. That is a strong answer, even without years of experience running both systems.
+Read the index lists at the end of Cell 08. The classroom source has a unique business key named unique_ticket_id as well as MongoDB’s _id index. A fresh restore target has only the default index. That matters for a future insert with a different _id and a duplicate ticket_id. A restored copy also needs the intended validation rules. The specific value resolved is legal. Even if the validator were present, it could not detect that this particular ticket should still be open.
 
 [Sources]
-- Course textbook, Chapters 9, 10, 14, and 15.
-- Canonical final-project platform options.
+
+Week 15 notebook, Setup C and Cell 08.
 
 ## Slide 27
 
-This table connects work you did in this course to responsibilities you will see in job postings. Read across each row.
-
-Correct a report and verify its population: that is application support and data analysis. Test a permission boundary: database administration and security support. Compare plans and index costs: backend development and database performance. Restore and check a separate target: database operations and recovery. Load data repeatedly without duplicate identities: data integration and engineering.
-
-The box at the bottom defines the scope of this comparison. These responsibilities overlap across roles. At a small company, one person might do all five. At a large one, they are split across teams. The O*NET profile for database administrators is a good reference for this vocabulary.
-
-So here is how to use a posting. Pick one action it asks for and connect it to one specific piece of your work. If it says troubleshooting, name the incident you investigated and the query that supported your diagnosis. If a posting mentions automation, describe your repeatable import or restore and the part you tested yourself.
-
-Your GitHub guide helps here. It is one small example you can discuss in depth, and depth in one clearly explained workflow gives a reader something real to evaluate.
+Give students 40 minutes. First have them trace the default resolved trial. For the second trial they change only the replacement status in the restored.update_one call to in_progress. Each run starts from the saved source. Walk around and ask which result they expect to change. Both open and in_progress count as active. If someone reports that the two copies therefore match, ask them to read ticket 1’s actual status on each side.
 
 [Sources]
-- https://www.onetonline.org/link/summary/15-1242.00
-- Course textbook, Chapter 15, skill matrix.
+
+Week 15 Day 2 recovery lab and Cell 08.
 
 ## Slide 28
 
-Last slide. What do you learn next? Choose one skill gap in a role that interests you.
-
-Read the three lines. Choose one skill to develop. Build one small experiment that addresses it. Describe the result and the next question it raises.
-
-Look at the example. If a role asks for operational scripting, you could automate a logical restore into a disposable target, check known records and constraints, and report a failure clearly. Why is that a good project? Because it builds on a workflow you already understand, the restore check from slide 15, and adds exactly one new responsibility, automation. Start with the manual procedure. Know what can change, what must stay untouched, and what success and failure look like. Then automate one piece. A script that reliably reports a mismatch is useful even on a small dataset. Scheduling and monitoring can come later, as separate steps.
-
-Keep the explanation next to the code: the environment, the input, the observed result, and the limit. If it fails, write down what failed and your next question. That record is an interview story.
-
-Read the last line. Expand a workflow you can demonstrate. That has been the whole course: define what the data means, choose a mechanism, predict, and check the actual result. Syntax and platforms will change. That habit transfers. Thank you for a great semester.
-
-[Sources]
-- Course textbook, Chapter 15, next-skill planning.
-- Course recovery and integration notebooks.
+Bring the room back to the two trials. With resolved, the queue loses an open request. With in_progress, the queue looks right but still misstates ticket 1’s status. Ask which check notices that second error. A defensible decision is to hold the switch, rebuild the copy from the saved state, compare the records, and run the dispatcher’s query again. Students write their own two sentences. There is no extra submission for this practice.
 
 ## Slide 29
 
