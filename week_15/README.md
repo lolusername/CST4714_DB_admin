@@ -70,9 +70,9 @@ and **one sentence** saying what you changed and what happened. Either link coun
 
 ## Day 2: Can dispatch use the recovered ticket queue?
 
-**[Lab 2 · Recovery investigation](lab_02_recovery_investigation.md)** takes 55 minutes. Slides 21–31 work through a restore, the choice of a recovery point, and a repair that could overwrite a newer assignment. Start Lab 2 together on slides 32–36. Use the first 20 minutes of the lab to examine the backup and test the dispatch queue. At slide 37, work independently for 35 minutes to find and repair the errors and verify your results. Use slide 38 for the five-minute debrief.
+**[Lab 2 · Who got the wrong ticket?](lab_02_recovery_investigation.md)** is a 25-minute individual exercise. The lecture ends on slide 36. Start the lab on slide 37. Compare the dispatcher’s queue with the agent assignments, repair one ticket in the recovered copy, and check who owns it afterward.
 
-[Open the Lab 2 notebook in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/11_recovery_investigation.ipynb). Keep your evidence and release decision in your notebook. If Atlas is unavailable, use the records in the same handout. There is no separate upload.
+[Open the Lab 2 notebook in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/11_recovery_investigation.ipynb). The handout includes the same case for working on paper. Keep your two-sentence finding in your notes.
 
 ## Optional Industry Extension: Sixty-Second Interview Recording
 
