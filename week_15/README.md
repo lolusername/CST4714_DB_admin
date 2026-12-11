@@ -29,7 +29,7 @@ weekly lab assigns it.
 - [Week 15 PDF handout](week_15_synthesis_careers.pdf)
 - [Week 15 transcript](week_15_synthesis_careers_transcript.md)
 - [Review notebook: Four Tickets, Two Different Totals](materials/notebooks/09_synthesis_review.ipynb)
-- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb) for the review and today's lab; save a working copy in Drive.
+- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/09_synthesis_review.ipynb) for Tuesday’s lab and the instructor’s worked example. Save a working copy in Drive.
 
 Click **Open in Colab** above, or download the notebook for local Jupyter.
 Use your existing **MongoDB Atlas Free cluster** from Weeks 13–14. Colab runs
@@ -70,11 +70,9 @@ and **one sentence** saying what you changed and what happened. Either link coun
 
 ## Day 2: Can dispatch use the recovered ticket queue?
 
-Start on **slide 21**. The instructor will show how the four-ticket export becomes a second collection and what changes when a copied ticket gets the wrong status. Compare the source and recovered queues, then check which ticket IDs each one would show to dispatch.
+**[Lab 2 · Recovery investigation](lab_02_recovery_investigation.md)** takes 55 minutes. After the instructor walks through the four-ticket restore on slides 21–26, work individually to find two errors, repair the affected records, and verify the result.
 
-**[Lab 2 — Check a recovered ticket queue](lab_02_demo_rehearsal.md).** Work individually for 40 minutes. Use Cell 08 in the Atlas notebook or the records and results printed in the lab. Test two possible statuses for ticket 1 and write a two-sentence release decision. Keep it in your class notes. There is no separate upload.
-
-**[Next section · Extended recovery investigation (55 minutes)](lab_02_recovery_investigation.md).** Use this version when assigned by your instructor. Investigate two faults the dispatch queue misses, repair the recovered records, and verify the result. [Open the investigation in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/11_recovery_investigation.ipynb).
+[Open the Lab 2 notebook in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/11_recovery_investigation.ipynb). Keep your evidence and release decision in your notebook. If Atlas is unavailable, use the records in the same handout. There is no separate upload.
 
 ## Optional Industry Extension: Sixty-Second Interview Recording
 

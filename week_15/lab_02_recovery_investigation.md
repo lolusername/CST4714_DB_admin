@@ -1,4 +1,4 @@
-# Recovery investigation · 55 minutes
+# Lab 2 · Recovery investigation (55 minutes)
 
 Dispatch wants to switch to a recovered ticket database. The restored collection has four tickets, and the dispatch screen shows three active requests. A supervisor asks a different question: “Can I trust this copy to tell me who is working on each request?” You have a saved backup and one disposable Atlas collection to investigate.
 
