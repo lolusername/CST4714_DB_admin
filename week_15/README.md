@@ -74,6 +74,8 @@ Start on **slide 21**. The instructor will show how the four-ticket export becom
 
 **[Lab 2 — Check a recovered ticket queue](lab_02_demo_rehearsal.md).** Work individually for 40 minutes. Use Cell 08 in the Atlas notebook or the records and results printed in the lab. Test two possible statuses for ticket 1 and write a two-sentence release decision. Keep it in your class notes. There is no separate upload.
 
+**[Next section · Extended recovery investigation (55 minutes)](lab_02_recovery_investigation.md).** Use this version when assigned by your instructor. Investigate two faults the dispatch queue misses, repair the recovered records, and verify the result. [Open the investigation in Colab](https://colab.research.google.com/github/lolusername/CST4714_DB_admin/blob/main/week_15/materials/notebooks/11_recovery_investigation.ipynb).
+
 ## Optional Industry Extension: Sixty-Second Interview Recording
 
 This activity is optional, ungraded, and does not add a submission.
