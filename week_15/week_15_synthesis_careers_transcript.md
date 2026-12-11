@@ -172,19 +172,19 @@ There’s a related question about status. The source validator can reject a wor
 
 ## Slide 27
 
-Now it’s your turn to investigate the copy. Open the lab link for your section on the Week 15 page. Start by making a prediction in your notes before you run anything. Which ticket IDs should dispatch see? Keep that first list where you can read it again.
+Open Lab 2 on the Week 15 page and follow its link to Notebook 11, the recovery investigation. The supervisor has a different question for you than the dispatcher had for me. The dispatcher wanted to know which jobs were open. The supervisor wants to know whether each agent is seeing the right assignments. Could the queue look right while somebody is doing the wrong work?
 
-For the status experiment on this slide, run the resolved case first. Write down the two queues. Now change the replacement value to in_progress and run it again. This time look at two things separately. Does the ticket appear in the queue? Does its recovered status match the one in the saved file? Write down what you actually saw for each question.
+You have 55 minutes to investigate. Connect in A, then use the saved tickets in B to predict what both people should see. When you compare the copy, match tickets by their ID. For each value you think is wrong, write down what you found and what the backup says belongs there. That’s the evidence you’ll use to choose your repairs.
 
-If you’re working from the extended investigation, use its recovered collection and follow the same idea. When a check passes, keep the evidence and try a check that looks at a different part of the record. Your job is to find what dispatch or the person assigning work could get wrong.
+Run each repair twice and keep both results. If the second attempt changes nothing, how can you tell whether the first one worked? Read the tickets again. If you’re tracing the case on paper, apply the same filters to the records in your handout and mark your counts as predictions.
 
 ## Slide 28
 
-Would you send the dispatcher back to the recovered queue you first inspected? Give me your answer in two sentences. In the first one, name the ticket and the value that changed your decision. Somebody who hasn’t been in this room should be able to read that sentence and understand what could happen to a real support request.
+Imagine the next dispatcher has just arrived and wants to start assigning work. What can you tell them about the repaired records? Pick one ticket. Give them its ID, the value you found when you opened the case, and the value you actually read back after the repair. Explain why someone on the next shift would care about that difference.
 
-Use the second sentence to tell that person what would convince you to release the copy. “I’d test it again” leaves them guessing. Which copy would you read? What would you compare it with? What result would let you say the repair worked?
+Now give them one question that checking the four records couldn’t answer. For example, if someone tried to create another ticket with the same business ticket number tomorrow, what would you inspect to find out whether the database would refuse it?
 
-Keep those sentences with the evidence in your lab notes. The next person on shift needs to know why you made the call. The ticket number, the field, and the result of the check give them something they can go back and verify.
+Write that handoff beside your results. A person reading it should be able to tell what you verified today and which check they still need to run before putting a real service back into use.
 
 ## Slide 29
 
