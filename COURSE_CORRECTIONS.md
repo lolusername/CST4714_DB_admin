@@ -4,7 +4,7 @@
 
 **Submit the [final project](final_project/README.md) in Brightspace by Tuesday, December 22, 2026.** No live or recorded presentation, slide deck or sign-up is required. This correction supersedes earlier references to presentations in the syllabus, textbook, slides and assignment. If you already submitted the required project materials, you are done.
 
-The demonstration example in Chapter 15 and the Week 15 video on explaining a technical decision are optional career practice.
+The demonstration example on page 172 of the [textbook](Operating_Cloud_Databases.pdf) and the [Week 15 video on explaining a technical decision](week_15/videos/README.md) are optional career practice.
 
 ## Earlier course updates
 
@@ -175,7 +175,7 @@ reporting lesson. Week 3 and the Week 8 review include keys and constraints.
 For Week 5 Lab 2, submit the sharing link to your completed saved Colab copy and
 give the instructor viewer access, as the lab page explains.
 
-Follow the [Week 13 holiday plan](week_13/README.md#fall-2026-holiday-week-plan)
+Follow the [Week 13 holiday plan](week_13/README.md#one-100-minute-meeting)
 and the [final project submission checklist](final_project/README.md#before-you-submit-checklist). These adjustments
 add no separate graded reports or checkpoint submissions. For Supabase Free,
 submit reproducible final-project files; no paid Dashboard role is required.
