@@ -16,6 +16,7 @@ How can the same four tickets produce different reports, and how would you check
 ## Before Class: Assigned Reading
 
 Use [Chapter 15: Professional Communication Makes Technical Skill Visible](../Operating_Cloud_Databases.pdf).
+The demonstration example in this chapter is optional interview practice.
 
 - **Before Day 1:** read the system review, worked SQL explanation, and portfolio-concept sections. They prepare you for today's lab: change one line in the review notebook and explain the result.
 - **Before Day 2:** review the four records in the [data reference](DATA_REFERENCE.md). Which tickets would a dispatcher still see if ticket 1 changed from open to resolved?

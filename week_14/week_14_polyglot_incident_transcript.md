@@ -4,7 +4,7 @@ Spoken explanations synchronized with the PowerPoint speaker notes. Day 1 uses s
 
 ## Slide 1
 
-Keep the final-project assignment open beside these slides. We are going to work through what you will build and how someone else will check it. The project is due Tuesday, December twenty-second. Brightspace has the submission link and your individual presentation slot.
+There’s no final presentation. Submit your project in Brightspace by Tuesday, December twenty-second. If you’ve already turned in all the required materials, you’re done. Open the assignment with me and let’s look at what I’ll check when I open your files.
 
 I will use an equipment-loan tracker as a running example. A staff member wants to see who has each item and which loans are overdue. You can use a different scenario. The point of the example is to make the requirements concrete enough that you can recognize them in your own project.
 
@@ -16,7 +16,7 @@ Imagine handing your project to a person who has never seen it. They open the fi
 
 For the equipment example, an open loan connects a borrower to an item and a due date. A query can show the loans that need staff attention today. The model gives that query reliable information to work with. Your explanation then tells the reviewer why you stored those facts together or separately.
 
-This is an individual project worth forty percent of the course grade. A notebook or script is enough to demonstrate the work. You may build a website if it helps your scenario, but the grading focuses on the database model, queries, and operational decisions. You can complete the whole project using either Supabase PostgreSQL or MongoDB Atlas. Choose a scope you can finish, test, and explain comfortably.
+This is an individual project worth forty percent of the course grade. You can submit the whole project in a notebook or script. You may build a website if it helps your scenario, but the grading focuses on the database model, queries, and operational decisions. You can complete the whole project using either Supabase PostgreSQL or MongoDB Atlas. Choose a scope you can finish, test, and explain comfortably.
 
 ## Slide 3
 
@@ -94,17 +94,17 @@ You can keep all of that in a well-organized notebook. Separate overlapping repo
 
 ## Slide 11
 
-You will give one demonstration lasting five to seven minutes in your assigned slot. Choose a query that makes the purpose of the system easy to see. For the equipment tracker, overdue loans would let us explain the user, the relevant fields, and the result in one continuous example.
+When I open your project, I want to be able to follow the work you’ve already done. You don’t need to present it in class, sign up for a time, rehearse, make slides or record a demo.
 
-Show enough of the model for that query to make sense. Then explain one operational decision and one lesson you learned while building or checking the system. Your notebook or code and results can be the presentation. Slides are optional.
+Suppose you’re sending me a Colab link. It opens for you because you own the notebook. Check the sharing settings to make sure I can open it too. If you’re uploading a ZIP, try opening the copy you plan to send. Is the seed file still there?
 
-Keep a saved result available in case the cloud connection fails. If you use it, identify it as output from a previous run. Before presenting, check that the screen and saved files contain no credentials.
+For our equipment tracker, I’d look for the overdue-loans query and its result. Then I’d read the guide to see why those loans count as overdue. You can put that explanation right beside the result in the same notebook.
 
-Submit reproducible files as the default review path. A public GitHub repository is optional. Instructor access to a cloud project requires a specific arrangement. Supabase Free users can use the reproducible-files path. Brightspace will tell you when to present and where to submit your package.
+Keep passwords and connection strings out of the files and saved output. Submit the link or files in Brightspace by Tuesday, December twenty-second. If you’ve already submitted the required materials, you’re done.
 
 ## Slide 12
 
-The rubric gives the data model twenty-five points. Queries account for twenty, and operations and reliability account for another twenty. Seed data and reproducibility are fifteen. The written explanation and the presentation are ten each, for a total of one hundred.
+The project rubric still totals one hundred points. The model is worth twenty-five, queries twenty, and operations and reliability another twenty. Seed data and reproducibility are worth fifteen, and the guide is worth ten. You’ll see a ten-point presentation row at the bottom. That requirement is waived. There’s nothing extra to do for it.
 
 Use those categories to decide what to fix next. Suppose your model and queries already work, but your recovery guide ends at the export command. You have a specific gap in the operations section. Writing the restore steps and expected checks would make that part of the package more complete.
 
@@ -408,7 +408,7 @@ Open your existing final-project package. We have now used a connection check to
 
 If your main query already returns the expected answer, look at the operational requirements around it. Perhaps the index explanation needs its actual query and plan. Perhaps the recovery instructions describe an export but stop before restoring and verifying it. Choose the unfinished item that most limits the package's usefulness to another reader.
 
-The following slides offer examples for access, index choices, recovery, and the demonstration. Work in your existing notebook, code, or project guide. The final-project assignment remains the requirements source, and a project using only one platform remains a complete option. Today's clinic helps you finish that package and creates no additional submission.
+The following slides offer examples for access, index choices, recovery and checking a query result. Work in your existing notebook, code, or project guide. The final-project assignment remains the requirements source, and a project using only one platform remains a complete option. Today's clinic helps you finish that package and creates no additional submission.
 
 ## Slide 42
 
@@ -452,13 +452,13 @@ Apply this to the platform choice you actually made. For a one-platform project,
 
 ## Slide 46
 
-Rehearse the demonstration as a sequence someone can follow. Begin with the purpose and enough of the model to understand one query. Before running it, say what question it answers and what one result represents. Afterward, point to a result you checked against the sample records.
+Let’s test the overdue-loans query from the beginning of class. Imagine today is December fifteenth. The equipment desk gives borrowers the whole day to return an item. Which of these three loans should staff follow up on?
 
-Next, explain one operational decision. You might show why you chose an index, how a permission boundary behaved, or what you checked after a separate restore. Connect the result to the claim it supports.
+Loan A was due yesterday and is still open. That one belongs on the list. Loan B is due today, so the borrower still has time. Loan C was due yesterday, but the desk already has the item back. Only A should appear.
 
-Include one lesson learned. A query you corrected or a limitation you discovered can make this concrete. Explain how you noticed it and what you changed or would check next.
+If B shows up, look at the date comparison. Less than or equal to today includes things due today. We want strictly before today. If C shows up, check whether the query also looks at the return status.
 
-Keep saved output available in case the connection fails. Identify when and where that result came from if you use it. You can present directly from the notebook or script, and slides remain optional. Practice the path once with credentials hidden so that the five-to-seven-minute demonstration stays focused on the database work.
+Try that with a query you’ve already written. Pick a record that should appear and one that should stay out, then compare your prediction with the result. If they disagree, you have a specific condition to investigate. This is a way to check your work. There’s nothing new to turn in.
 
 ## Slide 47
 
@@ -468,15 +468,15 @@ If a query returns the wrong count, trace a few records through it and correct t
 
 Work on the earliest unresolved dependency. You may need to correct the sample data before a query result can be evaluated, for example. Write the result and any remaining limitation into the guide you already have.
 
-As I come around, be ready to show the specific item you chose and the check you are using to evaluate it. Continue individually in the existing project package. At the end, you should be able to explain what changed and what your next action will be.
+Keep working in the same notebook, code or guide. As I come around, I can help you check a result or work through a problem you’ve hit.
 
 ## Slide 48
 
-Before we finish, choose one result from today's work that you can explain. If you completed the incident experiment, describe how changing the event order and version guard affected the document you read from Atlas. If you worked on the project, show the check you completed and what it established.
+Before we finish, choose one result from today's work that you can explain. If you completed the incident experiment, describe how changing the event order and version guard affected the document you read from Atlas. If you worked on the project, think about the check you completed and what it established.
 
 Keep the setting clear when you describe the incident later. The PostgreSQL-to-MongoDB timeline was supplied evidence. Our executable transaction and delivery experiment used separate collections in one Atlas cluster. We did not operate the case's production worker or messaging service.
 
-If a connection or operation remains unresolved, state the last step that succeeded and the next check you need. Then identify your next project action. Follow Brightspace for the final-project review instructions and your assigned presentation slot.
+If a connection or operation remains unresolved, identify the last step that succeeded and the next check you need. For the final project, submit your existing work in Brightspace by Tuesday, December twenty-second. There’s no final presentation.
 
 ## Slide 49
 

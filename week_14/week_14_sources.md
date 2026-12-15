@@ -46,7 +46,7 @@ Sources are separate from the spoken script. The final-project assignment contro
 
 - [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
-## Slide 11: One focused demonstration
+## Slide 11: How to submit your project
 
 - [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md)
 
@@ -106,91 +106,103 @@ Sources are separate from the spoken script. The final-project assignment contro
 - CST4714 Notebook 08, Atlas transaction exercise.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/transactions/
 
-## Slide 24: Idempotency and ordering are different properties
+## Slide 24: Where the notebook and database run
+
+- [Week 14 Atlas connection lab](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/lab_02_atlas_connection.md) and [Notebook 08b](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08b_atlas_connection_check.ipynb).
+
+## Slide 25: Connect in this order
+
+- [Week 14 Atlas connection lab](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/lab_02_atlas_connection.md) and [Notebook 08b](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08b_atlas_connection_check.ipynb).
+
+## Slide 26: Read the result and explain the connection
+
+- [Week 14 Atlas connection lab](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/lab_02_atlas_connection.md) and [Notebook 08b](https://github.com/lolusername/CST4714_DB_admin/blob/main/week_14/materials/notebooks/08b_atlas_connection_check.ipynb).
+
+## Slide 27: Idempotency and ordering are different properties
 
 - CST4714 textbook, Chapter 14, and Notebook 08 delivery experiment.
 
-## Slide 25: A version guard rejects stale deliveries
+## Slide 28: A version guard rejects stale deliveries
 
 - CST4714 Notebook 08, real Atlas resident collection.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 26: Predict the default Atlas delivery trace
+## Slide 29: Predict the default Atlas delivery trace
 
 - CST4714 Notebook 08, real Atlas resident collection.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 27: Reordered delivery exposes the stale-write bug
+## Slide 30: Reordered delivery exposes the stale-write bug
 
 - CST4714 Notebook 08, real Atlas resident collection.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 28: Complete state and changes require different handling
+## Slide 31: Complete state and changes require different handling
 
 - CST4714 textbook, Chapter 14, complete-state and delta-event comparison.
 
-## Slide 29: MongoDB can compare and update atomically
+## Slide 32: MongoDB can compare and update atomically
 
 - CST4714 Notebook 08, real Atlas resident collection.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 30: Zero matches has several possible explanations
+## Slide 33: Zero matches has several possible explanations
 
 - CST4714 Notebook 08, real Atlas resident collection.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/
 - https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 
-## Slide 31: The architecture case follows one event
+## Slide 34: The architecture case follows one event
 
 - CST4714 Week 14 lab, supplied incident record.
 
-## Slide 32: Repair follows the authoritative direction
+## Slide 35: Repair follows the authoritative direction
 
 - CST4714 Week 14 lab and Chapter 14 incident response.
 
-## Slide 33: Equal counts can conceal three different problems
+## Slide 36: Equal counts can conceal three different problems
 
 - CST4714 Notebook 08, Atlas reconciliation and candidate collections.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find/
 
-## Slide 34: A separate candidate preserves the repair direction
+## Slide 37: A separate candidate preserves the repair direction
 
 - CST4714 Notebook 08, Atlas reconciliation and candidate collections.
 - https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find/
 
-## Slide 35: Industry/Career Connection — Netflix
+## Slide 38: Industry/Career Connection — Netflix
 
 - https://netflixtechblog.com/dblog-a-generic-change-data-capture-framework-69351fb9099b
 
-## Slide 36: Individual experiment: a delayed old event
+## Slide 39: Individual experiment: a delayed old event
 
 - CST4714 Week 14 lab and Atlas Notebook 08, Cell 05.
 
-## Slide 37: Lab submission: one incident update
+## Slide 40: Lab submission: one incident update
 
 - CST4714 Week 14 lab submission instructions.
 
-## Slide 38: Final project operations clinic
+## Slide 41: Final project operations clinic
 
 - CST4714 final-project assignment and Week 14 project clinic.
 
-## Slide 39: Access tests depend on the identity
+## Slide 42: Access tests depend on the identity
 
 - CST4714 textbook, Chapter 6, and final-project access requirement.
 - https://supabase.com/docs/guides/database/postgres/row-level-security
 - https://www.mongodb.com/docs/atlas/security-add-mongodb-users/
 
-## Slide 40: An index decision begins with one query
+## Slide 43: An index decision begins with one query
 
 - CST4714 textbook, Chapters 7 and 11, and final-project index requirement.
 - https://www.postgresql.org/docs/current/using-explain.html
 - https://www.mongodb.com/docs/manual/reference/explain-results/
 
-## Slide 41: A restore test answers more than a backup command
+## Slide 44: A restore test answers more than a backup command
 
 - CST4714 textbook, Chapters 8 and 12, and final-project recovery requirement.
 - https://www.postgresql.org/docs/current/app-pgdump.html
@@ -198,23 +210,23 @@ Sources are separate from the spoken script. The final-project assignment contro
 - https://www.mongodb.com/docs/atlas/backup-restore-cluster/
 - https://www.mongodb.com/docs/database-tools/mongodump/
 
-## Slide 42: Two stores need an explicit recovery order
+## Slide 45: Two stores need an explicit recovery order
 
 - CST4714 textbook, Chapter 14, recovery order and ownership.
 
-## Slide 43: A demonstration another person can follow
+## Slide 46: Does the query return the right loans?
 
-- CST4714 final-project presentation requirement and Week 14 clinic.
+- [Final Cloud Database Project](https://github.com/lolusername/CST4714_DB_admin/blob/main/final_project/README.md) and Week 14 equipment-loan example.
 
-## Slide 44: Individual clinic work
+## Slide 47: Individual clinic work
 
 - CST4714 final-project assignment and Week 14 README.
 
-## Slide 45: Explaining a database incident in an interview
+## Slide 48: Explaining a database incident in an interview
 
 - CST4714 textbook, Chapters 14 and 15, and Notebook 08.
 
-## Slide 46: This week's videos
+## Slide 49: This week's videos
 
 - CST4714 supplied Week 14 notebook, lab, and course materials.
 

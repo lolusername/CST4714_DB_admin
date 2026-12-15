@@ -1,5 +1,7 @@
 # Week 14: Polyglot Incident Response and Final Project Clinic
 
+**No final presentation is required.** Submit your project in Brightspace by **Tuesday, December 22, 2026**. You do not need a time slot, live demo, recording, slides or rehearsal. If you already submitted the required materials, you’re done.
+
 ## The Week's Question
 
 When PostgreSQL and MongoDB disagree, how do we identify the authoritative fact,
@@ -76,10 +78,10 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 **First 50 minutes: the [final project](../final_project/README.md) ([PDF](../final_project/final_project.pdf)).** Follow slides **1–13**
 with the assignment open. Review the platform choices, small data model, seed
-data, four queries, operational decisions, recovery plan, package, demonstration,
+data, four queries, operational decisions, recovery plan, submission,
 and 100-point rubric. Students may create realistic sample records or use a
 small public dataset with its source cited. One platform is a complete project
-path. The project is due **Tuesday, December 22, 2026**; presentation slots come from Brightspace.
+path. The 10-point presentation item on the rubric is waived. There is no extra work for that item.
 
 | Minutes | Work | Slides |
 |---|---|---|
@@ -87,7 +89,7 @@ path. The project is due **Tuesday, December 22, 2026**; presentation slots come
 | 5–12 | Platform, workload, scope, and seed data | 3–5 |
 | 12–22 | Model and four useful queries | 6–7 |
 | 22–34 | Index, access, logical recovery, and reliability | 8–9 |
-| 34–43 | One organized package and the 5–7 minute demonstration | 10–11 |
+| 34–43 | What to submit in Brightspace and how to check that your files open | 10–11 |
 | 43–50 | Rubric, questions, and the next project task | 12–13 |
 | 50–65 | Authoritative status, a derived copy, and the outbox | 14–19 |
 | 65–75 | Setup A–C and Cell 01: connect to Atlas and inspect the practice documents | 20 |
