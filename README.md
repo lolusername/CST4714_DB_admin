@@ -11,13 +11,15 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
+**No final presentation is required.** Submit your [final project](final_project/README.md) in Brightspace by **Tuesday, December 22, 2026**. You do not need to sign up for a time, speak in class, record a demo or make slides. This correction supersedes earlier instructions.
+
 - **Week 16** · [Cloud database trends and careers](week_16/README.md). Consider the cost, privacy and recovery questions behind a campus AI search tool, then explore [paid internships, NYC jobs and research opportunities](week_16/opportunities.md). There is no Week 16 lab or submission.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
 - Weeks 1–15 include short videos and subtitles in each week's `videos/` folder.
 - **[Midterm project: the whole midterm on one page](week_08/materials/assignments/midterm_project.md)** — due **Tuesday, November 3, 2026**
-- [Final cloud database project](final_project/README.md) ([PDF with rubric](final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**. Submit in any format: a Colab link, GitHub repo, .zip, script, or URL.
+- [Final project checklist and rubric](final_project/README.md) · [Download the PDF](final_project/final_project.pdf). Submit a Colab link, GitHub repository, .zip, script or another accessible URL.
 
 **Brightspace has announcements, deadlines, grades, and submission links.**
 

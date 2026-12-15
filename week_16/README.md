@@ -2,7 +2,7 @@
 
 The campus help desk wants students to ask questions in plain English and get answers from past support cases. Would you approve the launch? We’ll look at what the database stores, who can see it, what happens when something breaks and how much the service costs. Then we’ll connect those decisions to jobs, internships and research.
 
-**There is no lab or submission for Week 16.** The [final project](../final_project/README.md) is due Tuesday, December 22, 2026, in Brightspace.
+**No final presentation is required.** Submit the [final project](../final_project/README.md) in Brightspace by Tuesday, December 22, 2026. You do not need a time slot, recording or slides. Week 16 has no lab or separate submission.
 
 ## Class materials
 

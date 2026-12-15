@@ -1,5 +1,7 @@
 # Week 15: Ticket Reports and Recovery Checks
 
+**No final presentation is required.** Submit your [final project](../final_project/README.md) in Brightspace by Tuesday, December 22, 2026. There is no sign-up, recording or slide deck to prepare.
+
 ## The Week's Question
 
 How can the same four tickets produce different reports, and how would you check a recovered queue before dispatch uses it?
@@ -47,7 +49,7 @@ Short silent animations with captions (3 for this week). Each has a subtitle fil
 
 - [SQL reference: four tickets, two totals](videos/01_four_tickets_two_totals.mp4) (1:32): This SQL comparison explains why three active tickets and staff counts totaling two can both be correct. Trace the LEFT JOIN and its counting conditions, then compare the populations with the required Atlas notebook.
 - [From lab evidence to a portfolio bullet](videos/02_evidence_to_bullet.mp4) (1:11): Use the Atlas review query, its zero-inclusive counts, and an assignment transaction that is read back and aborted to write a portfolio bullet and a STAR-R story. Name the classroom environment and the results you observed.
-- [Presenting a technical decision](videos/03_presenting_a_decision.mp4) (1:19): Answer "why did you add that index?" with decision, result, and tradeoff, reason through "PostgreSQL or MongoDB?" from stated assumptions, and plan a demonstration with a safe, non-live fallback.
+- [Presenting a technical decision](videos/03_presenting_a_decision.mp4) (1:19) is optional interview practice. It shows how to explain an index choice or a database tradeoff to an interviewer.
 
 <!-- videos:end -->
 

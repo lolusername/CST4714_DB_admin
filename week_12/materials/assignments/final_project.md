@@ -1,5 +1,5 @@
 # Final Cloud Database Project
 
-The final project has moved to the top level of the course repository:
-**[final_project/README.md](../../../final_project/README.md)**, with its
-[PDF](../../../final_project/final_project.pdf).
+**No final presentation is required.** Submit the project in Brightspace by Tuesday, December 22, 2026.
+
+[Current final project instructions](../../../final_project/README.md) · [Download the PDF](../../../final_project/final_project.pdf)

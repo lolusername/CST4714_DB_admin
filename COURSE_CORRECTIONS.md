@@ -1,6 +1,14 @@
 # Corrections to the Course Materials
 
-Updated December 2, 2026. The [textbook PDF](Operating_Cloud_Databases.pdf)
+## December 15 · No final presentation
+
+**Submit the [final project](final_project/README.md) in Brightspace by Tuesday, December 22, 2026.** No live or recorded presentation, slide deck or sign-up is required. This correction supersedes earlier references to presentations in the syllabus, textbook, slides and assignment. If you already submitted the required project materials, you are done.
+
+The demonstration example in Chapter 15 and the Week 15 video on explaining a technical decision are optional career practice.
+
+## Earlier course updates
+
+The [textbook PDF](Operating_Cloud_Databases.pdf)
 includes the earlier October corrections and the updated Chapter 12 Atlas backup
 availability explanation. The class-plan and submission changes belong here
 and in the weekly materials; the textbook remains an independent study resource.
@@ -168,7 +176,7 @@ For Week 5 Lab 2, submit the sharing link to your completed saved Colab copy and
 give the instructor viewer access, as the lab page explains.
 
 Follow the [Week 13 holiday plan](week_13/README.md#fall-2026-holiday-week-plan)
-and the final project's Brightspace demonstration schedule. These adjustments
+and the [final project submission checklist](final_project/README.md#before-you-submit-checklist). These adjustments
 add no separate graded reports or checkpoint submissions. For Supabase Free,
 submit reproducible final-project files; no paid Dashboard role is required.
 

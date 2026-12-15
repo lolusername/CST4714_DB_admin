@@ -22,7 +22,7 @@ Use the Atlas review query, its zero-inclusive counts, and an assignment transac
 
 [![Presenting a technical decision](03_presenting_a_decision.png)](03_presenting_a_decision.mp4)
 
-Answer "why did you add that index?" with decision, result, and tradeoff, reason through "PostgreSQL or MongoDB?" from stated assumptions, and plan a demonstration with a safe, non-live fallback.
+This optional interview example shows how to explain an index choice or a database tradeoff. No final project presentation is required.
 
 [Watch](03_presenting_a_decision.mp4) · [Subtitles](03_presenting_a_decision.srt)
 

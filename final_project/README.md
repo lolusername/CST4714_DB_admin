@@ -1,7 +1,10 @@
 # Final Cloud Database Project
 
-**[Download this page as a PDF](final_project.pdf).** The project is due
-**Tuesday, December 22, 2026**. The submission link and presentation slots are in Brightspace.
+**No final presentation is required.** Submit your project in Brightspace by **Tuesday, December 22, 2026**. You do not need to present in class, record a demonstration, make slides or sign up for a time slot.
+
+This December 15 clarification supersedes earlier instructions. If you already submitted the required project materials, you are done.
+
+**[Download this page as a PDF](final_project.pdf).**
 
 ## At a Glance
 
@@ -16,8 +19,6 @@
   script file, or another URL. **A ZIP is not required.** It needs runnable code
   or a notebook (the model/setup and at least four queries), a small seed
   dataset, and one project guide of normally 400-600 words.
-- **What you present:** one 5-7 minute demonstration in your assigned slot
-  during the Week 15 or final-examination meetings.
 - **Due:** Tuesday, December 22, 2026, submitted in Brightspace.
 - **Not part of the project:** weekly labs, the Week 14 incident response, and
   the checkpoints below are classwork. They add no extra project deliverables.
@@ -129,18 +130,6 @@ administrative decisions, recovery procedure, and one tradeoff. Use results
 from your own project rather than a generic product comparison. This same guide
 serves as your operations runbook; do not write two overlapping reports.
 
-### Presentation
-
-Prepare a 5-7 minute demonstration that shows the system's purpose, model, one
-query, one operational decision, and one lesson learned. You may present directly
-from your notebook or code and results. A separate slide deck is optional.
-Keep a saved-output fallback, and do not show live credentials.
-
-The instructor will post individual presentation slots in Brightspace across the
-available Week 15 and final-examination meetings. Follow your assigned slot;
-presentations for the whole section need not fit into Week 15's second meeting.
-Only one demonstration is required.
-
 ## Submission
 
 Submit your project in Brightspace in **whichever format is easiest for you**.
@@ -159,8 +148,7 @@ or a separate document. The code must contain the model/setup and four required
 queries. The guide includes the operational decisions and recovery steps.
 
 You do not need separate schema, seed, query, explanation, and runbook documents
-when a clearly organized notebook or script already contains them. Include a
-separate presentation only if you chose to make one.
+when a clearly organized notebook or script already contains them.
 
 Use reproducible files as the default verification path; instructor access is an
 alternative only when specifically arranged:
@@ -183,7 +171,7 @@ by the instructor. Follow the course-specific review instructions in Brightspace
 | 12 | choose a platform and scenario; write a one-paragraph workload statement |
 | 13 | create the model, load seed data, and run the first two queries |
 | 14 | add index, access, recovery, and reliability work; review the rubric and address the highest-risk unfinished area |
-| 15 | present in your assigned slot and submit your project in any format, due Tuesday, December 22 |
+| 15 | check that the instructor can open your project and see your query results |
 
 Checkpoints are practice toward this assignment, not additional deliverables with
 different requirements.
@@ -214,7 +202,6 @@ Every item below comes from the requirements on this page.
   in what you submit.
 - [ ] Files that let the instructor rebuild and inspect the work, unless
   instructor access was specifically arranged.
-- [ ] A 5-7 minute demonstration with a saved-output fallback.
 - [ ] Submitted in Brightspace in any format the instructor can open: a Colab
   link, GitHub link, .zip, script, or other URL.
 
@@ -227,11 +214,11 @@ Every item below comes from the requirements on this page.
 | Operations and reliability | 20 | index, access, recovery, verification, and tradeoff decisions are specific and technically plausible |
 | Seed data and reproducibility | 15 | data is realistic; files or approved access allow verification; secrets are absent |
 | Written explanation | 10 | decisions use project results and acknowledge tradeoffs |
-| Presentation | 10 | demonstration is focused, understandable, and technically accurate |
+| Presentation (waived) | 10 | No presentation or extra submission is required for this item. |
 
 ### How Each Area Is Scored
 
-Each area is scored on the evidence in your submission and your demonstration.
+The instructor will review your submitted project materials. The presentation requirement is waived.
 
 **Data model (25 points).** Full credit: the structure fits your workload and
 records; every model element for your path is present; relationships or
@@ -264,10 +251,3 @@ platform choice, model, query results, administrative decisions, recovery
 procedure, and one tradeoff, using your own project's results. Credit is reduced
 when topics are missing, the guide is a generic product comparison, or the
 explanation is split across overlapping reports.
-
-**Presentation (10 points).** Full credit: a focused 5-7 minute demonstration
-of purpose, model, one query, one operational decision, and one lesson learned
-that is technically accurate, uses a saved-output fallback when needed, and
-shows no live credentials. Credit is reduced when a required element is missing,
-the demonstration is much shorter or longer than 5-7 minutes, a statement is
-inaccurate, or a credential is shown.
