@@ -45,5 +45,6 @@ That answer describes a check someone could repeat. For your own example, choose
 |---|---|
 | A first paid internship | [CUNY Career Launch and other student programs](opportunities.md#internships) |
 | Work during the semester or after graduation | [NYC jobs and search terms](opportunities.md#jobs) |
+| Working in a museum, a library, a college or a public agency | [Paid opportunities and less obvious job titles](opportunities.md#careers-outside-a-tech-department) |
 | Working with faculty or applying to graduate school | [Research and graduate study](opportunities.md#research-and-graduate-study) |
 | Talking to a recruiter | [A project example and a question you can adapt](opportunities.md#talking-about-your-work) |

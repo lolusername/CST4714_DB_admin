@@ -4,6 +4,8 @@
 
 If you’re still in school, check how much time you’ll have left **after** an internship. If you’re graduating, look at the experience requirements for the lowest level in a posting. A single job ad can describe several levels with different qualifications.
 
+**Interested in museums, public service or working on campus?** The [library, museum, college and city options](#careers-outside-a-tech-department) include several early January deadlines.
+
 ## Internships
 
 ### Looking for your first paid internship?
@@ -46,11 +48,42 @@ Each link goes to the employer. Look for **Minimum Qualifications**, **Preferred
 
 Try one phrase at a time. Set a location and schedule you can manage. If a listing asks for experience you don’t yet have, reuse one of its duties as your next search term.
 
+## Careers outside a tech department
+
+A museum can own one painting, keep six photographs of it and lend it to three exhibitions. How many objects should appear in the inventory? The same distinction between a ticket and its updates matters here. Try searching by the records you want to work with.
+
+### Four paid opportunities with January deadlines
+
+**January 3 · NYC Office of Management and Budget, personnel records.** The College Aide helps organize employee records in SharePoint, process files when people join or leave and follow retention rules. This in-person Manhattan position pays $17.50 an hour for up to 17 hours a week during the semester. The office asks for Word and Excel skills, a cover letter and current enrollment or acceptance at an accredited college. Check the enrollment, work authorization and residency conditions. [College Aide, job 809845](https://cityjobs.nyc.gov/job/college-aide-personnel-management-and-administration-in-manhattan-jid-48977)
+
+**January 4 · Library of Congress, remote Junior Fellows.** Look up **project 08** if you like tracing where a dataset came from, or **project 11** if you like organizing the descriptions that make scanned materials searchable. The paid program runs May 17–July 23, 2027, for 40 hours a week. Check the mandatory May 17 orientation against your finals. The remote track requires U.S. citizenship, work from the U.S. or its territories, and current enrollment in an accredited degree program or graduation during 2026. Read the project requirements, then prepare your résumé, transcript or qualifying registrar documentation and responses to the vacancy questions. [Remote projects and application](https://www.usajobs.gov/job/894643100) · [Junior Fellows program](https://www.loc.gov/internships-and-fellowships/overview/junior-fellows-program/)
+
+**January 11 at 6 p.m. ET · NYC Urban Fellows.** Recent graduates work full time in city agencies or mayoral offices for nine months. The 2027–28 fellowship offers a $37,355 stipend. The bachelor’s degree window runs from spring 2025 through spring 2027. If you finish in May 2027, check this before ruling yourself out. Think about a service question you could answer for a city agency, such as which requests have been waiting longest for a response. [Eligibility](https://www.nyc.gov/site/dcas/employment/urban-fellows-eligibility-requirements.page) · [Dates and stipend](https://www.nyc.gov/site/dcas/employment/urban-fellows-program-information.page) · [Application](https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-nyc-urban-fellows.page)
+
+**January 13 at 5 p.m. ET · The Met, summer internships.** Past projects include updating collection databases, digitizing records and helping researchers find archived material. Browse departmental placements before choosing what to write about. The museum pays $26 an hour for 35 hours a week or, for a limited number of part-time placements, 14 hours a week. The program runs June 4–August 13, 2027. Undergraduate sophomores, juniors and seniors are eligible, as are certain graduate students and recent graduates. U.S. work authorization is required. Both recommendations must arrive by the deadline, including one from an instructor who knows your academic work. [Department examples](https://www.metmuseum.org/opportunities/internships/departmental-placement-areas) · [Eligibility and application](https://www.metmuseum.org/opportunities/internships/summer-internships-for-undergraduate-and-graduate-students)
+
+### Titles that rarely say “database”
+
+These are search terms. Use the actual posting to check which duties and qualifications apply.
+
+| Where to look | Search terms | A question the team might ask |
+|---|---|---|
+| [CUNY campuses](https://cuny.jobs/) | `college assistant`, `registrar`, `enrollment services` | Which students appear twice because they registered for two sections? |
+| A college research or assessment office | `institutional research assistant`, `assessment coordinator` | Does the graduation report count each student once, even if they changed majors? |
+| [City agencies](https://cityjobs.nyc.gov/) and nonprofits | `program assistant`, `constituent services`, `program evaluation` | Did 80 visits represent 80 different people? Which cases are still waiting? |
+| Museums and libraries | `collections assistant`, `digital archives`, `metadata assistant` | Can a visitor find an object under both its current title and an older one? |
+| Hospitals and university labs | `research data coordinator`, `clinical research assistant` | Which follow-ups are overdue? Who is allowed to see identifying information? |
+| Fundraising offices | `advancement services`, `gift processing`, `donor database assistant` | Do two gifts belong to one donor or to two people with similar names? |
+
+When you read a posting, look for **reconcile**, **maintain records**, **track participation**, **audit**, or **prepare reports**. Those verbs can point to work you already understand, even when the team uses Excel or a specialized records system.
+
 ## Research and graduate study
 
 **Try research at City Tech.** Look up a professor whose interests overlap with a question you have. A starting point for the ticket example is data science and social impact. Ask about a meeting and the next Emerging Scholars cycle. The mentor directory lists research interests. Faculty availability varies by term. [Find a mentor](https://openlab.citytech.cuny.edu/undergraduateresearch/find-a-mentor/) · [Undergraduate research programs](https://www.citytech.cuny.edu/research/undergradute-research.aspx)
 
 > Professor [name], I’m a City Tech student studying database administration. I’m interested in how service requests with no updates can disappear from reports. I saw your work on [specific topic]. Are you taking undergraduate researchers next term, or is there a paper you’d suggest I read first?
+
+**Find a project outside your major.** Browse the [CUNY undergraduate research directory](https://www.cuny.edu/financial-aid/scholarships/prestigious-scholarships/undergraduate-research-opportunities/) and [Queens College’s research opportunity database](https://www.qc.cuny.edu/academics/ougr/database-of-undergraduate-research-opportunities/). Try a field you already care about, such as public health or history. Follow the link to the host program to check the current cycle and whether City Tech students can apply. A useful first question for a faculty member is “How do you check whether the same person or item appears under two different names in your data?”
 
 **Summer computing research at CSI and Hunter.** Registration opens **January 18, 2027**. The program offers a **$6,000 stipend**. Applicants need a STEM major, a GPA of at least 3.0, U.S. citizenship or permanent residency, sophomore year completed and continued undergraduate enrollment in fall 2027. Choose two projects and ask for two recommendations, including one from a professor in your major. The application also calls for a personal statement, résumé, transcript and proof of medical insurance. [Research Experiences for Undergraduates](https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu)
 

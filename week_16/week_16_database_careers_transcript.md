@@ -186,7 +186,23 @@ Now look at a part of the posting I’d read especially carefully. It has an ent
 
 If you’ve worked with a community program, read those duties carefully and see how your experience lines up. If your only relevant experience is a class project, you can use this listing to find better search terms and look for a student role with a different experience requirement. A résumé line about SQL can demonstrate the technical part of the work. The experience requirement is a separate question.
 
-## Slide 16. How to approach a faculty mentor
+## Slide 16. Where else could you use database skills?
+
+If you put SQL in the search box every time, you can miss jobs you’d actually enjoy. Let me give you three places where I’d try a different search.
+
+Start right here on campus. Suppose a student changes sections on Friday. On Monday, they appear on the new roster and the old one. If you work in the registrar’s office, you might have to check the student ID, the effective date of the change and when each report last ran. Maybe one list is a day behind. You’ll need to figure that out before anybody changes the student’s record. On the CUNY jobs site I’d search for registrar coordinator, then try student records.
+
+At a community program, you might be the person who puts together the monthly report for the organization funding it. If I tell you we logged eighty visits, how many people came through the door? We could have forty people who each came twice. A program coordinator might need both numbers. The difference matters if somebody uses that report to decide how many new people the program reached.
+
+Now picture a museum. A photograph comes back from a loan. A collections assistant checks the number on the object against the loan record and records where the photograph went. Two prints may have the same title. Which field would you trust to tell them apart? That’s the job a unique identifier does for you.
+
+If that last example caught your attention, take a look at the link to the Met. Its Rubio Butterfield program pays twenty-six dollars an hour for summer 2027. Current sophomores, juniors and seniors are among the groups who can apply. The full-time schedule is thirty-five hours a week, and a limited number of part-time internships run fourteen hours a week. Check the department descriptions to see where you might use those skills. A placement in collections depends on what the museum has available.
+
+The deadline is January thirteenth, 2027, at five p.m. Eastern. Both recommendation letters have to arrive by then, including one from a professor or instructor who knows your academic work. If this one interests you, I’d ask about letters before the semester ends.
+
+The roles in the table are examples of job titles you can search. The day-to-day tools might be a campus records system or a museum catalog. When you read the duties, look for a moment when someone has to decide whether the records make sense. You may already have a good story about doing that.
+
+## Slide 17. How to approach a faculty mentor
 
 Let’s say you’d like to work with data, but you haven’t decided whether you want an industry job or graduate school. Working on a research question with a faculty member can give you a way to try that kind of work while you’re still here.
 
@@ -198,7 +214,7 @@ Here’s an email I’d be happy to receive. “Professor, I saw your work on th
 
 Keep it true to your own work and to the person’s interests. A directory entry tells you whom to ask. You still need to find out whether they have space, how many hours they expect and whether the work carries pay or credit.
 
-## Slide 17. Summer research at CSI and Hunter College
+## Slide 18. Summer research at CSI and Hunter College
 
 You may see the letters R E U when you look for summer programs. They stand for Research Experiences for Undergraduates. Here’s a concrete example that you can look up through the College of Staten Island and Hunter College.
 
@@ -210,7 +226,7 @@ Suppose all of that fits. The part I’d start on now is the recommendation lett
 
 The program lists a six-thousand-dollar stipend. The page gives January eighteenth as the opening date. That’s when registration begins. Put a separate reminder on your calendar to check the deadline and read the project descriptions. Which two projects can you explain an interest in, and which part of your background would help you get started?
 
-## Slide 18. Is graduate school a good next step?
+## Slide 19. Is graduate school a good next step?
 
 If you’re finishing your degree, you’ve probably had somebody ask whether you’re going straight to graduate school. I’d turn that around and ask what you’d like to be able to do a year from now that you can’t do yet.
 
@@ -222,7 +238,7 @@ Then I’d look at the actual course schedule. Can you attend the classes you’
 
 There are two dates on this slide for the fall 2027 application rounds. Check the program’s page for the round that fits you. A conversation with the department can save you a lot of guessing about prerequisites.
 
-## Slide 19. Is the opportunity worth your time?
+## Slide 20. Is the opportunity worth your time?
 
 Here’s a situation that comes up all the time. Somebody forwards you a screenshot. It says there’s a paid summer internship in New York. The job title sounds good, the organization’s name looks familiar and there’s a deadline in January. What else do you need before you start writing?
 
@@ -234,7 +250,7 @@ I’d save the original description, the deadline and a record of what I sent. I
 
 If someone asks you to pay for a job or deposit a check and send part of it elsewhere, stop there. Verify the opportunity independently before you give anyone financial information.
 
-## Slide 20. A question a recruiter can answer
+## Slide 21. A question a recruiter can answer
 
 Think back to that reporting internship we made up. The description said twelve hours a week on site. You’re free Tuesday and Thursday afternoons. You could write, “Hi, I’m interested. Can you tell me more about the internship?” It’s a perfectly reasonable thing to wonder, but it leaves the person reading it to guess what you need.
 
@@ -246,7 +262,7 @@ If the posting gives clear application instructions, use that route. You don’t
 
 What would you ask if your concern were the work itself? You might ask, “What’s an example of a report the last intern helped prepare?” That gives you something concrete to listen for when they describe the job.
 
-## Slide 21. What would you like to do next?
+## Slide 22. What would you like to do next?
 
 Before we finish, think about the next conversation you’d like to have. It could be with a recruiter, a professor, somebody at the career center, or a person you already know who works with data.
 
