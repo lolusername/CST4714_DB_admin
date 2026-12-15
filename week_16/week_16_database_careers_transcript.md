@@ -1,6 +1,6 @@
 # Week 16, Database Careers and Opportunities
 
-This transcript follows the spoken text in the PowerPoint notes. The slides and PDF include the opportunity links.
+This transcript follows the spoken text in the PowerPoint notes. [Open the full list of opportunity links](README.md#opportunity-links) or [check eligibility and application details](opportunities.md).
 
 ## Slide 1. Database careers and opportunities
 

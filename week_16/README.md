@@ -9,6 +9,37 @@ What can you say in an interview when your database experience comes from class?
 - [PowerPoint](week_16_database_careers.pptx) · [PDF slides](week_16_database_careers.pdf) · [Transcript](week_16_database_careers_transcript.md)
 - [Internships, NYC job postings, research programs and application dates](opportunities.md)
 
+## Opportunity links
+
+The links below open the employer or program website. The [student guide](opportunities.md) explains eligibility, pay and what to prepare. Dates are for 2027 and were checked December 15, 2026.
+
+### January deadlines
+
+| Apply by | Opportunity |
+|---|---|
+| Jan 3 | [NYC Office of Management and Budget · Personnel records College Aide, 809845](https://cityjobs.nyc.gov/job/college-aide-personnel-management-and-administration-in-manhattan-jid-48977) |
+| Jan 4 | [Library of Congress · Remote Junior Fellows, including projects 08 and 11](https://www.usajobs.gov/job/894643100) · [Program overview](https://www.loc.gov/internships-and-fellowships/overview/junior-fellows-program/) |
+| Jan 9 | [NYC Department of Correction · Data Analyst, 815316](https://cityjobs.nyc.gov/job/data-analyst-in-queens-jid-50217) |
+| Jan 11, 6 p.m. ET | [NYC Urban Fellows application](https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-nyc-urban-fellows.page) · [Eligibility](https://www.nyc.gov/site/dcas/employment/urban-fellows-eligibility-requirements.page) · [Dates and stipend](https://www.nyc.gov/site/dcas/employment/urban-fellows-program-information.page) |
+| Jan 13, 5 p.m. ET | [The Met · Paid summer internships](https://www.metmuseum.org/opportunities/internships/summer-internships-for-undergraduate-and-graduate-students) · [Departments and example projects](https://www.metmuseum.org/opportunities/internships/departmental-placement-areas) |
+| Jan 21, first round | [City College · MS in Data Science and Engineering](https://www.ccny.cuny.edu/dse) · Second round closes May 22 |
+| Jan 24 | [NYC Office of Management and Budget · Applications Development, 813085](https://cityjobs.nyc.gov/job/analyst-applications-development-in-manhattan-jid-49687) |
+| Jan 26 | [NYC Design and Construction · College Aide, 811650](https://cityjobs.nyc.gov/job/college-aide-in-queens-jid-49627) |
+
+### Internships and academic opportunities
+
+- [CUNY Career Launch](https://www.cuny.edu/about/administration/offices/ocip/students/careerlaunch/) opens January 11. Apply by February 11 for the best chance, or February 22 at the latest.
+- [CSI and Hunter · Summer computing research](https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu) opens registration January 18.
+- Apply for [NASA’s summer OSTEM internships](https://www.nasa.gov/learning-resources/internship-programs/) by March 1.
+- [MongoDB · Software Engineering Intern, AMER](https://www.mongodb.com/careers/jobs/8209134) · [All student and graduate roles](https://www.mongodb.com/company/careers/students-and-graduates)
+- [CUNY internships and recent-graduate fellowships](https://www.cuny.edu/employment/student-jobs/internships/cuny-internship-programs/) · [City Tech Handshake](https://citytech.joinhandshake.com/)
+- [City Tech faculty mentors](https://openlab.citytech.cuny.edu/undergraduateresearch/find-a-mentor/) · [Emerging Scholars and other research programs](https://www.citytech.cuny.edu/research/undergradute-research.aspx)
+- [CUNY undergraduate research directory](https://www.cuny.edu/financial-aid/scholarships/prestigious-scholarships/undergraduate-research-opportunities/) · [Queens College research opportunity database](https://www.qc.cuny.edu/academics/ougr/database-of-undergraduate-research-opportunities/)
+
+### More places to look
+
+[CUNY Jobs](https://cuny.jobs/) · [NYC Jobs](https://cityjobs.nyc.gov/) · [City Tech Professional Development Center](https://www.citytech.cuny.edu/pdc/) · [Résumé and appointment help](https://www.citytech.cuny.edu/pdc/students.aspx) · [FTC job scam guidance](https://consumer.ftc.gov/articles/job-scams)
+
 ## A quick review
 
 Three support tickets arrived over the weekend. Ticket 1001 had three updates, 1002 had one, and 1003 had none. On Monday a report shows five rows. How many people submitted requests? The records only tell us how many **tickets** arrived. One person could have opened several.
