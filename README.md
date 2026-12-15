@@ -11,7 +11,7 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
-- **Week 16** · [Database review and career opportunities](week_16/README.md). See how a ticket report becomes an interview example, then explore [paid internships, NYC jobs and research opportunities](week_16/opportunities.md). There is no Week 16 lab or submission.
+- **Week 16** · [Cloud database trends and careers](week_16/README.md). Consider the cost, privacy and recovery questions behind a campus AI search tool, then explore [paid internships, NYC jobs and research opportunities](week_16/opportunities.md). There is no Week 16 lab or submission.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
@@ -41,7 +41,7 @@ notebook or sample data. Week 13 combines its required work into one Thanksgivin
 - [Week 13: Capacity, Sharding, and Python Integration](week_13/README.md)
 - [Week 14: Polyglot Incident Response and Final Project Clinic](week_14/README.md)
 - [Week 15: Ticket Reports and Recovery Checks](week_15/README.md)
-- [Week 16: Database Review and Career Opportunities](week_16/README.md)
+- [Week 16: Cloud Database Trends and Career Opportunities](week_16/README.md)
 
 Use Brightspace for assigned deadlines and submissions.
 

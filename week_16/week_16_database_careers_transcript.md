@@ -2,69 +2,81 @@
 
 This transcript follows the spoken text in the PowerPoint notes. [Open the full list of opportunity links](README.md#opportunity-links) or [check eligibility and application details](opportunities.md).
 
-## Slide 1. Database careers and opportunities
+## Slide 1. A cloud database for the campus help desk
 
-Suppose you’re at a career fair and someone asks, “What have you worked on lately?” You’re holding a résumé, there’s a line behind you, and you have about as long as it takes for someone to read the top half of that page. What would you tell them about this course?
+It’s the first day of registration. Students are trying to get on the campus Wi-Fi, and the help desk keeps getting variations on the same question. “I changed my password. Why can’t I get online?”
 
-If you said, “I learned SQL and MongoDB,” I’d probably ask you one more question. “Great. What did you use them for?” That’s the question I want to spend some time on today. It comes up in interviews, in emails to faculty, even in a conversation with a friend who knows about an opening where they work.
+Imagine the college asks you to sit in on a meeting about replacing the ticket system. Someone wants to move the records into a cloud database. Somebody else has a suggestion. “We’ve already answered most of these questions. Could we let students ask an AI assistant and have it look up the answer?”
 
-We’ll take a few minutes to work through a small reporting problem together. I’ll use that same example to read a job description, write a line for a résumé and answer an interview question. Then we’ll look at some actual places to search, including a few places you can start here at City Tech.
+Would you be comfortable turning that on tomorrow? What would you need to know first?
 
-You can put your laptop away if you like. There’s no lab today and there’s nothing new to turn in. If you have a particular job in mind, keep the title in your head. When we get to the examples, I’d like to hear whether you can see any of your own work fitting that job.
+I’d probably start by asking what the assistant can search. A public help page is one thing. A technician’s private notes about a particular student are a very different thing. Both might contain a perfectly good explanation of how to reconnect a laptop.
 
-## Slide 2. How many tickets came in?
+And we still have all the ordinary work of running the desk. A student needs to know whether anybody has looked at their request. The supervisor wants an accurate count. If the system goes down during registration, somebody has to know how to bring it back.
 
-It’s Monday morning. Somebody on the support team asks, “How many requests did we get over the weekend?” A coworker pulls a report and sends back a count of five. You open the list and see three tickets. Now the coworker is sitting across from you, and you have to figure out why the two of you are getting different numbers.
+Let’s spend a few minutes on those decisions. Then I want to come back to a question someone might ask you at a career fair. “What have you worked on lately?” You’ll have several ways to answer that by the time we get through this one example.
 
-Look at the ticket IDs first. We’ve got 1001, 1002 and 1003. For this example, those are all the tickets that came in over the weekend. The table next to them holds events. Every time somebody adds a comment or changes an assignment, the application can record another event against the same ticket.
+There’s no lab today and nothing new to turn in. If there’s a job or an internship you’ve been wondering about, keep it in mind. We’ll look at where you might use the same skills.
 
-Follow 1001 for me. How many times do you see it over on the right? Three. How many requests did that person submit? One. We’ve already got a way to explain part of the difference.
+## Slide 2. What should one record represent?
 
-Now look for 1003 on the right. There’s no event for it yet. Does the request still exist? Sure. It might even be the first one you’d want to see if you were taking over the desk on Monday.
+Let’s start with the request a supervisor might make on Monday morning. “How many tickets came in over the weekend?” Here’s the whole weekend in three lines.
 
-So we have three requests, four events, and somebody’s telling us the answer is five. What would the report have to do to produce that fifth row? Think about which table you’d start with if the requirement said to keep every ticket.
+Ticket 1001 got three updates. A technician took the ticket, wrote a comment and closed it. Ticket 1002 got one update. Ticket 1003 is sitting there waiting for somebody to look at it. How many requests did the desk get? Three. How many updates did the team record? Four.
 
-## Slide 3. Why the join returns five rows
+Now imagine we have a tickets table and an events table. We join them on the ticket ID and tell SQL to keep every ticket. That’s a left join. Ticket 1001 comes back three times, once for each update. Ticket 1002 gives us one row. Ticket 1003 gives us a row too, with an empty spot where the event ID would go. Five rows altogether.
 
-Start on the left with ticket 1001. We look up its ID in the events table. Three matches come back, so the join makes three rows. If you’ve ever looked at a spreadsheet where somebody’s name appears once for every purchase, you’ve seen this pattern before. Those rows can all be accurate.
+If we counted every row as a request, we’d tell the supervisor five. If we kept only the rows with an event, we’d lose 1003, the very ticket I’d want somebody to pick up next. To count requests I can go straight to the tickets table. If I need that joined report, I can count distinct ticket IDs and check that 1003 is still there.
 
-Ticket 1002 matches one event. That brings us to four. Ticket 1003 matches nothing. Because we used a left join, we keep it. The ticket ID is still 1003, and the event columns on that row are null. That’s where the fifth row came from.
+Now let’s choose how to store the history. If staff often report on events across lots of tickets, I might keep events in their own table. We can give each update an ID and connect it to its ticket. If the application normally loads a ticket with a few short updates, I might store those updates in an array inside a MongoDB document. What if tickets collect thousands of updates over several years? I’d reconsider how much history belongs inside that single document.
 
-Now look at the three counts. COUNT star looks at all five rows. COUNT of the event ID counts the four rows where an event ID actually appears. We’re assuming every real event has an ID. COUNT DISTINCT of the ticket ID on the left gives us three. If you need the total number of requests and you already have the tickets table, you can just count that table directly.
+That’s a design question you can ask before anyone picks a vendor. What do people read together, and which parts change independently?
 
-Let me change one detail. Somebody adds the first comment to 1003. How many rows would the left join have now? It’s still five. We’ve replaced the row with a missing event ID with a row that has a real one. The event count goes up to five and the ticket count stays at three.
+## Slide 3. Who protects the help desk’s records?
 
-That little change is one of my favorite ways to check whether a report measures what its title says. Add a comment to an existing ticket. If the number of requests goes up, we’ve got something to investigate.
+Imagine we choose a managed database. What exactly did we hire somebody else to do?
 
-## Slide 4. The same question in MongoDB
+Take Amazon’s Relational Database Service, or RDS, as an example. The provider handles work such as patching the underlying software and running the backups we configure. We still decide how much history to keep and how we’ll check a recovery. We also decide which records a person can read or change.
 
-Now imagine the support team keeps one document per ticket in MongoDB. Within each document there’s an array called events. On the screen you’re looking at ticket 1003. The pair of square brackets tells us the events array is empty. The ticket itself is sitting right there.
+Suppose I sign in with my college account. That tells the application who I am. Can I read another student’s ticket? That’s a separate decision. If I’m a student, I should see the tickets I’m allowed to see. If I’m preparing a weekly report, maybe all I need is a view of the totals. We call that least privilege. Start with the job a person needs to do and grant the access that job requires.
 
-What would happen if we asked MongoDB to count all the documents in this practice collection? We’d get three, because we chose one document per ticket and those are the only documents in the collection. If the collection held several years of tickets, we’d need a date filter for that weekend.
+Now I’m going to give you two calls from the help desk. First call. “The machine running our database just failed.” If we configured a standby in another location, the service can switch over to that copy. We call that failover. It helps keep the system available while a machine is out of service.
 
-Suppose I ask you to count comments. You may want to open up those arrays and inspect one event at a time. That’s where you might reach for an aggregation stage called unwind. With the default settings, a document with an empty array drops out of that particular result. The original document is still in the collection.
+Second call. “I ran an update ten minutes ago and accidentally closed every open ticket.” Will switching to the standby get the open tickets back? The standby can have exactly the same bad update. It’s been doing its job and keeping up with changes.
 
-Think about the person taking over the desk. If they ask which tickets nobody has touched, what happens if we start by removing all the tickets with empty arrays? We’ve lost exactly the ones they wanted.
+If our backup history covers the time before that update, we can restore a separate copy from that point. I’d compare ticket IDs, statuses and assignments, and check what legitimate work happened in the last ten minutes before deciding how to repair the current records. A working standby and a tested recovery plan solve different problems.
 
-When an interviewer asks why you chose SQL or MongoDB, you can start here. Tell them what one row or one document represented and which question you had to answer. Then talk about what your choice made easy and where you had to be careful.
+## Slide 4. Why did the database bill rise?
 
-## Slide 5. What would convince you the report is right?
+Here’s another decision a cloud provider can take over for us. When the desk gets busy, the database can use more computing capacity. When traffic eases, it can scale back down. That ability to change with demand is called elasticity. In a serverless setup, the provider manages the machines that do that work. There are still machines involved, and the service still meters what we use.
 
-Let’s say somebody changes the query, runs it again and says, “We’re good. We got three.” Would you send that report out?
+Take one Aurora Serverless database instance. An ACU is an Aurora capacity unit, a way of measuring the computing resources in use. Imagine that yesterday between nine and ten, the instance averaged two units. This morning, over the same hour, it averaged eight. How much more capacity did we use over that hour? Four times as much. That’s two capacity-hours yesterday and eight today.
 
-I’d ask them to show me the IDs. If the report says 1001, 1001, 1002, the count looks perfect and the person who opened 1003 is still waiting for help. This is very close to the question we asked during recovery. When a copy of a database comes back, a matching total can hide a missing record or a changed field.
+Would you be comfortable telling your director the entire database bill just quadrupled? We’ve only looked at one hour of compute on one instance. The bill covers a longer period and can include storage, data transfers and other charges.
 
-We can do a fairly good check in about thirty seconds. We know which IDs should appear. We know how many events belong to each one. We know the ticket with no activity is the one most likely to disappear. Those are specific predictions we can compare against what the report gives us.
+I’d open the instance’s capacity graph in CloudWatch, the monitoring service that comes with this example. The metric is called Serverless Database Capacity. I’d put the number of incoming requests next to it. Did registration start this morning? If the desk handled four times as many requests and students got fast responses, that increase might be a perfectly reasonable trade. If the number of requests barely changed, I’d look at what else started at nine. Did a report start scanning every ticket each time somebody refreshed the screen? A query log and an execution plan could help us check.
 
-Which other field would you inspect if the next person using this report were going to dispatch work? Maybe the status. Maybe the person assigned to the ticket. That answer depends on the decision the report supports. If a ticket goes to the wrong person, the correct number of rows won’t rescue us.
+You’ll hear teams use the term FinOps for work that brings technology spending into operational decisions. One useful question for this desk would be, “What did the service cost us per ticket resolved this month?” That gives us something we can compare with the amount of work people actually got done.
 
-Here’s another version of the question. Imagine I give a classmate access to this report so they can check the totals. What should their account be able to do? Read the rows in the report, certainly. If they click something by mistake, should they be able to delete a ticket? Why would they need that? A read-only role is a sensible place to start. I’d sign in with the role I intend them to use and check what they can actually see. My own administrator account would give me a misleading answer to that question.
+## Slide 5. Can the AI show that answer?
 
-Now you have the beginning of a story you could tell someone who’s deciding whether to hire you. You noticed a difference, came up with an explanation and checked a case where the report could have looked right while still being wrong. Let’s see who actually needs someone to do that.
+Let’s go back to the student outside the classroom. They type, “I changed my password and now my laptop won’t get online.” The campus guide is titled “Reconnect to the wireless network after a credential change.” The student and the person who wrote the guide used different words. How could a search find that page?
+
+One way is to give each passage a list of numbers that represents something about its meaning. That list is a vector, and you’ll hear people call this kind of representation an embedding. We turn the question into a vector with the same model and look for passages whose vectors are close to it. That lets us search for similar ideas even when the wording is different.
+
+Here’s the catch. A technician wrote a note on somebody else’s ticket yesterday. It repeats almost exactly what our student typed and includes a private detail about the other student’s account. That might be a terrific match by similarity. Does the student asking the question have permission to read it? No. That passage should stay out of the material the assistant receives.
+
+I’d start with the signed-in student’s access. Search only the material that account is allowed to read. Think back to row-level security in Supabase. The database can apply a policy to decide which rows this account can read, even when a search ranks them by meaning. In this example, the assistant can point to the public guide and link to the instructions. If the available guide is for a staff network, I’d rather have the assistant say it couldn’t find instructions for the student network and offer to contact the desk.
+
+A lot of teams are connecting AI assistants to information they already store. The first test I’d ask for uses two fictional student accounts. Put a distinctive detail in one private ticket, ask the same question from both accounts and inspect which sources each search returns. Even if the answer sounds fine, I want to know whether the wrong record reached the assistant.
+
+Which part of this meeting was most interesting to you? Getting the count right? Keeping the service running? Checking what the assistant can see? Those interests lead to some very different job searches.
 
 ## Slide 6. Which job titles should I search?
 
-If I typed “database administrator” into a job board and stopped there, I’d miss quite a few jobs where this example would be useful. Let’s look at what you enjoyed doing while we worked through it.
+Let’s say somebody at a career fair asks, “What have you worked on lately?” You could tell them about tracking down those extra rows in the ticket report. Who would want to hear that story?
+
+If I typed “database administrator” into a job board and stopped there, I’d miss quite a few jobs where the help desk example would be useful. Let’s look at what you enjoyed doing while we worked through it.
 
 Did you like getting the count right and figuring out how to explain it to the person who requested the report? Try searching for reporting analyst or data analyst intern. Read the duties for language about writing queries or reconciling numbers between two systems.
 

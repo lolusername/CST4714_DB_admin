@@ -48,6 +48,17 @@ Each link goes to the employer. Look for **Minimum Qualifications**, **Preferred
 
 Try one phrase at a time. Set a location and schedule you can manage. If a listing asks for experience you don’t yet have, reuse one of its duties as your next search term.
 
+### Cloud skills hiding in a job description
+
+Look for the work behind the product name. These phrases connect the [campus help-desk example](README.md#cloud-review-and-trends-to-watch) to questions you can ask in an interview.
+
+| If a posting mentions… | What the team may need | A question you can ask |
+|---|---|---|
+| Cloud costs or FinOps | Someone to explain a change in spending using service usage and billing records | “What does the team measure cost against, requests received or cases resolved?” |
+| Reliability or incident response | Someone to notice a slowdown, trace its cause and check that a recovery worked | “How do you test that a restored record still has the right attachments?” |
+| Access reviews or data governance | Someone to check who can see sensitive information and how permissions change when a person transfers teams | “How do you verify that former team members have lost access?” |
+| AI search or knowledge management | Someone to check sources, catch outdated instructions and verify which documents each user can retrieve | “How do you test whether the search uses the correct version of a policy?” |
+
 ## Careers outside a tech department
 
 A museum can own one painting, keep six photographs of it and lend it to three exhibitions. How many objects should appear in the inventory? The same distinction between a ticket and its updates matters here. Try searching by the records you want to work with.

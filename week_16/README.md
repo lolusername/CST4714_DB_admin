@@ -1,13 +1,39 @@
-# Week 16 · Database review and career opportunities
+# Week 16 · Cloud database trends and career opportunities
 
-What can you say in an interview when your database experience comes from class? This week we’ll use one small reporting problem to answer that question, then look at internships, jobs and research opportunities.
+The campus help desk wants students to ask questions in plain English and get answers from past support cases. Would you approve the launch? We’ll look at what the database stores, who can see it, what happens when something breaks and how much the service costs. Then we’ll connect those decisions to jobs, internships and research.
 
 **There is no lab or submission for Week 16.** The [final project](../final_project/README.md) is due Tuesday, December 22, 2026, in Brightspace.
 
 ## Class materials
 
 - [PowerPoint](week_16_database_careers.pptx) · [PDF slides](week_16_database_careers.pdf) · [Transcript](week_16_database_careers_transcript.md)
-- [Internships, NYC job postings, research programs and application dates](opportunities.md)
+- [Cloud review and trends to watch](#cloud-review-and-trends-to-watch) · [Direct opportunity links](#opportunity-links) · [Eligibility, pay and application details](opportunities.md)
+
+## Cloud review and trends to watch
+
+**Start with the question the data has to answer.** Three tickets came in. One got three updates, another got one and the last got none. A manager counting requests needs **three tickets**. A supervisor counting activity needs **four updates**. A left join can show **five rows** because it also keeps the untouched ticket. Ask what one record represents before trusting a total.
+
+The same choice matters when designing the database. Related tables work well when staff need separate reports on tickets, updates and employees. A document can keep a ticket and a short history together when people usually read them together. If the history grows without a clear limit, reconsider what belongs in that document. [MongoDB data modeling](https://www.mongodb.com/docs/manual/data-modeling/best-practices/)
+
+| What’s changing | What to watch for at the help desk |
+|---|---|
+| **Managed databases** let a provider handle much of the maintenance. | The team still decides which records a student can read and how to recover a mistake. A standby can keep the desk running during an outage. It can also copy an update that closes every ticket by mistake. Check which earlier versions you can restore and whether uploaded files are included. [RDS recovery](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) · [Supabase backup coverage](https://supabase.com/docs/guides/platform/backups) |
+| **Serverless databases** can adjust computing capacity as demand changes. | If usage quadruples after registration opens, compare the number of requests and the work each request caused. A busy week and a search that runs repeatedly can produce similar bills. Check the cost per request and how long users wait. [Aurora capacity settings](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.setting-capacity.html) |
+| **AI search** can find records with similar meanings even when the wording differs. | “My laptop keeps dropping off the network” might match a public Wi-Fi guide and a classmate’s private ticket. Restrict the records the search can retrieve for that student before passing text to the AI. Check that the source is current and actually answers the question. [Permission-aware search in Supabase](https://supabase.com/docs/guides/ai/rag-with-permissions) |
+
+### Two developments to follow
+
+**AI assistants are moving into database operations.** In 2026 Google Cloud described tools that help teams investigate slow queries and other database problems. If an assistant suggests a new index, ask which query it helps, what the extra index costs on writes and what measurement would show an improvement. [Google Cloud’s database operations examples](https://cloud.google.com/blog/products/databases/deep-dive-on-new-ai-powered-database-agents)
+
+**Cloud spending is becoming a business question.** The FinOps Foundation’s 2026 survey highlights the growing attention its respondents give to AI costs. For the help desk, a useful follow-up is “Are we spending less per resolved ticket while giving students accurate answers?” Reporting, program operations and finance staff can all help answer it. [State of FinOps 2026](https://data.finops.org/)
+
+**One more question before choosing a provider.** If the college had to move next year, could it take the tickets, attachments and access rules with it? Ask what can be exported, what would need rebuilding and how the team would check the move. That’s the practical meaning of vendor lock-in.
+
+### How that sounds in an interview
+
+> “Before opening search to students, I’d test it with a fictional student account. I’d give the system a public Wi-Fi guide and a private ticket with similar wording. I’d check which records it retrieved, whether the answer used the right guide and what happened to response time and cost when traffic increased.”
+
+That’s a proposed test. When talking about your own project, describe what you actually tried and the result you saw. [More interview and résumé examples](opportunities.md#talking-about-your-work)
 
 ## Opportunity links
 
@@ -39,36 +65,6 @@ The links below open the employer or program website. The [student guide](opport
 ### More places to look
 
 [CUNY Jobs](https://cuny.jobs/) · [NYC Jobs](https://cityjobs.nyc.gov/) · [City Tech Professional Development Center](https://www.citytech.cuny.edu/pdc/) · [Résumé and appointment help](https://www.citytech.cuny.edu/pdc/students.aspx) · [FTC job scam guidance](https://consumer.ftc.gov/articles/job-scams)
-
-## A quick review
-
-Three support tickets arrived over the weekend. Ticket 1001 had three updates, 1002 had one, and 1003 had none. On Monday a report shows five rows. How many people submitted requests? The records only tell us how many **tickets** arrived. One person could have opened several.
-
-| What are we counting? | Result | Why? |
-|---|---:|---|
-| Tickets received | 3 | There are three distinct ticket IDs. |
-| Updates made | 4 | Three updates belong to 1001 and one belongs to 1002. |
-| Rows after a left join | 5 | The join keeps the four matches and one row with an empty event ID for 1003. |
-
-Here is how a reporting analyst could get all three numbers from one query. The example assumes each ticket has a unique ID and each recorded event has a non-null event ID.
-
-```sql
-SELECT COUNT(DISTINCT t.ticket_id) AS tickets_received,
-       COUNT(e.event_id)           AS updates_made,
-       COUNT(*)                    AS joined_rows
-FROM tickets AS t
-LEFT JOIN events AS e ON e.ticket_id = t.ticket_id;
-```
-
-If MongoDB stores one document per ticket, counting the documents gives three. Expanding the `events` arrays with the default `$unwind` gives four event records. The empty array on 1003 explains why that ticket disappears from the event view.
-
-When you check a report, **look for the record that could quietly disappear**. Even a three-row result could contain 1001 twice and omit 1003. Check the actual IDs and make sure the report shows zero updates for 1003.
-
-## How that sounds in an interview
-
-> “A report showed five rows for three tickets. I traced the rows back to the ticket IDs and found that one ticket had three updates. I counted each ticket once, then checked that the ticket with no updates still appeared.”
-
-That answer describes a check someone could repeat. For your own example, choose a query, permission check or restore you actually performed. Say what surprised you, how you investigated it and what you saw afterward.
 
 ## Where to go next
 
