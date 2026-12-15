@@ -11,11 +11,11 @@ You will practice modeling, querying, access control, performance, and recovery.
 
 ## Start Here
 
-- **This week — Week 15, December 8 and 10:** [Open the Week 15 review and both labs](week_15/README.md). Day 1 reviews the four-ticket notebook; its lab asks for **one link** (your Colab notebook or GitHub README) and **one sentence**. On Thursday, complete [Lab 2 · Who got the wrong ticket?](week_15/lab_02_recovery_investigation.md) using Atlas or the supplied records.
+- **Week 16** · [Database review and career opportunities](week_16/README.md). See how a ticket report becomes an interview example, then explore [paid internships, NYC jobs and research opportunities](week_16/opportunities.md). There is no Week 16 lab or submission.
 - [Course syllabus (PDF)](CST4714_Fall_2026_Syllabus.pdf): schedule, policies, and grading.
 - [Operating Cloud Databases (PDF)](Operating_Cloud_Databases.pdf): the course textbook. Each week's page identifies the assigned chapter and sections.
 - [Corrections and current notebook links](COURSE_CORRECTIONS.md): read alongside the textbook PDF.
-- Short animated videos: each week's README has a **Videos** section, and the week's `videos/` folder holds the videos with subtitle files.
+- Weeks 1–15 include short videos and subtitles in each week's `videos/` folder.
 - **[Midterm project: the whole midterm on one page](week_08/materials/assignments/midterm_project.md)** — due **Tuesday, November 3, 2026**
 - [Final cloud database project](final_project/README.md) ([PDF with rubric](final_project/final_project.pdf)) — due **Tuesday, December 22, 2026**. Submit in any format: a Colab link, GitHub repo, .zip, script, or URL.
 
@@ -41,8 +41,9 @@ notebook or sample data. Week 13 combines its required work into one Thanksgivin
 - [Week 13: Capacity, Sharding, and Python Integration](week_13/README.md)
 - [Week 14: Polyglot Incident Response and Final Project Clinic](week_14/README.md)
 - [Week 15: Ticket Reports and Recovery Checks](week_15/README.md)
+- [Week 16: Database Review and Career Opportunities](week_16/README.md)
 
-All 15 weeks are available. Use Brightspace for assigned deadlines and submissions.
+Use Brightspace for assigned deadlines and submissions.
 
 ## Using the Materials
 
@@ -50,7 +51,7 @@ The textbook and linked resources are free. Graded work is individual; follow
 each lab's submission instructions in Brightspace. Download PowerPoints for
 local presentation, or open the PDF handout in your browser.
 
-All 15 weekly PowerPoints include their videos inside the file. Download the
+The PowerPoints for Weeks 1–15 include their videos inside the file. Download the
 `.pptx`, open it in desktop PowerPoint, and click a video thumbnail in Slide Show
 to play it full screen without internet. GitHub previews and PDF handouts show
 still thumbnails. The original MP4 and subtitle files remain in each week’s
